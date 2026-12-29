@@ -1,7 +1,7 @@
-import type { HTMLPreviewField } from '$lib/components/HTMLPreview/types'
+import type { HTMLPreviewField } from '../../src/lib/components/HTMLPreview/types'
 import { StreamService } from './streamService'
-import { normalize, getYear } from '$lib/utils'
-import { SITE_ORIGIN } from '$lib/constants'
+import { normalize, getYear } from '../../src/lib/utils'
+import { SITE_ORIGIN } from '../constants'
 import { orderBy } from 'natural-orderby'
 import * as sdk from '@iptv-org/sdk'
 import { uniq } from 'es-toolkit'
@@ -18,7 +18,7 @@ import type {
   Logo,
   Stream,
   Timezone
-} from '$lib/types'
+} from '../../src/lib/types'
 
 export class ChannelService {
   channels = new Map<string, Channel.Type>()

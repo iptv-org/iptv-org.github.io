@@ -1,4 +1,4 @@
-import type { BlocklistRecord } from '$lib/types'
+import type { BlocklistRecord } from '../../src/lib/types'
 import hashObject from 'object-hash'
 import * as sdk from '@iptv-org/sdk'
 

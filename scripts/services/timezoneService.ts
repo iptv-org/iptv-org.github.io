@@ -1,4 +1,4 @@
-import type { Timezone } from '$lib/types'
+import type { Timezone } from '../../src/lib/types'
 import * as sdk from '@iptv-org/sdk'
 
 export class TimezoneService {

@@ -1,4 +1,4 @@
-import type { Language } from '$lib/types'
+import type { Language } from '../../src/lib/types'
 import * as sdk from '@iptv-org/sdk'
 
 export class LanguageService {

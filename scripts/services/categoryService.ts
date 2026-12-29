@@ -1,4 +1,4 @@
-import type * as Category from '$lib/types/category'
+import type * as Category from '../../src/lib/types/category'
 import * as sdk from '@iptv-org/sdk'
 
 export class CategoryService {

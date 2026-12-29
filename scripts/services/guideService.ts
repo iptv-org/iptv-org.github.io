@@ -1,5 +1,5 @@
 import { StreamService } from './streamService'
-import type * as Guide from '$lib/types/guide'
+import type * as Guide from '../../src/lib/types/guide'
 import hashObject from 'object-hash'
 import * as sdk from '@iptv-org/sdk'
 

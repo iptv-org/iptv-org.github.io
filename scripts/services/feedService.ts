@@ -1,7 +1,7 @@
-import type { Language, Logo, Timezone, Location, Stream, Guide, Feed } from '$lib/types'
-import type { HTMLPreviewField } from '$lib/components/HTMLPreview/types'
+import type { Language, Logo, Timezone, Location, Stream, Guide, Feed } from '../../src/lib/types'
+import type { HTMLPreviewField } from '../../src/lib/components/HTMLPreview/types'
 import { StreamService } from './streamService'
-import { SITE_ORIGIN } from '$lib/constants'
+import { SITE_ORIGIN } from '../constants'
 import { orderBy } from 'natural-orderby'
 import * as sdk from '@iptv-org/sdk'
 
