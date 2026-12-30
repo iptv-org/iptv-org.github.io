@@ -1,11 +1,11 @@
+import type { Compile } from '../../../src/lib/types'
+import { DataManager } from '../../dataManager'
 import { Storage } from '@freearhey/storage-js'
-import { DataManager } from '$lib/dataManager'
-import { STATIC_DIR } from '$lib/constants'
-import type { Compile } from '$lib/types'
+import { STATIC_DIR } from '../../constants'
+import * as api from '../../api'
 import * as sdk from '@iptv-org/sdk'
 import { fileURLToPath } from 'url'
 import { Packr } from 'msgpackr'
-import * as api from '$lib/api'
 import pLimit from 'p-limit'
 import {
   BlocklistService,
@@ -19,7 +19,7 @@ import {
   LogoService,
   StreamService,
   TimezoneService
-} from '$lib/services'
+} from '../../services'
 
 export default async function main() {
   console.log('loading api data...')

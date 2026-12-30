@@ -1,5 +1,5 @@
 import { describe, test, expect, beforeEach, vi, beforeAll, afterEach, afterAll } from 'vitest'
-import compileCommand, { compile, load } from '../../../src/commands/data/compile'
+import compileCommand, { compile, load } from '../../../scripts/commands/data/compile'
 import { pathToFileURL } from 'node:url'
 import * as glob from 'glob'
 import fs from 'fs-extra'

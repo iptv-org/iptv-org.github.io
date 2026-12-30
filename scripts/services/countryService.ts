@@ -1,6 +1,6 @@
 import * as Flag from 'country-flag-icons/string/3x2'
-import type * as Country from '$lib/types/country'
-import type { Stream } from '$lib/types'
+import type * as Country from '../../src/lib/types/country'
+import type { Stream } from '../../src/lib/types'
 import * as sdk from '@iptv-org/sdk'
 
 export class CountryService {

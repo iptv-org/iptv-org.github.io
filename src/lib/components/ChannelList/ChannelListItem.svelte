@@ -16,7 +16,7 @@
     FeedsCard,
     LogosCard,
     SelectButton,
-    StreamList
+    StreamsCard
   } from '$lib/components'
 
   interface Props {
@@ -25,22 +25,13 @@
 
   const { channel }: Props = $props()
 
-  let isLoadingStreams = $state(false)
-
-  let isStreamExpanded = $state(false)
-
-  let hasStreams = $state(channel.streams.length > 0)
-
-  let cachedStreams : Stream.Type[] | null = $state(null)
+  let hasStreams = $derived(channel.streams.length > 0)
 
   let streamButtonClass = $derived([
-    "text-sm text-gray-400 space-x-1 flex items-center",
+    'text-sm text-gray-400 space-x-1 flex items-center',
     hasStreams
       ? 'text-green-500 dark:text-green-400 hover:text-blue-500 dark:hover:text-blue-400 cursor-pointer'
-      : 'text-red-400',
-    isStreamExpanded
-      ? 'bg-gray-400/20 p-1 rounded-md'
-      : null
+      : 'text-red-400'
   ])
 
   async function openChannel(event: MouseEvent) {
@@ -60,7 +51,6 @@
 
     try {
       const feedsBuffer = await fetch(channel.feedsPath).then(res => res.arrayBuffer())
-
       const feeds = unpack<Feed.Type>(feedsBuffer)
 
       modal.open(FeedsCard, {
@@ -74,53 +64,36 @@
     }
   }
 
-  function clearCachedStreams() {
-    cachedStreams = null
-  }
-
   function extractStreamsFromFeeds(feeds: Feed.Type[]): Stream.Type[] {
     let streams: Stream.Type[] = []
 
-    for(var feed of feeds){
-      if(feed.streamsCount && feed.streamsCount > 0 && feed.streams)
+    for (const feed of feeds) {
+      if (feed.streamsCount && feed.streamsCount > 0 && feed.streams) {
         streams = streams.concat(feed.streams)
+      }
     }
 
     return streams
   }
 
-  async function loadStreamsIfNeeded() {
-      if(cachedStreams === null) {
-        try {
-          const feedsBuffer = await fetch(channel.feedsPath).then(res => res.arrayBuffer())
-          cachedStreams = extractStreamsFromFeeds(unpack<Feed.Type>(feedsBuffer))
-        } catch (error) {
-          toast.push(error.message)
-        }
-      }
-  }
-
-  async function handleStreamExpansion(event: MouseEvent) {
+  async function showStreamsPopup(event: MouseEvent) {
     event.preventDefault()
     event.stopPropagation()
 
-    if(!isLoadingStreams){
-      if(!isStreamExpanded && hasStreams){
-        isLoadingStreams = true
+    if (!hasStreams) return
 
-        await loadStreamsIfNeeded()
+    try {
+      const feedsBuffer = await fetch(channel.feedsPath).then(res => res.arrayBuffer())
+      const feeds = unpack<Feed.Type>(feedsBuffer)
+      const streams = extractStreamsFromFeeds(feeds)
 
-        if(cachedStreams && cachedStreams.length > 0)
-          isStreamExpanded = true
-        else
-          hasStreams = false
-
-        isLoadingStreams = false
-      }
-      else{
-        isStreamExpanded = false
-        clearCachedStreams()
-      }
+      modal.open(StreamsCard, {
+        streams,
+        addStreamUrl: channel.addStreamUrl,
+        onClose: () => modal.close()
+      })
+    } catch (error) {
+      toast.push(error.message)
     }
   }
 
@@ -130,7 +103,6 @@
 
     try {
       const logosBuffer = await fetch(channel.logosPath).then(res => res.arrayBuffer())
-
       const logos = unpack<Logo.Type>(logosBuffer)
 
       modal.open(LogosCard, {
@@ -153,7 +125,9 @@
 >
   <SelectButton streams={channel.streams} />
 </div>
-<div class="border-b last:border-b-0 last:rounded-b-md border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-primary-750">
+<div
+  class="border-b last:border-b-0 last:rounded-b-md border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-primary-750"
+>
   <div
     class="min-h-16 sm:h-16 py-2 flex items-center relative"
     style="content-visibility: auto contain-intrinsic-size: auto 64px "
@@ -240,32 +214,17 @@
             <div class="hidden md:block">{pluralize(channel.feedsCount, 'feed')}</div>
           </button>
           <button
-            onclick={handleStreamExpansion}
+            onclick={showStreamsPopup}
+            disabled={!hasStreams}
             class={streamButtonClass}
             class:inline-flex={!downloadMode.isEnabled}
             class:hidden={downloadMode.isEnabled}
             title="Streams"
           >
-            {#if isLoadingStreams}
-              <Icon.Spinner size={20} />
-            {/if}
-            {#if !isLoadingStreams}
-              <Icon.Stream size={20} />
-            {/if}
+            <Icon.Stream size={20} />
           </button>
         {/if}
       </div>
     </div>
   </div>
-  {#if isStreamExpanded}
-    <div
-      class="p-4 space-y-2"
-    >
-      {#if cachedStreams && cachedStreams.length > 0}
-        <StreamList streams={cachedStreams}/>
-      {:else}
-        <div class="text-center text-sm text-gray-400 dark:text-gray-400 line-clamp-1">No streams available</div>
-      {/if}
-    </div>
-  {/if}
 </div>

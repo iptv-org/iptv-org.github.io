@@ -24,7 +24,7 @@ import type {
   Category,
   Language,
   BlocklistRecord
-} from './types'
+} from '../src/lib/types'
 
 interface DataServices {
   channel: ChannelService

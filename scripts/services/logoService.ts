@@ -1,6 +1,6 @@
-import type { HTMLPreviewField } from '$lib/components/HTMLPreview/types'
+import type { HTMLPreviewField } from '../../src/lib/components/HTMLPreview/types'
 import { StreamService } from './streamService'
-import type { Logo } from '$lib/types'
+import type { Logo } from '../../src/lib/types'
 import * as sdk from '@iptv-org/sdk'
 import hashObject from 'object-hash'
 import { orderBy } from 'es-toolkit'

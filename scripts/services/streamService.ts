@@ -1,5 +1,5 @@
-import type { HTMLPreviewField } from '$lib/components/HTMLPreview/types'
-import type { Category, Logo, Stream } from '$lib/types'
+import type { HTMLPreviewField } from '../../src/lib/components/HTMLPreview/types'
+import type { Category, Logo, Stream } from '../../src/lib/types'
 import { orderBy } from 'natural-orderby'
 import hashObject from 'object-hash'
 import * as sdk from '@iptv-org/sdk'

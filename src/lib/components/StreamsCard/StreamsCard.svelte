@@ -5,7 +5,7 @@
 
   interface Props {
     streams: Stream.Type[]
-    addStreamUrl: string
+    addStreamUrl?: string
     onClose?: () => void
   }
 
@@ -24,12 +24,14 @@
   {/snippet}
   {#snippet headerRight()}
     <div class="inline-flex">
-      <IconButton
-        onClick={() => window.open(addStreamUrl, '_blank')}
-        title="Add Stream"
-        iconName="AddCircle"
-        iconSize={20}
-      />
+      {#if addStreamUrl}
+        <IconButton
+          onClick={() => window.open(addStreamUrl, '_blank')}
+          title="Add Stream"
+          iconName="AddCircle"
+          iconSize={20}
+        />
+      {/if}
       <IconButton onClick={onClose} iconName="Close" iconSize={20} title="Close" />
     </div>
   {/snippet}

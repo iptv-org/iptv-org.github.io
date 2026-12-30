@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "act:update": "act workflow_dispatch -W .github/workflows/update.yml",
-    "api:load": "tsx src/commands/api/load.ts",
-    "data:compile": "tsx src/commands/data/compile.ts",
+    "api:load": "tsx scripts/commands/api/load.ts",
+    "data:compile": "tsx scripts/commands/data/compile.ts",
     "dev": "npm run data:compile && vite dev --host",
     "build": "npm run data:compile && vite build",
     "preview": "npm run build && vite preview --host",
