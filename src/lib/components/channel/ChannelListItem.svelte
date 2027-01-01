@@ -92,7 +92,7 @@
 
       modal.open(StreamsCard, {
         streams,
-        addStreamUrl: channel.addStreamUrl,
+        addStreamUrl: detail.addStreamUrl,
         onClose: () => modal.close()
       })
     } catch (error) {

@@ -2,7 +2,7 @@
   import { ModalContext, MODAL_KEY } from '$lib/stores/modal.svelte'
   import { setContext, tick } from 'svelte'
 
-  let { children, classBg = '', classWindowWrap = '', classWindow = '' } = $props()
+  let { children, classWindow = '' } = $props()
 
   const modal = new ModalContext()
   setContext(MODAL_KEY, modal)
@@ -61,7 +61,7 @@
 
 {#if modal.isOpen}
   <div
-    class="fixed inset-0 bg-black/70 modal-backdrop pointer-events-none {classBg}"
+    class="fixed inset-0 bg-black/70 modal-backdrop pointer-events-none"
     style="z-index: 9999;"
   ></div>
   <div
@@ -75,7 +75,7 @@
     style="z-index: 10000; scrollbar-gutter: stable;"
   >
     {#if modal.component}
-      <div class="flex justify-center p-2 pb-20 sm:py-28 pointer-events-none {classWindowWrap}">
+      <div class="flex justify-center p-2 pb-20 sm:py-28 pointer-events-none">
         <div class="w-full max-w-3xl pointer-events-none {classWindow}">
           <div class="pointer-events-auto">
             <modal.component {...modal.props} />

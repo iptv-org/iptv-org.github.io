@@ -3,11 +3,12 @@
   import * as Icon from '$lib/icons'
 
   interface Props {
-    logo: Logo.Snippet
+    logo: Logo.Snippet | null
+    name: string
     onClick: () => void
   }
 
-  const { logo, onClick = () => {} }: Props = $props()
+  const { logo, name, onClick = () => {} }: Props = $props()
 
   let isLoading = $state(true)
 
@@ -34,7 +35,7 @@
     >
       <img
         src={logo.url}
-        alt={`${logo.displayName} logo`}
+        alt={`${name} logo`}
         title={logo.url}
         referrerpolicy="no-referrer"
         onload={() => (isLoading = false)}

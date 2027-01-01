@@ -46,8 +46,8 @@
   const displayNetwork = $derived(i18n.channelNetwork(channel.id, channel.network))
   const displayOwners = $derived(i18n.channelOwners(channel.id, channel.owners || []))
 
-  const isClosed = $derived(Boolean(channel.isClosed ?? channel.is_closed))
-  const isBlocked = $derived(Boolean(channel.isBlocked ?? channel.is_blocked))
+  const isClosed = $derived(channel.is_closed)
+  const isBlocked = $derived(channel.is_blocked)
 
   function quoteQuery(value: string): string {
     return /\s/.test(value) ? `"${value}"` : value
@@ -222,7 +222,7 @@
   {#snippet body()}
     <div class="pt-3 sm:pt-6 pb-4 sm:pb-7 px-3 sm:px-9 space-y-2">
       <div class="px-1 space-y-5">
-        <LogoPreview logo={mainLogo} onClick={showLogos} />
+        <LogoPreview logo={mainLogo} name={displayName} onClick={showLogos} />
         <HTMLPreview fieldset={localizedFieldset} />
       </div>
 

@@ -98,8 +98,7 @@
   function showGuides() {
     modal.open(GuidesCard, {
       guides: feed.guides,
-      onClose: () => modal.close(),
-      classWindowWrap: 'p-2 pt-16 sm:py-44'
+      onClose: () => modal.close()
     })
   }
 
@@ -107,8 +106,7 @@
     modal.open(StreamsCard, {
       streams: feed.streams,
       addStreamUrl: feed.addStreamUrl,
-      onClose: () => modal.close(),
-      classWindowWrap: 'p-2 pt-16 sm:py-44'
+      onClose: () => modal.close()
     })
   }
 
@@ -232,7 +230,7 @@
     </div>
     {#if isExpanded}
       <div class="w-full px-6 pt-5 pb-2 flex-col space-y-5">
-        <LogoPreview logo={feed.mainLogo} onClick={() => showLogos()} />
+        <LogoPreview logo={feed.mainLogo} name={displayName} onClick={() => showLogos()} />
         <HTMLPreview
           fieldset={localizedFieldset}
           onClick={() => {

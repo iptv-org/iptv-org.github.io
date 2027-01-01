@@ -3,7 +3,7 @@
   import { HistoryBlockItem } from '$lib/components'
 
   interface Props {
-    channel: Channel.Type
+    channel: Channel.Detail
   }
 
   const { channel }: Props = $props()

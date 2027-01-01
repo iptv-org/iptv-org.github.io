@@ -1,28 +1,11 @@
-import type { HTMLPreviewField } from '$lib/types/htmlPreview'
+import type { FullStream, StreamIndexItem } from '../../../scripts/commands/types'
 
-export type Type = {
-  hash: string
-  id: string
-  channelId: string
-  feedId: string | null
-  channelName?: string
-  feedName?: string | null
-  fullTitle: string
-  verticalResolution: number
-  url: string
-  title: string
-  referrer: string | null
-  userAgent: string | null
-  quality: string | null
-  label?: string
-  labels?: string[]
-  countryCode?: string
-  editUrl?: string
-  reportUrl?: string
-  logoUrl?: string
-  categories?: string[]
-  fieldset?: HTMLPreviewField[]
-}
+// Channel pages provide FullStream, while streams.json provides StreamIndexItem
+export type Type = Omit<FullStream, 'editUrl' | 'reportUrl'> &
+  Partial<
+    Pick<FullStream, 'editUrl' | 'reportUrl'> &
+      Pick<StreamIndexItem, 'feedId' | 'channelName' | 'feedName'>
+  >
 
 export type Snippet = {
   channelId: string

@@ -1,7 +1,3 @@
-export type Type = {
-  hash: string
-  channelId: string
-  reason: string
-  ref: string
-  refLabel?: string
-}
+import type { BlocklistItem } from '../../../scripts/commands/types'
+
+export type Type = BlocklistItem

@@ -4,7 +4,6 @@
   import { i18n } from '$lib/stores/i18n.svelte'
   import { toast } from '@zerodevx/svelte-toast'
   import * as Icon from '$lib/icons'
-  import type { Snippet } from 'svelte'
 
   export interface MenuActionItem {
     url: string
@@ -18,10 +17,9 @@
     variant?: string
     copyUrl?: string
     items?: MenuActionItem[]
-    children?: Snippet
   }
 
-  const { variant = 'default', copyUrl, items = [], children }: Props = $props()
+  const { variant = 'default', copyUrl, items = [] }: Props = $props()
 
   let isOpen = $state(false)
   function toggleMenu() {
@@ -78,7 +76,6 @@
           </Button>
         {/if}
       {/each}
-      {@render children?.()}
     </div>
   {/if}
 </div>

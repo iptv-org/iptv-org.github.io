@@ -4,7 +4,7 @@
 
   type Props = {
     data: {
-      channel: Channel.Type
+      channel: Channel.Detail
       feeds: Feed.Type[]
     }
   }

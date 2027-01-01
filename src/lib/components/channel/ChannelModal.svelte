@@ -3,7 +3,7 @@
   import type { Channel } from '$lib/types'
 
   type Props = {
-    channel: Channel.Type
+    channel: Channel.Detail
     onClose: () => void
   }
 

@@ -5,7 +5,7 @@
   import { tippy } from '$lib/actions'
 
   interface Props {
-    channel: Channel.Type | Channel.Stub | Channel.Detail
+    channel: Channel.Stub | Channel.Detail
   }
 
   let { channel }: Props = $props()

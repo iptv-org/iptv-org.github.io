@@ -4,7 +4,6 @@
   import * as Icon from '$lib/icons'
 
   interface Props {
-    loading?: boolean
     selected?: boolean
     indeterminate?: boolean
     disabled?: boolean
@@ -12,7 +11,6 @@
   }
 
   const {
-    loading = false,
     selected = false,
     indeterminate = false,
     disabled = false,
@@ -20,11 +18,7 @@
   }: Props = $props()
 </script>
 
-{#if loading}
-  <div class="h-12 w-12 flex items-center justify-center text-gray-100">
-    <Icon.Spinner size={21} />
-  </div>
-{:else if disabled}
+{#if disabled}
   <div
     class="w-12 h-12 rounded-full text-primary-200 dark:text-primary-700 transition-colors duration-200 flex items-center justify-center"
     aria-label="Disabled"
