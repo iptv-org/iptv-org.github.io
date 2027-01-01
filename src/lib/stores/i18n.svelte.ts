@@ -118,10 +118,6 @@ export const i18n = {
     const val = dictionary.feeds?.[`${feedId}/name`]
     return typeof val === 'string' && val ? val : fallback
   },
-  feedAltNames(feedId: string, fallback: string[] = []): string[] {
-    const val = dictionary.feeds?.[`${feedId}/alt_names`]
-    return Array.isArray(val) && val.length ? val : fallback
-  },
   channelNetwork(id: string, fallback: string | null = null): string | null {
     const val = dictionary.channels?.[id + '/network']
     return typeof val === 'string' && val ? val : fallback

@@ -17,7 +17,6 @@ export interface SdkFeed {
   channel: string
   id: string
   name: string
-  alt_names?: string[]
   is_main: boolean
   broadcast_area?: string[]
   languages?: string[]
@@ -237,7 +236,6 @@ export interface NestedFeed {
   channelId: string
   streamId: string
   name: string
-  altNames: string[]
   isMain: boolean
   isBlocked: boolean
   isClosed: boolean
@@ -336,7 +334,6 @@ export interface SearchableChannel {
   _streamUrls: string[]
   _streamIds: string[]
   _feedNames: string[]
-  _feedAltNames: string[]
   _logoUrls: string[]
   _broadcastAreaNames: string[]
   _localized: string[]

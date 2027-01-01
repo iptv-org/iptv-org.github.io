@@ -31,7 +31,6 @@
   const modal = getContext<ModalContext>('modal')
 
   const displayName = $derived(i18n.feedName(feed.id, feed.name))
-  const displayAltNames = $derived(i18n.feedAltNames(feed.id, feed.altNames || []))
 
   const localizedFieldset = $derived.by(() => {
     const fields: DetailsField[] = []
@@ -43,13 +42,6 @@
         name: i18n.t('name'),
         type: 'string',
         value: { text: displayName }
-      })
-    }
-    if (displayAltNames.length) {
-      fields.push({
-        name: i18n.t('alt_names'),
-        type: 'string[]',
-        value: displayAltNames.map(text => ({ text }))
       })
     }
     if (feed.broadcastArea?.length) {

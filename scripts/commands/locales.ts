@@ -361,7 +361,9 @@ export async function compileLocales(
           languages: mergedLanguages,
           locations: mergedLocations,
           channels: channelTranslations as Record<string, string | string[]>,
-          feeds: feedTranslations as Record<string, string | string[]>,
+          feeds: Object.fromEntries(
+            Object.entries(feedTranslations).filter(([key]) => key.endsWith('/name'))
+          ) as Record<string, string | string[]>,
           locales: mergedLocales
         }
 

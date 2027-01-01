@@ -281,7 +281,6 @@ export function buildChannelData(ch: SdkChannel, ctx: ChannelBuildContext): Buil
   const broadcastAreaSet = new Set<string>()
   const videoFormatSet = new Set<string>()
   const feedNames: string[] = []
-  const feedAltNameSet = new Set<string>()
   const streamIds: string[] = []
 
   const nestedFeeds: NestedFeed[] = rawFeeds.map(f => {
@@ -297,7 +296,6 @@ export function buildChannelData(ch: SdkChannel, ctx: ChannelBuildContext): Buil
     for (const area of f.broadcast_area || []) broadcastAreaSet.add(area)
     if (f.format) videoFormatSet.add(f.format)
     feedNames.push(f.name)
-    for (const alt of f.alt_names || []) feedAltNameSet.add(alt)
     streamIds.push(`${ch.id}@${f.id}`)
 
     const streamId = `${ch.id}@${f.id}`
@@ -308,7 +306,6 @@ export function buildChannelData(ch: SdkChannel, ctx: ChannelBuildContext): Buil
       channelId: ch.id,
       streamId,
       name: f.name,
-      altNames: f.alt_names || [],
       isMain: Boolean(f.is_main),
       isBlocked,
       isClosed,
@@ -437,7 +434,6 @@ export function buildChannelData(ch: SdkChannel, ctx: ChannelBuildContext): Buil
     _streamUrls: streams.map(s => s.url),
     _streamIds: streamIds,
     _feedNames: feedNames,
-    _feedAltNames: Array.from(feedAltNameSet),
     _logoUrls: allChannelLogos.map(l => l.url),
     _broadcastAreaNames: broadcastAreaNames,
     _localized: collectLocalizedTerms(ch, streamIds, broadcastAreaCodes, allLanguages, ctx)
