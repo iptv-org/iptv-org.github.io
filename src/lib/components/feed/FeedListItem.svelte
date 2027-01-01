@@ -36,6 +36,8 @@
   const localizedFieldset = $derived.by(() => {
     const fields: HTMLPreviewField[] = []
 
+    fields.push({ name: i18n.t('id'), type: 'string', value: { text: feed.id } })
+
     if (displayAltNames.length) {
       fields.push({
         name: i18n.t('alt_names'),
