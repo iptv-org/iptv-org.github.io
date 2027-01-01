@@ -76,6 +76,7 @@ export function indexDataset(
       channel: logo.channel,
       feed: logo.feed || null,
       isMainFeed: logo.isMainFeed,
+      feedName: feed?.name ?? null,
       in_use: logo.in_use,
       tags: logo.tags,
       width: logo.width,

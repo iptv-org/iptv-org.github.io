@@ -23,7 +23,7 @@
       fields.push({
         name: i18n.t('feed'),
         type: 'string',
-        value: { text: logo.feed }
+        value: { text: i18n.feedName(logo.channel, logo.feed, logo.feedName ?? logo.feed) }
       })
     }
 

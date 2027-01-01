@@ -169,6 +169,7 @@ export interface CleanLogo {
   channel: string
   feed: string | null
   isMainFeed: boolean
+  feedName: string | null
   in_use: boolean
   tags: string[]
   width: number
