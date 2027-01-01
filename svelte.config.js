@@ -14,6 +14,8 @@ const config = {
         !/\.DS_Store/.test(filename) &&
         !filename.startsWith('data/channels/') &&
         !filename.startsWith('data/streams.') &&
+        // cached by the service worker on first use instead
+        filename !== 'data/searchable.json' &&
         (!filename.startsWith('data/locales/') ||
           filename === 'data/locales/en.json' ||
           filename === 'data/locales/manifest.json' ||
