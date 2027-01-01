@@ -1,4 +1,4 @@
-import { SITE_ORIGIN } from '../../constants'
+import { SITE_ORIGIN } from '../constants'
 import type {
   ChannelDetail,
   ChannelIndexStub,

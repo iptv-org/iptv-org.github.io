@@ -4,9 +4,9 @@
   "private": true,
   "scripts": {
     "act:update": "act workflow_dispatch -W .github/workflows/update.yml",
-    "data:compile": "tsx scripts/commands/data/compile.ts",
-    "dev": "npm run data:compile && vite dev --host",
-    "build": "npm run data:compile && vite build",
+    "compile": "node scripts/commands/run.mjs",
+    "dev": "npm run compile && vite dev --host",
+    "build": "npm run compile && vite build",
     "preview": "npm run build && vite preview --host",
     "prepare": "svelte-kit sync",
     "postbuild": "npx svelte-sitemap -d https://iptv-org.github.io -o docs",

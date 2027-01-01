@@ -1,13 +1,13 @@
 import { describe, test, expect } from 'vitest'
 import path from 'node:path'
-import { buildChannelData, buildChannelHistory } from '../../../scripts/commands/data/channelBuilder'
-import { indexDataset } from '../../../scripts/commands/data/indexers'
+import { buildChannelData, buildChannelHistory } from '../../scripts/commands/channelBuilder'
+import { indexDataset } from '../../scripts/commands/indexers'
 import {
   buildBaseLocale,
   buildLocationHierarchy,
   formatLocationName
-} from '../../../scripts/commands/data/locales'
-import type { SdkCollection, SdkDataset, TranslationMaps } from '../../../scripts/commands/data/types'
+} from '../../scripts/commands/locales'
+import type { SdkCollection, SdkDataset, TranslationMaps } from '../../scripts/commands/types'
 
 function collection<T>(items: T[]): SdkCollection<T> {
   return { all: () => items }
