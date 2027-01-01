@@ -42,7 +42,7 @@ export default defineConfig([
   },
 
   {
-    ignores: ['tests/__data__/**', 'docs/**', '.svelte-kit/**', 'static/**', 'temp/**']
+    ignores: ['tests/__data__/**', 'build/**', '.svelte-kit/**', 'static/**', 'temp/**']
   },
 
   {

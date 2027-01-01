@@ -9,7 +9,6 @@
     "build": "npm run compile && vite build",
     "preview": "npm run build && vite preview --host",
     "prepare": "svelte-kit sync",
-    "postbuild": "npx svelte-sitemap -d https://iptv-org.github.io -o docs",
     "test": "vitest run",
     "lint": "eslint"
   },

@@ -5,6 +5,6 @@ node_modules
 .env
 .env.*
 !.env.example
-/docs
+/build
 /temp
 /static/data
