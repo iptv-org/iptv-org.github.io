@@ -211,7 +211,7 @@
     <div class="w-54 sm:w-70 px-4 hidden lg:flex sm:shrink-0">
       <CodeBlock>{channel.id}</CodeBlock>
     </div>
-    <div class="px-3 sm:pl-4 sm:pr-5 sm:w-full">
+    <div class="pl-3 pr-4 sm:pr-5 sm:w-full">
       <div class="text-right flex justify-end space-x-3 items-center">
         {#if channel.feedsCount}
           <button
