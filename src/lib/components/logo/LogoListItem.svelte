@@ -11,7 +11,21 @@
   let { logo }: Props = $props()
 
   const localizedFieldset = $derived.by(() => {
-    const fields: HTMLPreviewField[] = []
+    const fields: HTMLPreviewField[] = [
+      {
+        name: 'url',
+        type: 'external_link',
+        value: { href: logo.url, label: logo.url, title: logo.url }
+      }
+    ]
+
+    if (logo.feed) {
+      fields.push({
+        name: i18n.t('feed'),
+        type: 'string',
+        value: { text: logo.feed }
+      })
+    }
 
     if (logo.format) {
       fields.push({
