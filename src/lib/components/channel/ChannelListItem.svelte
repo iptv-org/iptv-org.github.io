@@ -133,10 +133,7 @@
 <div
   class="border-b last:border-b-0 last:rounded-b-md border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-primary-750"
 >
-  <div
-    class="min-h-16 sm:h-16 py-2 flex items-center relative"
-    style="content-visibility: auto contain-intrinsic-size: auto 64px "
-  >
+  <div class="min-h-16 sm:h-16 py-2 flex items-center relative">
     <div class="px-4 sm:pl-10 sm:pr-16 w-28 sm:w-50 flex shrink-0 items-center justify-center">
       <div class="inline-flex items-center justify-center whitespace-nowrap overflow-hidden">
         {#if channel.mainLogoUrl}
@@ -183,10 +180,7 @@
         {/if}
       </div>
       {#if displayAltNames.length > 0}
-        <div
-          class="text-sm text-gray-400 line-clamp-1"
-          title={displayAltNames.join(', ')}
-        >
+        <div class="text-sm text-gray-400 line-clamp-1" title={displayAltNames.join(', ')}>
           {displayAltNames.join(', ')}
         </div>
       {/if}
@@ -207,7 +201,7 @@
     <div class="w-54 sm:w-70 px-4 hidden lg:flex sm:shrink-0">
       <CodeBlock>{channel.id}</CodeBlock>
     </div>
-    <div class="px-3 sm:pl-4 sm:pr-5 sm:w-20">
+    <div class="px-3 sm:pl-4 sm:pr-5 sm:w-full">
       <div class="text-right flex justify-end space-x-3 items-center">
         {#if channel.feedsCount}
           <button
