@@ -53,7 +53,7 @@
       placeholder={i18n.t('search_placeholder')}
     />
     <div
-      class="absolute right-1 top-1 bottom-1 pr-1 pl-5 text-gray-400 flex items-center rounded-md bg-gradient-to-l from-white dark:from-primary-750 to-transparent from-60%"
+      class="absolute right-1 top-1 bottom-1 pr-1 pl-5 text-gray-400 flex items-center rounded-md bg-linear-to-l from-white dark:from-primary-750 to-transparent from-60%"
       class:h-8.5={version === 'default'}
       class:h-7.5={version === 'mini'}
     >

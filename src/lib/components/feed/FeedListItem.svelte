@@ -168,7 +168,7 @@
             {#if feed.hasStreams}
               <button
                 onclick={showStreams}
-                class="text-sm text-gray-400 inline-flex space-x-1 flex items-center hover:text-blue-500 dark:hover:text-blue-400 cursor-pointer"
+                class="text-sm text-gray-400 inline-flex space-x-1 items-center hover:text-blue-500 dark:hover:text-blue-400 cursor-pointer"
                 title={i18n.t('streams')}
               >
                 <Icon.Stream size={20} />
@@ -178,7 +178,7 @@
             {#if feed.hasGuides}
               <button
                 onclick={showGuides}
-                class="text-sm text-gray-400 inline-flex space-x-1 flex items-center hover:text-blue-500 dark:hover:text-blue-400 cursor-pointer"
+                class="text-sm text-gray-400 inline-flex space-x-1 items-center hover:text-blue-500 dark:hover:text-blue-400 cursor-pointer"
                 title={i18n.t('guides')}
               >
                 <Icon.Guide size={20} />

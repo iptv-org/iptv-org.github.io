@@ -35,7 +35,7 @@
 {/snippet}
 
 {#snippet renderString(value: HTMLPreviewString)}
-  <span class="break-words" title={value.title}>{value.text}</span>
+  <span class="wrap-break-word" title={value.title}>{value.text}</span>
 {/snippet}
 
 <table class="table-fixed w-full">

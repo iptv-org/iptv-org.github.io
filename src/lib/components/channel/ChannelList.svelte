@@ -37,7 +37,7 @@
   </div>
   {#if channelsPaginated.length < channels.length}
     <button
-      class="flex border-t border-gray-200 dark:border-primary-750 items-center justify-center h-12 w-full text-blue-500 dark:text-blue-400 hover:bg-gray-50 hover:dark:bg-primary-750 focus-visible:outline-0 cursor-pointer"
+      class="flex border-t border-gray-200 dark:border-primary-750 items-center justify-center h-12 w-full text-blue-500 dark:text-blue-400 hover:bg-gray-50 hover:dark:bg-primary-750 focus-visible:outline-none cursor-pointer"
       onclick={showMore}>{i18n.t('show_more')}</button
     >
   {/if}

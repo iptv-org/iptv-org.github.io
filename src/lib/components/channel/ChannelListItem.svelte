@@ -146,7 +146,7 @@
             title="{displayName} {i18n.t('logos')}"
           >
             <img
-              class="block align-middle mx-auto max-w-20 max-h-[2.75rem] text-sm text-gray-400 dark:text-gray-600 cursor-defaults"
+              class="block align-middle mx-auto max-w-20 max-h-[2.75rem] text-sm text-gray-400 dark:text-gray-600 cursor-default"
               loading="lazy"
               referrerpolicy="no-referrer"
               src={channel.mainLogoUrl}
@@ -211,7 +211,7 @@
         {#if channel.feedsCount}
           <button
             onclick={showFeedsPopup}
-            class="text-sm text-gray-400 inline-flex space-x-1 flex items-center hover:text-blue-500 dark:hover:text-blue-400 cursor-pointer"
+            class="text-sm text-gray-400 inline-flex space-x-1 items-center hover:text-blue-500 dark:hover:text-blue-400 cursor-pointer"
           >
             <Icon.Feed size={20} />
             <div>{channel.feedsCount}</div>

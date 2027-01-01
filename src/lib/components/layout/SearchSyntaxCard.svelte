@@ -36,7 +36,7 @@
 
 <Card>
   {#snippet headerLeft()}
-    <div class="text-l font-medium text-gray-800 dark:text-white inline-flex items-center">
+    <div class="font-medium text-gray-800 dark:text-white inline-flex items-center">
       {i18n.t('search_syntax')}
     </div>
   {/snippet}

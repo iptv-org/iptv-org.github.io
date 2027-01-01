@@ -10,7 +10,7 @@
 </script>
 
 <div
-  class="w-full inline-flex justify-between px-4 border-b-[1px] border-gray-200 dark:border-gray-700 last:border-0"
+  class="w-full inline-flex justify-between px-4 border-b border-gray-200 dark:border-gray-700 last:border-0"
 >
   <div class="flex space-x-4 items-center w-full min-h-11 py-3">
     <div class="text-gray-400 w-8 text-sm">{guide.lang}</div>

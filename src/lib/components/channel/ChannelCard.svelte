@@ -174,7 +174,7 @@
 <Card border={variant === 'channelPage'}>
   {#snippet headerLeft()}
     <div>
-      <div class="text-l font-medium text-gray-900 dark:text-white sm:pl-1 space-x-1">
+      <div class="font-medium text-gray-900 dark:text-white sm:pl-1 space-x-1">
         <span>{displayUniqueName}</span>
         {#if isClosed}
           <ClosedBadge {channel} />

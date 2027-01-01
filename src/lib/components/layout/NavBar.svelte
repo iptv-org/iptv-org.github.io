@@ -55,7 +55,7 @@
     class:border-b={scrollY > 0}
   >
     <div class="flex justify-between items-center mx-auto px-3 w-full max-w-7xl">
-      <div class="flex flex-start items-center sm:basis-120 shrink">
+      <div class="flex items-center sm:basis-120 shrink">
         <a href={resolve('/')} class="pr-2" onclick={gotoHomePage}>
           <Logo />
         </a>
@@ -73,7 +73,7 @@
         </div>
       </div>
 
-      <div class="inline-flex items-center space-x-0">
+      <div class="inline-flex items-center">
         {#if scrollY > 150}
           <div class="block sm:hidden">
             <IconButton
@@ -113,7 +113,7 @@
     class:border-b={scrollY > 0}
   >
     <div class="flex justify-between items-center mx-auto px-3 w-full max-w-7xl">
-      <div class="flex flex-start items-center sm:basis-120 shrink">
+      <div class="flex items-center sm:basis-120 shrink">
         <a href={resolve('/')} class="pr-2">
           <Logo />
         </a>
@@ -128,7 +128,7 @@
         </div>
       </div>
 
-      <div class="inline-flex items-center space-x-0">
+      <div class="inline-flex items-center">
         <div class="block sm:hidden">
           <IconButton
             onClick={() => {

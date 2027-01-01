@@ -60,7 +60,7 @@
 <Modal classWindow="pt-14">
   <Card>
     {#snippet headerLeft()}
-      <div class="text-l font-medium text-gray-800 dark:text-white inline-flex items-center">
+      <div class="font-medium text-gray-800 dark:text-white inline-flex items-center">
         <span
           class="inline-flex items-center pr-2 text-sm font-semibold text-gray-500 dark:text-gray-100 rounded-full"
         >
