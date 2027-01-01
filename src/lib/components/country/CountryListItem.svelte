@@ -1,6 +1,7 @@
 <script lang="ts">
   import { ChannelList, SelectButton } from '$lib/components'
   import { downloadMode } from '$lib/stores/downloadMode.svelte'
+  import { search } from '$lib/stores/search.svelte'
   import type { Country, Channel } from '$lib/types'
   import { fade } from 'svelte/transition'
   import * as Icon from '$lib/icons'
@@ -12,13 +13,13 @@
 
   const { country, channels = [] }: Props = $props()
 
-  let expandOverride = $state<{ country: Country.Type; value: boolean } | null>(null)
+  let expandOverride = $state<{ results: Set<string>; value: boolean } | null>(null)
   const isExpanded = $derived(
-    expandOverride?.country === country ? expandOverride.value : country.isExpanded
+    expandOverride?.results === search.searchResults ? expandOverride.value : country.isExpanded
   )
 
   function toggleExpanded() {
-    expandOverride = { country, value: !isExpanded }
+    expandOverride = { results: search.searchResults, value: !isExpanded }
   }
 </script>
 
