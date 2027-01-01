@@ -184,7 +184,7 @@
       </div>
       {#if displayAltNames.length > 0}
         <div
-          class="text-sm text-gray-400 dark:text-gray-400 line-clamp-1"
+          class="text-sm text-gray-400 line-clamp-1"
           title={displayAltNames.join(', ')}
         >
           {displayAltNames.join(', ')}
@@ -204,10 +204,10 @@
         {/if}
       </div>
     </div>
-    <div class="w-54 sm:w-[280px] px-4 hidden lg:flex sm:shrink-0">
+    <div class="w-54 sm:w-70 px-4 hidden lg:flex sm:shrink-0">
       <CodeBlock>{channel.id}</CodeBlock>
     </div>
-    <div class="sm:w-full px-3 sm:pl-4 sm:pr-5 sm:w-20">
+    <div class="px-3 sm:pl-4 sm:pr-5 sm:w-20">
       <div class="text-right flex justify-end space-x-3 items-center">
         {#if channel.feedsCount}
           <button

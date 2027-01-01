@@ -166,7 +166,7 @@
 </header>
 
 <main class="bg-slate-50 dark:bg-primary-850 min-h-screen min-w-0 w-full">
-  <section class="max-w-[960px] mx-auto px-2 pt-16 sm:pt-20 pb-20 overflow-hidden min-h-full">
+  <section class="max-w-240 mx-auto px-2 pt-16 sm:pt-20 pb-20 overflow-hidden min-h-full">
     <SearchField
       bind:this={searchField}
       onSubmit={() => {

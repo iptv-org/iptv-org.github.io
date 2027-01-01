@@ -12,7 +12,7 @@
 
 <div class="px-2 w-full fixed bottom-2 sm:bottom-20 flex justify-center pointer-events-none">
   <div
-    class="h-16 px-3 py-3 w-full min-w-[300px] sm:w-[540px] bg-primary-850 rounded-lg pointer-events-auto"
+    class="h-16 px-3 py-3 w-full min-w-75 sm:w-135 bg-primary-850 rounded-lg pointer-events-auto"
   >
     <div class="flex justify-between items-center gap-2 w-full max-w-7xl">
       <div class="text-sm text-gray-400 font-mono pl-1 sm:pl-2 min-w-0 truncate whitespace-nowrap">

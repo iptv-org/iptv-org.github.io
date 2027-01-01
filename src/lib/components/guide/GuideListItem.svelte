@@ -15,7 +15,7 @@
   <div class="flex space-x-4 items-center w-full min-h-11 py-3">
     <div class="text-gray-400 w-8 text-sm">{guide.lang}</div>
     <a
-      class="whitespace-nowrap text-sm text-gray-600 dark:text-gray-100 hover:text-blue-500 hover:underline inline-flex align-middle max-w-[50%] w-full items-center space-x-1"
+      class="whitespace-nowrap text-sm text-gray-600 dark:text-gray-100 hover:text-blue-500 hover:underline inline-flex align-middle max-w-1/2 w-full items-center space-x-1"
       href={guide.url}
       title={guide.url}
       target="_blank"

@@ -65,7 +65,7 @@
     {#each fieldset as field (field.name)}
       {#if field}
         <tr>
-          <td class="align-top w-[135px] sm:w-[200px]">
+          <td class="align-top w-34 sm:w-50">
             <div
               class="flex pr-3 sm:pr-5 pb-3 text-sm text-gray-500 sm:whitespace-nowrap dark:text-gray-400 lowercase"
             >

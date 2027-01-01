@@ -154,7 +154,7 @@
           />
         </div>
         <div
-          class="w-full text-gray-600 dark:text-white overflow-hidden pl-2 md:w-[260px] md:shrink-0 flex items-center space-x-2"
+          class="w-full text-gray-600 dark:text-white overflow-hidden pl-2 md:w-65 md:shrink-0 flex items-center space-x-2"
         >
           <div class="truncate whitespace-nowrap">{displayName}</div>
           {#if feed.isMain}
@@ -166,7 +166,7 @@
         <div class="w-full hidden md:flex overflow-hidden">
           <CodeBlock>{feed.id}</CodeBlock>
         </div>
-        <div class="text-right flex justify-end items-center w-[140px] shrink-0">
+        <div class="text-right flex justify-end items-center w-35 shrink-0">
           <div class="flex space-x-5 items-center px-2 h-10">
             {#if feed.hasStreams}
               <button

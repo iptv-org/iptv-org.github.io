@@ -52,7 +52,7 @@
 {#if version === 'default'}
   <nav
     class={[
-      'py-2.5 w-full h-[61px] bg-[#f8fafc] dark:bg-primary-850 text-gray-500 dark:text-gray-400 border-gray-200 dark:border-gray-700',
+      'py-2.5 w-full h-15 bg-[#f8fafc] dark:bg-primary-850 text-gray-500 dark:text-gray-400 border-gray-200 dark:border-gray-700',
       scrollY > 0 && 'border-b'
     ]}
   >
@@ -112,7 +112,7 @@
 {:else if version === 'channelPage'}
   <nav
     class={[
-      'py-2.5 w-full h-[61px] bg-[#f8fafc] dark:bg-primary-850 text-gray-500 dark:text-gray-400 border-gray-200 dark:border-gray-700',
+      'py-2.5 w-full h-15 bg-[#f8fafc] dark:bg-primary-850 text-gray-500 dark:text-gray-400 border-gray-200 dark:border-gray-700',
       scrollY > 0 && 'border-b'
     ]}
   >

@@ -69,7 +69,7 @@
         {displayUniqueName}
       </div>
       {#if channel.launchedYear || channel.closedYear}
-        <div class="flex space-x-[2px] truncate text-gray-400">
+        <div class="flex space-x-0.5 truncate text-gray-400">
           {#if channel.launchedYear}
             <div>{channel.launchedYear}</div>
           {:else}
