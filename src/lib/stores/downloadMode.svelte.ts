@@ -103,10 +103,10 @@ class DownloadModeState {
   getLocalizedTitle(stream: Stream.Type): string {
     const hasChannelTrans = Boolean(i18n.data.channels?.[`${stream.channelId}/name`])
     const hasFeedTrans = Boolean(
-      stream.feedId && i18n.data.feeds?.[`${stream.feedId}/name`]
+      !stream.isMainFeed && stream.feedId && i18n.data.feeds?.[`${stream.feedId}/name`]
     )
 
-    if (!hasChannelTrans && !hasFeedTrans) {
+    if (!hasChannelTrans && !hasFeedTrans && !stream.hasDuplicateName) {
       return stream.fullTitle
     }
 
@@ -114,9 +114,10 @@ class DownloadModeState {
     const channelTitle = stream.hasDuplicateName
       ? `${channelName} (${i18n.countryName(stream.channelCountry)})`
       : channelName
-    const feedName = stream.feedId
-      ? i18n.feedName(stream.feedId, stream.feedName || '')
-      : ''
+    const feedName =
+      !stream.isMainFeed && stream.feedId
+        ? i18n.feedName(stream.feedId, stream.feedName || '')
+        : ''
     let baseTitle = feedName ? `${channelTitle} ${feedName}` : channelTitle
     if (stream.feedFormat) baseTitle += ` (${stream.feedFormat})`
     if (stream.labels?.length) baseTitle += ` [${stream.labels.join(', ')}]`

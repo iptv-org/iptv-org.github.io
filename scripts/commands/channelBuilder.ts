@@ -204,7 +204,8 @@ export function buildChannelData(ch: SdkChannel, ctx: ChannelBuildContext): Buil
     rawStream: SdkStream,
     feedId: string | null,
     feedName?: string,
-    feedFormat?: string | null
+    feedFormat?: string | null,
+    isMainFeed = false
   ): FullStream {
     const tvgId = feedId ? `${ch.id}@${feedId}` : ch.id
     const formStreamName = feedName ? `${formChannelName} ${feedName}` : formChannelName
@@ -215,7 +216,7 @@ export function buildChannelData(ch: SdkChannel, ctx: ChannelBuildContext): Buil
         : []
 
     let fullTitle = formChannelName
-    if (feedName) fullTitle += ` ${feedName}`
+    if (feedName && !isMainFeed) fullTitle += ` ${feedName}`
     if (feedFormat) fullTitle += ` (${feedFormat})`
     if (labels.length > 0) fullTitle += ` [${labels.join(', ')}]`
 
@@ -228,6 +229,7 @@ export function buildChannelData(ch: SdkChannel, ctx: ChannelBuildContext): Buil
       hasDuplicateName,
       feedId,
       feedName: feedName || null,
+      isMainFeed,
       feedFormat: feedFormat || null,
       fullTitle,
       url: rawStream.url,
@@ -260,6 +262,7 @@ export function buildChannelData(ch: SdkChannel, ctx: ChannelBuildContext): Buil
       hasDuplicateName,
       feedId,
       feedName: feedName || null,
+      isMainFeed,
       feedFormat: fullStream.feedFormat,
       labels: fullStream.labels,
       fullTitle: fullStream.fullTitle,
@@ -292,7 +295,7 @@ export function buildChannelData(ch: SdkChannel, ctx: ChannelBuildContext): Buil
     const key = `${ch.id}:${f.id}`
     const fLogos = indexed.feedLogos.get(key) || []
     const fStreams = (indexed.feedStreams.get(key) || []).map(s =>
-      buildFullStream(s, f.id, f.name, f.format)
+      buildFullStream(s, f.id, f.name, f.format, Boolean(f.is_main))
     )
     const fGuides = indexed.feedGuides.get(key) || []
 

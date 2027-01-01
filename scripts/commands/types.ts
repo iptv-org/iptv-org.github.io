@@ -198,6 +198,7 @@ export interface FullStream {
   hasDuplicateName: boolean
   feedId: string | null
   feedName: string | null
+  isMainFeed: boolean
   feedFormat: string | null
   fullTitle: string
   url: string
@@ -220,6 +221,7 @@ export interface StreamIndexItem {
   hasDuplicateName: boolean
   feedId: string | null
   feedName: string | null
+  isMainFeed: boolean
   feedFormat: string | null
   labels: string[]
   fullTitle: string

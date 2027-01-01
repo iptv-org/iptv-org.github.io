@@ -180,7 +180,8 @@ describe('data compiler', () => {
     )
 
     expect(streams).toHaveLength(1)
-    expect(streams[0].fullTitle).toBe('Andorra TV (Andorra) SD (576i) [Geo-blocked]')
+    expect(streams[0].fullTitle).toBe('Andorra TV (Andorra) (576i) [Geo-blocked]')
+    expect(streams[0].isMainFeed).toBe(true)
     expect(streams[0].verticalResolution).toBe(576)
     expect(streams[0].categories).toEqual(['general'])
     expect(streams[0].feedId).toBe('SD')
@@ -214,5 +215,38 @@ describe('data compiler', () => {
 
     expect(detail.streams[0].feedId).toBeNull()
     expect(detail.streams[0].feedName).toBeNull()
+  })
+
+  test('non-main feed streams include feed name in fullTitle', async () => {
+    const dataset = createMockDataset()
+    dataset.feeds = collection([
+      {
+        channel: 'AndorraTV.ad',
+        id: 'HD',
+        name: 'HD',
+        is_main: false,
+        format: '1080p'
+      }
+    ])
+    dataset.streams = collection([
+      {
+        channel: 'AndorraTV.ad',
+        feed: 'HD',
+        url: 'https://example.com/hd.m3u8'
+      }
+    ])
+    const channels = dataset.channels.all()
+    const baseLocale = await buildBaseLocale(dataset, path.join(process.cwd(), 'locales'))
+    const duplicateChannelIds = new Set<string>()
+    const { streams } = buildChannelData(channels[0], {
+      baseLocale,
+      locationHierarchy: buildLocationHierarchy(dataset),
+      duplicateChannelIds,
+      translations: createEmptyTranslations(),
+      indexed: indexDataset(dataset, channels, baseLocale, duplicateChannelIds)
+    })
+
+    expect(streams[0].isMainFeed).toBe(false)
+    expect(streams[0].fullTitle).toBe('Andorra TV HD (1080p)')
   })
 })
