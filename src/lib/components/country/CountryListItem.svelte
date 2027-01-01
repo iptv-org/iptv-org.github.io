@@ -12,17 +12,14 @@
 
   const { country, channels = [] }: Props = $props()
 
-  let isExpanded = $state(false)
+  let expandOverride = $state<{ country: Country.Type; value: boolean } | null>(null)
+  const isExpanded = $derived(
+    expandOverride?.country === country ? expandOverride.value : country.isExpanded
+  )
 
   function toggleExpanded() {
-    isExpanded = !isExpanded
+    expandOverride = { country, value: !isExpanded }
   }
-
-  $effect(() => {
-    const _isEpanded = country.isExpanded
-
-    isExpanded = _isEpanded
-  })
 </script>
 
 {#if channels.length}

@@ -72,11 +72,13 @@
   const isLoading = $derived(!search.isReady || channels.length === 0)
   const isSpinnerActive = $derived(isLoading || search.isSearching)
 
+  const allChannelGroups = $derived(Object.groupBy(channels, channel => channel.countryCode))
+
   const channelGroups = $derived.by(() => {
     void search.searchResults.size
     const hasQuery = untrack(() => !!search.query)
 
-    if (!hasQuery) return Object.groupBy(channels, channel => channel.countryCode)
+    if (!hasQuery) return allChannelGroups
 
     const groups: Record<string, Channel.Stub[]> = {}
     for (const channel of channels) {
@@ -98,12 +100,13 @@
     const currentGroups = channelGroups
     const query = untrack(() => search.query)
     const hasQuery = !!query && query.trim() !== DEFAULT_QUERY
+    const includeStreams = downloadMode.isEnabled
 
     const results = []
     for (const [code, country] of Object.entries(i18n.data.countries)) {
       const groupChannels = currentGroups[code] || []
       const isExpanded = hasQuery && groupChannels.length > 0
-      const streams = groupChannels.flatMap(ch => ch.streams)
+      const streams = includeStreams ? groupChannels.flatMap(ch => ch.streams) : []
 
       results.push({
         code,
