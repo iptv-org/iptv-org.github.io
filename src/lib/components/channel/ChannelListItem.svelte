@@ -220,7 +220,7 @@
           >
             <Icon.Feed size={20} />
             <div>{channel.feedsCount}</div>
-            <div class="hidden md:block">
+            <div class={['hidden md:block', downloadMode.isEnabled && 'hidden']}>
               {(channel.feedsCount === 1 ? i18n.t('feed') : i18n.t('feeds')).toLowerCase()}
             </div>
           </button>
