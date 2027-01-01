@@ -13,9 +13,9 @@
   const localizedFieldset = $derived.by(() => {
     const fields: HTMLPreviewField[] = [
       {
-        name: 'url',
-        type: 'external_link',
-        value: { href: logo.url, label: logo.url, title: logo.url }
+        name: i18n.t('url'),
+        type: 'string',
+        value: { text: logo.url }
       }
     ]
 
@@ -27,11 +27,11 @@
       })
     }
 
-    if (logo.format) {
+    if (logo.tags?.length) {
       fields.push({
-        name: i18n.t('format'),
-        type: 'string',
-        value: { text: logo.format }
+        name: i18n.t('tags'),
+        type: 'string[]',
+        value: logo.tags.map(text => ({ text }))
       })
     }
 
@@ -51,11 +51,11 @@
       })
     }
 
-    if (logo.tags?.length) {
+    if (logo.format) {
       fields.push({
-        name: i18n.t('tags'),
-        type: 'string[]',
-        value: logo.tags.map(text => ({ text }))
+        name: i18n.t('format'),
+        type: 'string',
+        value: { text: logo.format }
       })
     }
 
