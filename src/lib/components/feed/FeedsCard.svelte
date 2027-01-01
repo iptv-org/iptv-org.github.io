@@ -17,8 +17,8 @@
   const sortedFeeds = $derived(
     [...feeds].sort((a, b) => {
       if (a.isMain !== b.isMain) return a.isMain ? -1 : 1
-      const nameA = i18n.feedName(a.channelId, a.id, a.name)
-      const nameB = i18n.feedName(b.channelId, b.id, b.name)
+      const nameA = i18n.feedName(a.id, a.name)
+      const nameB = i18n.feedName(b.id, b.name)
       return nameA.localeCompare(nameB, i18n.code)
     })
   )

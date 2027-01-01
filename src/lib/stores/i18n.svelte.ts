@@ -114,12 +114,12 @@ export const i18n = {
     const val = dictionary.channels?.[id + '/alt_names']
     return Array.isArray(val) && val.length ? val : fallback
   },
-  feedName(channelId: string, feedId: string, fallback: string): string {
-    const val = dictionary.feeds?.[`${channelId}@${feedId}/name`]
+  feedName(feedId: string, fallback: string): string {
+    const val = dictionary.feeds?.[`${feedId}/name`]
     return typeof val === 'string' && val ? val : fallback
   },
-  feedAltNames(channelId: string, feedId: string, fallback: string[] = []): string[] {
-    const val = dictionary.feeds?.[`${channelId}@${feedId}/alt_names`]
+  feedAltNames(feedId: string, fallback: string[] = []): string[] {
+    const val = dictionary.feeds?.[`${feedId}/alt_names`]
     return Array.isArray(val) && val.length ? val : fallback
   },
   channelNetwork(id: string, fallback: string | null = null): string | null {

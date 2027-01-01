@@ -30,8 +30,8 @@
 
   const modal = getContext<ModalContext>('modal')
 
-  const displayName = $derived(i18n.feedName(feed.channelId, feed.id, feed.name))
-  const displayAltNames = $derived(i18n.feedAltNames(feed.channelId, feed.id, feed.altNames || []))
+  const displayName = $derived(i18n.feedName(feed.id, feed.name))
+  const displayAltNames = $derived(i18n.feedAltNames(feed.id, feed.altNames || []))
 
   const localizedFieldset = $derived.by(() => {
     const fields: HTMLPreviewField[] = []
