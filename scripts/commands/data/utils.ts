@@ -40,6 +40,10 @@ export function parseVerticalResolution(quality: string | null | undefined): num
   return match ? parseInt(match[1], 10) : 0
 }
 
+export function buildUrl(base: string, params: Record<string, string>): string {
+  return `${base}?${new URLSearchParams(params).toString()}`
+}
+
 export function getRefLabel(ref: string): string {
   if (/issues|pull/.test(ref)) {
     const issueId = ref.split('/').pop()

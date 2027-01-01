@@ -9,7 +9,9 @@ import type {
   SdkFeed,
   SdkStream
 } from './types'
-import { getRefLabel, pushToMap } from './utils'
+import { buildUrl, getRefLabel, pushToMap } from './utils'
+
+const DB_ISSUES_URL = 'https://github.com/iptv-org/database/issues/new'
 
 export function indexDataset(
   baseData: SdkDataset,
@@ -63,22 +65,6 @@ export function indexDataset(
     const feed = logo.feed ? feedByKey.get(`${logo.channel}:${logo.feed}`) : undefined
     const displayName = feed ? `${channelLabel} ${feed.name}` : channelLabel
 
-    const editParams = new URLSearchParams({
-      labels: 'logos:edit',
-      template: '08_logos_edit.yml',
-      title: `Edit: ${displayName} Logo`,
-      feed_id: logo.feed || '',
-      channel_id: logo.channel,
-      logo_url: logo.url
-    })
-    const removeParams = new URLSearchParams({
-      labels: 'logos:remove',
-      template: '09_logos_remove.yml',
-      title: `Remove: ${displayName} Logo`,
-      feed_id: logo.feed || '',
-      channel_id: logo.channel,
-      logo_url: logo.url
-    })
     const cleanLogo: CleanLogo = {
       hash: `${streamId}#${logo.url}`,
       streamId,
@@ -90,8 +76,22 @@ export function indexDataset(
       height: logo.height,
       format: logo.format,
       url: logo.url,
-      editUrl: `https://github.com/iptv-org/database/issues/new?${editParams.toString()}`,
-      removeUrl: `https://github.com/iptv-org/database/issues/new?${removeParams.toString()}`
+      editUrl: buildUrl(DB_ISSUES_URL, {
+        labels: 'logos:edit',
+        template: '08_logos_edit.yml',
+        title: `Edit: ${displayName} Logo`,
+        feed_id: logo.feed || '',
+        channel_id: logo.channel,
+        logo_url: logo.url
+      }),
+      removeUrl: buildUrl(DB_ISSUES_URL, {
+        labels: 'logos:remove',
+        template: '09_logos_remove.yml',
+        title: `Remove: ${displayName} Logo`,
+        feed_id: logo.feed || '',
+        channel_id: logo.channel,
+        logo_url: logo.url
+      })
     }
 
     if (logo.feed) {

@@ -1,4 +1,4 @@
-import type { HTMLPreviewField } from '$lib/components/HTMLPreview/types'
+import type { HTMLPreviewField } from '$lib/types/htmlPreview'
 import * as BlocklistRecord from './blocklistRecord'
 import type { Stream } from '.'
 import * as Logo from './logo'

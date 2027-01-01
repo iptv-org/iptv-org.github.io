@@ -15,7 +15,11 @@ import type {
   TranslationMaps
 } from './types'
 import { formatLocationName } from './locales'
-import { parseVerticalResolution } from './utils'
+import { buildUrl, parseVerticalResolution } from './utils'
+
+const DB_ISSUES_URL = 'https://github.com/iptv-org/database/issues/new'
+const IPTV_ISSUES_URL = 'https://github.com/iptv-org/iptv/issues/new'
+const IPTV_DISCUSSIONS_URL = 'https://github.com/iptv-org/iptv/discussions/new'
 
 export interface ChannelBuildContext {
   baseLocale: CompiledLocale
@@ -221,19 +225,6 @@ export function buildChannelData(ch: SdkChannel, ctx: ChannelBuildContext): Buil
     if (rawStream.quality) fullTitle += ` (${rawStream.quality})`
     if (labels.length > 0) fullTitle += ` [${labels.join(', ')}]`
 
-    const editParams = new URLSearchParams({
-      labels: 'streams:edit',
-      template: '2_streams_edit.yml',
-      title: `Edit: ${formStreamName}`,
-      stream_url: rawStream.url
-    })
-    const reportParams = new URLSearchParams({
-      labels: 'streams:remove',
-      template: '3_streams_report.yml',
-      title: `Report: ${formStreamName}`,
-      stream_url: rawStream.url
-    })
-
     const fullStream: FullStream = {
       hash: `${ch.id}#${feedId || 'main'}#${streamCounter++}`,
       id: tvgId,
@@ -248,8 +239,18 @@ export function buildChannelData(ch: SdkChannel, ctx: ChannelBuildContext): Buil
       labels,
       logoUrl: primaryLogo || '',
       categories: categoryNames,
-      editUrl: `https://github.com/iptv-org/iptv/issues/new?${editParams.toString()}`,
-      reportUrl: `https://github.com/iptv-org/iptv/issues/new?${reportParams.toString()}`
+      editUrl: buildUrl(IPTV_ISSUES_URL, {
+        labels: 'streams:edit',
+        template: '2_streams_edit.yml',
+        title: `Edit: ${formStreamName}`,
+        stream_url: rawStream.url
+      }),
+      reportUrl: buildUrl(IPTV_ISSUES_URL, {
+        labels: 'streams:remove',
+        template: '3_streams_report.yml',
+        title: `Report: ${formStreamName}`,
+        stream_url: rawStream.url
+      })
     }
 
     streams.push(fullStream)
@@ -288,39 +289,6 @@ export function buildChannelData(ch: SdkChannel, ctx: ChannelBuildContext): Buil
     const streamId = `${ch.id}@${f.id}`
     const fullName = `${formChannelName} ${f.name}`
 
-    const addLogoParams = new URLSearchParams({
-      labels: 'logos:add',
-      template: '07_logos_add.yml',
-      title: `Add: ${fullName} Logo`,
-      channel_id: ch.id,
-      feed_id: f.id
-    })
-    const addStreamParams = new URLSearchParams({
-      labels: 'streams:add',
-      template: '1_streams_add.yml',
-      title: `Add: ${fullName}`,
-      stream_id: streamId
-    })
-    const requestLinkParams = new URLSearchParams({
-      category: 'channel-search',
-      title: fullName,
-      stream_id: streamId
-    })
-    const editFeedParams = new URLSearchParams({
-      labels: 'feeds:edit',
-      template: '05_feeds_edit.yml',
-      title: `Edit: ${fullName}`,
-      feed_id: f.id,
-      channel_id: ch.id
-    })
-    const removeFeedParams = new URLSearchParams({
-      labels: 'feeds:remove',
-      template: '06_feeds_remove.yml',
-      title: `Remove: ${fullName}`,
-      feed_id: f.id,
-      channel_id: ch.id
-    })
-
     return {
       id: f.id,
       channelId: ch.id,
@@ -344,34 +312,61 @@ export function buildChannelData(ch: SdkChannel, ctx: ChannelBuildContext): Buil
       hasGuides: fGuides.length > 0,
       guidesCount: fGuides.length,
       pageUrl: new URL(`/channels/${countrySlug}/${slug}#${f.id}`, SITE_ORIGIN).toString(),
-      addLogoUrl: `https://github.com/iptv-org/database/issues/new?${addLogoParams.toString()}`,
-      addStreamUrl: `https://github.com/iptv-org/iptv/issues/new?${addStreamParams.toString()}`,
-      requestLinkUrl: `https://github.com/iptv-org/iptv/discussions/new?${requestLinkParams.toString()}`,
-      editUrl: `https://github.com/iptv-org/database/issues/new?${editFeedParams.toString()}`,
-      removeUrl: `https://github.com/iptv-org/database/issues/new?${removeFeedParams.toString()}`
+      addLogoUrl: buildUrl(DB_ISSUES_URL, {
+        labels: 'logos:add',
+        template: '07_logos_add.yml',
+        title: `Add: ${fullName} Logo`,
+        channel_id: ch.id,
+        feed_id: f.id
+      }),
+      addStreamUrl: buildUrl(IPTV_ISSUES_URL, {
+        labels: 'streams:add',
+        template: '1_streams_add.yml',
+        title: `Add: ${fullName}`,
+        stream_id: streamId
+      }),
+      requestLinkUrl: buildUrl(IPTV_DISCUSSIONS_URL, {
+        category: 'channel-search',
+        title: fullName,
+        stream_id: streamId
+      }),
+      editUrl: buildUrl(DB_ISSUES_URL, {
+        labels: 'feeds:edit',
+        template: '05_feeds_edit.yml',
+        title: `Edit: ${fullName}`,
+        feed_id: f.id,
+        channel_id: ch.id
+      }),
+      removeUrl: buildUrl(DB_ISSUES_URL, {
+        labels: 'feeds:remove',
+        template: '06_feeds_remove.yml',
+        title: `Remove: ${fullName}`,
+        feed_id: f.id,
+        channel_id: ch.id
+      })
     }
   })
 
   const allLanguages = Array.from(languageSet)
   const uniqueName = `${ch.name} (${ch.country})`
-  const addFeedUrl = `https://github.com/iptv-org/database/issues/new?${new URLSearchParams({
+  const addFeedUrl = buildUrl(DB_ISSUES_URL, {
     labels: 'feeds:add',
     template: '04_feeds_add.yml',
     title: `Add: ${formChannelName} Feed`,
     channel_id: ch.id
-  }).toString()}`
-  const addStreamUrl = `https://github.com/iptv-org/iptv/issues/new?${new URLSearchParams({
+  })
+  const addStreamUrl = buildUrl(IPTV_ISSUES_URL, {
     labels: 'streams:add',
     template: '1_streams_add.yml',
     title: `Add: ${formChannelName}`,
     stream_id: ch.id
-  }).toString()}`
-  const addLogoUrl = `https://github.com/iptv-org/database/issues/new?${new URLSearchParams({
+  })
+  const addLogoUrl = buildUrl(DB_ISSUES_URL, {
     labels: 'logos:add',
     template: '07_logos_add.yml',
     title: `Add: ${formChannelName} Logo`,
     channel_id: ch.id
-  }).toString()}`
+  })
 
   const indexStub: ChannelIndexStub = {
     id: ch.id,
@@ -448,18 +443,18 @@ export function buildChannelData(ch: SdkChannel, ctx: ChannelBuildContext): Buil
   const history = buildChannelHistory(ch, indexed)
 
   const pageUrl = new URL(`/channels/${countrySlug}/${slug}`, SITE_ORIGIN).toString()
-  const editUrl = `https://github.com/iptv-org/database/issues/new?${new URLSearchParams({
+  const editUrl = buildUrl(DB_ISSUES_URL, {
     labels: 'channels:edit',
     template: '02_channels_edit.yml',
     title: `Edit: ${formChannelName}`,
     id: ch.id
-  }).toString()}`
-  const removeUrl = `https://github.com/iptv-org/database/issues/new?${new URLSearchParams({
+  })
+  const removeUrl = buildUrl(DB_ISSUES_URL, {
     labels: 'channels:remove',
     template: '03_channels_remove.yml',
     title: `Remove: ${formChannelName}`,
     id: ch.id
-  }).toString()}`
+  })
 
   const detail: ChannelDetail = {
     id: ch.id,
