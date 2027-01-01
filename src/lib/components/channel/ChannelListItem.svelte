@@ -93,6 +93,7 @@
 
       modal.open(StreamsCard, {
         streams,
+        title: displayUniqueName,
         addStreamUrl: detail.addStreamUrl,
         onClose: () => modal.close()
       })

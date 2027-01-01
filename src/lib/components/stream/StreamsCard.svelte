@@ -6,11 +6,12 @@
 
   interface Props {
     streams: Stream.Type[]
+    title?: string
     addStreamUrl?: string
     onClose?: () => void
   }
 
-  const { streams, addStreamUrl, onClose = () => {} }: Props = $props()
+  const { streams, title, addStreamUrl, onClose = () => {} }: Props = $props()
 </script>
 
 <Card>
@@ -20,7 +21,7 @@
         class="inline-flex items-center pr-2 text-sm font-semibold text-gray-500 dark:text-gray-100 rounded-full"
       >
         <Icon.Stream size={21} />
-      </span><span>{i18n.t('streams')}</span>
+      </span><span>{title ?? i18n.t('streams')}</span>
     </div>
   {/snippet}
   {#snippet headerRight()}
