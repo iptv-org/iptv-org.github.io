@@ -43,9 +43,24 @@ export function indexDataset(baseData: SdkDataset, allChannels: SdkChannel[]): I
   const channelLogos = new Map<string, CleanLogo[]>()
   const feedLogos = new Map<string, CleanLogo[]>()
   for (const logo of baseData.logos.all()) {
-    const encodedUrl = encodeURIComponent(logo.url)
-    const feedParam = logo.feed ? `&feed_id=${logo.feed}` : ''
-    const streamId = logo.feed ? `${logo.channel}@${logo.feed}` : logo.channel
+    const feedParam = logo.feed ? `@${logo.feed}` : ''
+    const streamId = `${logo.channel}${feedParam}`
+    const editParams = new URLSearchParams({
+      labels: 'logos:edit',
+      template: '08_logos_edit.yml',
+      title: `Edit: ${streamId} Logo`,
+      feed_id: logo.feed || '',
+      channel_id: logo.channel,
+      logo_url: logo.url
+    })
+    const removeParams = new URLSearchParams({
+      labels: 'logos:remove',
+      template: '09_logos_remove.yml',
+      title: `Remove: ${streamId} Logo`,
+      feed_id: logo.feed || '',
+      channel_id: logo.channel,
+      logo_url: logo.url
+    })
     const cleanLogo: CleanLogo = {
       hash: `${streamId}#${logo.url}`,
       streamId,
@@ -57,8 +72,8 @@ export function indexDataset(baseData: SdkDataset, allChannels: SdkChannel[]): I
       height: logo.height,
       format: logo.format,
       url: logo.url,
-      editUrl: `https://github.com{logo.channel}${feedParam}&logo_url=${encodedUrl}`,
-      removeUrl: `https://github.com{logo.channel}${feedParam}&logo_url=${encodedUrl}`
+      editUrl: `https://github.com/iptv-org/database/issues/new?${editParams.toString()}`,
+      removeUrl: `https://github.com/iptv-org/database/issues/new?${removeParams.toString()}`
     }
 
     if (logo.feed) {

@@ -13,16 +13,6 @@
   const { version = 'default', onSearchButtonClick = () => {} } = $props()
 
   let scrollY = $state(0)
-  let locales = $state<Array<{ code: string; name: string }>>([{ code: 'en', name: 'English' }])
-
-  const displayLocales = $derived(
-    locales
-      .map(loc => ({
-        code: loc.code,
-        name: i18n.localeName(loc.code, loc.name)
-      }))
-      .sort((a, b) => a.name.localeCompare(b.name, i18n.code))
-  )
 
   function scrollToTop() {
     document.body.scrollIntoView()
@@ -47,26 +37,12 @@
     window.open('https://github.com/iptv-org/', '_blank', 'noreferrer')
   }
 
-  function handleLocaleChange(event: Event) {
-    const select = event.currentTarget as HTMLSelectElement
-    i18n.setLocale(select.value)
-  }
-
   onMount(async () => {
     darkMode.init()
 
     // Ensure standalone channel pages also load saved locale
     if (Object.keys(i18n.data.ui).length === 0) {
       i18n.init()
-    }
-
-    try {
-      const res = await fetch('/data/locales/manifest.json')
-      if (res.ok) {
-        locales = await res.json()
-      }
-    } catch {
-      // Keep default ['en'] fallback
     }
   })
 </script>

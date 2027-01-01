@@ -3,7 +3,6 @@
   import { downloadMode } from '$lib/downloadMode.svelte'
   import { channelModal } from '$lib/channelModal.svelte'
   import type { ModalContext } from '$lib/modal.svelte'
-  import { pluralize } from '$lib/utils'
   import { toast } from '@zerodevx/svelte-toast'
   import { pushState } from '$app/navigation'
   import { i18n } from '$lib/i18n.svelte'
@@ -216,7 +215,9 @@
           >
             <Icon.Feed size={20} />
             <div>{channel.feedsCount}</div>
-            <div class="hidden md:block">{pluralize(channel.feedsCount, i18n.t('feed'))}</div>
+            <div class="hidden md:block">
+              {(channel.feedsCount === 1 ? i18n.t('feed') : i18n.t('feeds')).toLowerCase()}
+            </div>
           </button>
           <button
             onclick={showStreamsPopup}

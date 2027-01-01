@@ -1,3 +1,5 @@
+import { SvelteMap } from 'svelte/reactivity'
+
 export interface CompiledLocale {
   ui: Record<string, string>
   categories: Record<string, { name: string; description: string }>
@@ -16,7 +18,7 @@ export interface LocationMeta {
   parent?: string | null
 }
 
-const cache = new Map<string, CompiledLocale>()
+const cache = new SvelteMap<string, CompiledLocale>()
 
 let currentCode = $state('en')
 let isLoading = $state(false)
@@ -28,12 +30,6 @@ let dictionary = $state<CompiledLocale>({
   languages: {},
   locations: {}
 })
-
-interface LocationMeta {
-  country?: string
-  subdivision?: string | null
-  parent?: string | null
-}
 
 let locationHierarchy = $state<Record<string, LocationMeta>>({})
 
@@ -186,7 +182,7 @@ export const i18n = {
     const year = Number(match[1])
     const month = match[2] ? Number(match[2]) - 1 : 0
     const day = match[3] ? Number(match[3]) : 1
-    const date = new Date(Date.UTC(year, month, day))
+    const timestamp = Date.UTC(year, month, day)
 
     try {
       const options: Intl.DateTimeFormatOptions = match[3]
@@ -195,7 +191,7 @@ export const i18n = {
           ? { year: 'numeric', month: 'short', timeZone: 'UTC' }
           : { year: 'numeric', timeZone: 'UTC' }
 
-      return new Intl.DateTimeFormat(currentCode, options).format(date)
+      return new Intl.DateTimeFormat(currentCode, options).format(timestamp)
     } catch {
       return value
     }

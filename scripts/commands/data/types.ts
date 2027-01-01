@@ -44,6 +44,7 @@ export interface SdkStream {
   referrer?: string | null
   user_agent?: string | null
   quality?: string | null
+  label?: string | null
   labels?: string[]
 }
 
@@ -330,6 +331,7 @@ export interface SearchableChannel {
 export interface ChannelDetail {
   id: string
   name: string
+  hasDuplicateName: boolean
   uniqueName: string
   alt_names?: string[]
   network?: string | null

@@ -34,8 +34,9 @@ export async function load({ params }) {
       channel,
       feeds: channel.feeds ?? []
     }
-  } catch (err: any) {
-    if (err?.code === 'ENOENT' || err?.status === 404) {
+  } catch (err: unknown) {
+    const errorObj = err as { code?: string; status?: number }
+    if (errorObj?.code === 'ENOENT' || errorObj?.status === 404) {
       throw error(404, 'Channel not found')
     }
 

@@ -1,63 +1,180 @@
-import { describe, test, expect, beforeEach, vi, beforeAll, afterEach, afterAll } from 'vitest'
-import compileCommand, { compile, load } from '../../../scripts/commands/data/compile'
-import { pathToFileURL } from 'node:url'
-import * as glob from 'glob'
-import fs from 'fs-extra'
+import { describe, test, expect } from 'vitest'
+import path from 'node:path'
+import { buildChannelData, buildChannelHistory } from '../../../scripts/commands/data/channelBuilder'
+import { indexDataset } from '../../../scripts/commands/data/indexers'
+import {
+  buildBaseLocale,
+  buildLocationHierarchy,
+  formatLocationName
+} from '../../../scripts/commands/data/locales'
+import type { SdkCollection, SdkDataset, TranslationMaps } from '../../../scripts/commands/data/types'
 
-vi.hoisted(() => {
-  vi.stubEnv('DATA_DIR', 'tests/__data__/input/data')
-  vi.stubEnv('STATIC_DIR', 'tests/__data__/output')
-})
-
-describe('compile', () => {
-  beforeAll(() => {
-    if (process.env.DEBUG !== 'true') {
-      vi.spyOn(console, 'log').mockImplementation(() => {})
-    }
-  })
-
-  afterAll(() => {
-    vi.restoreAllMocks()
-    vi.unstubAllEnvs()
-  })
-
-  beforeEach(() => {
-    fs.emptyDirSync('tests/__data__/output')
-  })
-
-  afterEach(() => {})
-
-  test('compile()', async () => {
-    const rawData = await load()
-    const output = compile(rawData)
-
-    expect(output.feeds[0].streamId).toBe('AndorraTV.ad@SD')
-    expect(output.feeds[0].isBlocked).toBe(true)
-    expect(output.feeds[0].isClosed).toBe(true)
-  })
-
-  test('it can compile valid output', async () => {
-    expect(process.env.DATA_DIR).toBe('tests/__data__/input/data')
-    expect(process.env.STATIC_DIR).toBe('tests/__data__/output')
-
-    await compileCommand()
-
-    const files = glob.sync('tests/__data__/expected/compile/**/*.msgpack').map(filepath => {
-      const fileUrl = pathToFileURL(filepath).toString()
-      const pathToRemove = pathToFileURL('tests/__data__/expected/compile/').toString()
-
-      return fileUrl.replace(pathToRemove, '')
-    })
-
-    files.forEach((filepath: string) => {
-      const actual = content(`tests/__data__/output/${filepath}`)
-      const expected = content(`tests/__data__/expected/compile/${filepath}`)
-
-      expect(actual, filepath).toEqual(expected)
-    })
-  })
-})
-
-function content(filepath: string): Buffer {
-  return fs.readFileSync(pathToFileURL(filepath))
+function collection<T>(items: T[]): SdkCollection<T> {
+  return { all: () => items }
 }
+
+function createMockDataset(): SdkDataset {
+  return {
+    channels: collection([
+      {
+        id: 'AndorraTV.ad',
+        name: 'Andorra TV',
+        country: 'AD',
+        alt_names: ['ATV'],
+        network: 'RTVA',
+        owners: ['RTVA'],
+        categories: ['general'],
+        is_nsfw: false,
+        launched: '1995-01-01',
+        closed: '2020-01-01',
+        replaced_by: 'AndorraTV2.ad',
+        website: 'https://www.andorradifusio.ad/'
+      },
+      {
+        id: 'AndorraTV2.ad',
+        name: 'Andorra TV',
+        country: 'AD',
+        categories: ['general'],
+        is_nsfw: false,
+        launched: '2020-01-01'
+      }
+    ]),
+    feeds: collection([
+      {
+        channel: 'AndorraTV.ad',
+        id: 'SD',
+        name: 'SD',
+        is_main: true,
+        broadcast_area: ['c/AD', 'ct/AD-07-AndorraLaVella'],
+        languages: ['cat'],
+        timezones: ['Europe/Andorra'],
+        format: '576i'
+      }
+    ]),
+    logos: collection([
+      {
+        channel: 'AndorraTV.ad',
+        feed: null,
+        in_use: true,
+        tags: [],
+        width: 512,
+        height: 512,
+        format: 'PNG',
+        url: 'https://example.com/logo.png'
+      }
+    ]),
+    streams: collection([
+      {
+        channel: 'AndorraTV.ad',
+        feed: 'SD',
+        title: 'Andorra TV',
+        url: 'https://example.com/stream.m3u8',
+        quality: '720p',
+        label: 'Geo-blocked'
+      }
+    ]),
+    guides: collection([
+      {
+        channel: 'AndorraTV.ad',
+        feed: 'SD',
+        site: 'epg.example.com',
+        site_id: 'andorratv',
+        site_name: 'EPG Example',
+        lang: 'ca'
+      }
+    ]),
+    blocklist: collection([
+      {
+        channel: 'AndorraTV.ad',
+        reason: 'dmca',
+        ref: 'https://github.com/iptv-org/iptv/issues/1234'
+      }
+    ]),
+    categories: collection([
+      { id: 'general', name: 'General', description: 'General channels' }
+    ]),
+    regions: collection([{ code: 'EUR', name: 'Europe' }]),
+    countries: collection([{ code: 'AD', name: 'Andorra', flag: '🇦🇩' }]),
+    languages: collection([{ code: 'cat', name: 'Catalan' }]),
+    subdivisions: collection([{ code: 'AD-07', name: 'Andorra la Vella', country: 'AD' }]),
+    cities: collection([
+      {
+        code: 'AD-07-AndorraLaVella',
+        name: 'Andorra la Vella',
+        country: 'AD',
+        subdivision: 'AD-07'
+      }
+    ]),
+    locales: collection([{ code: 'en', name: 'English', namespaces: [] }])
+  }
+}
+
+function createEmptyTranslations(): TranslationMaps {
+  return {
+    channels: new Map(),
+    feeds: new Map(),
+    countries: new Map(),
+    locations: new Map(),
+    categories: new Map(),
+    languages: new Map()
+  }
+}
+
+describe('data compiler', () => {
+  test('builds base locale and formats hierarchical location names', async () => {
+    const dataset = createMockDataset()
+    const baseLocale = await buildBaseLocale(dataset, path.join(process.cwd(), 'locales'))
+    const hierarchy = buildLocationHierarchy(dataset)
+
+    expect(baseLocale.countries.AD.name).toBe('Andorra')
+    expect(baseLocale.categories.general.name).toBe('General')
+    expect(formatLocationName('c/AD', baseLocale, hierarchy)).toBe('Andorra')
+    expect(formatLocationName('ct/AD-07-AndorraLaVella', baseLocale, hierarchy)).toBe(
+      'Andorra, Andorra la Vella, Andorra la Vella'
+    )
+  })
+
+  test('indexes dataset and compiles channel, feed, stream fullTitle, and history', async () => {
+    const dataset = createMockDataset()
+    const allChannels = dataset.channels.all()
+    const baseLocale = await buildBaseLocale(dataset, path.join(process.cwd(), 'locales'))
+    const locationHierarchy = buildLocationHierarchy(dataset)
+    const indexed = indexDataset(dataset, allChannels)
+
+    const { indexStub, searchable, streams, detail } = buildChannelData(allChannels[0], {
+      baseLocale,
+      locationHierarchy,
+      duplicateChannelIds: new Set(['AndorraTV.ad', 'AndorraTV2.ad']),
+      translations: createEmptyTranslations(),
+      indexed
+    })
+
+    expect(indexStub.hasDuplicateName).toBe(true)
+    expect(indexStub.isBlocked).toBe(true)
+    expect(indexStub.isClosed).toBe(true)
+    expect(indexStub.blocklistRecords[0].refLabel).toBe('#1234')
+
+    expect(detail.hasDuplicateName).toBe(true)
+    expect(detail.pageUrl).toBe('https://iptv-org.github.io/channels/ad/AndorraTV')
+    expect(detail.editUrl).toContain('https://github.com/iptv-org/database/issues/new?')
+    expect(detail.feeds[0].streamId).toBe('AndorraTV.ad@SD')
+    expect(detail.feeds[0].isBlocked).toBe(true)
+    expect(detail.feeds[0].isClosed).toBe(true)
+    expect(detail.feeds[0].pageUrl).toBe('https://iptv-org.github.io/channels/ad/AndorraTV#SD')
+    expect(detail.feeds[0].addStreamUrl).toContain('https://github.com/iptv-org/iptv/issues/new?')
+
+    expect(streams).toHaveLength(1)
+    expect(streams[0].labels).toEqual(['Geo-blocked'])
+    expect(streams[0].fullTitle).toBe('Andorra TV (720p) [Geo-blocked]')
+    expect(streams[0].verticalResolution).toBe(720)
+    expect(streams[0].editUrl).toContain('https://github.com/iptv-org/iptv/issues/new?')
+
+    expect(searchable._countryName).toBe('Andorra')
+    expect(searchable._languageNames).toEqual(['Catalan'])
+
+    const history = buildChannelHistory(allChannels[0], indexed)
+    expect(history).toHaveLength(2)
+    expect(history[0].type).toBe('channel')
+    expect(history[1].type).toBe('channel')
+  })
+})
