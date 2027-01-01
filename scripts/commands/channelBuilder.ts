@@ -17,6 +17,7 @@ import type {
 } from './types'
 import { formatLocationName } from './locales'
 import { buildUrl, parseVerticalResolution } from './utils'
+import { findStreamLogo, sortLogos } from '../../src/lib/utils/logos'
 
 const DB_ISSUES_URL = 'https://github.com/iptv-org/database/issues/new'
 const IPTV_ISSUES_URL = 'https://github.com/iptv-org/iptv/issues/new'
@@ -37,10 +38,18 @@ export interface BuiltChannelResult {
   detail: ChannelDetail
 }
 
+function getChannelLogos(channelId: string, indexed: IndexedData) {
+  const feeds = indexed.feedsByChannel.get(channelId) || []
+
+  return sortLogos([
+    ...(indexed.channelLogos.get(channelId) || []),
+    ...feeds.flatMap(f => indexed.feedLogos.get(`${channelId}:${f.id}`) || [])
+  ])
+}
+
 function toHistoryChannel(c: SdkChannel, indexed: IndexedData): HistoryChannel {
   const [s, cnt] = c.id.split('.')
-  const logos = indexed.channelLogos.get(c.id) || []
-  const mainLogo = logos.find(l => l.in_use) || logos[0] || null
+  const mainLogo = getChannelLogos(c.id, indexed)[0]
 
   return {
     id: c.id,
@@ -124,26 +133,6 @@ export function buildChannelHistory(targetCh: SdkChannel, indexed: IndexedData):
   return history.length > 1 ? history : []
 }
 
-function findPrimaryLogoUrl(
-  chLogos: ReturnType<IndexedData['channelLogos']['get']>,
-  rawFeeds: ReturnType<IndexedData['feedsByChannel']['get']>,
-  chId: string,
-  indexed: IndexedData
-): string | null {
-  const inUseChannelLogo = chLogos?.find(l => l.in_use)?.url
-  if (inUseChannelLogo) return inUseChannelLogo
-
-  if (rawFeeds) {
-    for (const f of rawFeeds) {
-      const fLogos = indexed.feedLogos.get(`${chId}:${f.id}`)
-      const inUseFeedLogo = fLogos?.find(l => l.in_use)?.url
-      if (inUseFeedLogo) return inUseFeedLogo
-    }
-  }
-
-  return chLogos?.[0]?.url || null
-}
-
 function collectLocalizedTerms(
   ch: SdkChannel,
   streamIds: string[],
@@ -200,7 +189,9 @@ export function buildChannelData(ch: SdkChannel, ctx: ChannelBuildContext): Buil
   const blocklistRecords = indexed.blocklistByChannel.get(ch.id) || []
   const isBlocked = blocklistRecords.length > 0
 
-  const primaryLogo = findPrimaryLogoUrl(chLogos, rawFeeds, ch.id, indexed)
+  const sortedLogos = getChannelLogos(ch.id, indexed)
+  const primaryLogo = sortedLogos[0]?.url || null
+  const streamLogo = findStreamLogo(sortedLogos)?.url || ''
   const categoryNames = (ch.categories || []).map(id => baseLocale.categories[id]?.name ?? id)
   const hasDuplicateName = duplicateChannelIds.has(ch.id)
   const countryName = baseLocale.countries[ch.country]?.name || ch.country
@@ -239,7 +230,7 @@ export function buildChannelData(ch: SdkChannel, ctx: ChannelBuildContext): Buil
       quality: rawStream.quality || null,
       verticalResolution: parseVerticalResolution(rawStream.quality),
       labels,
-      logoUrl: primaryLogo || '',
+      logoUrl: streamLogo,
       categories: categoryNames,
       editUrl: buildUrl(IPTV_ISSUES_URL, {
         labels: 'streams:edit',

@@ -10,6 +10,7 @@ import type {
   SdkStream
 } from './types'
 import { buildUrl, getRefLabel, pushToMap } from './utils'
+import { sortLogos } from '../../src/lib/utils/logos'
 
 const DB_ISSUES_URL = 'https://github.com/iptv-org/database/issues/new'
 
@@ -52,7 +53,7 @@ export function indexDataset(
 
   const channelLogos = new Map<string, CleanLogo[]>()
   const feedLogos = new Map<string, CleanLogo[]>()
-  for (const logo of baseData.logos.all()) {
+  for (const logo of sortLogos(baseData.logos.all())) {
     const feedParam = logo.feed ? `@${logo.feed}` : ''
     const streamId = `${logo.channel}${feedParam}`
     const ch = allChannelsById.get(logo.channel)

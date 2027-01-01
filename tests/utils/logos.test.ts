@@ -1,0 +1,39 @@
+import { describe, test, expect } from 'vitest'
+import { findStreamLogo, sortLogos } from '../../src/lib/utils/logos'
+
+function logo(
+  name: string,
+  data: { feed?: string; in_use?: boolean; format?: string; size?: number }
+) {
+  const { feed = null, in_use = true, format = 'PNG', size = 512 } = data
+
+  return { name, feed, in_use, format, width: size, height: size }
+}
+
+describe('logo ranking', () => {
+  test('sorts by usage, then channel before feed, format and size', () => {
+    const sorted = sortLogos([
+      logo('unused', { in_use: false, format: 'SVG' }),
+      logo('feed', { feed: 'HD', format: 'SVG' }),
+      logo('jpeg', { format: 'JPEG' }),
+      logo('small', { size: 64 }),
+      logo('ideal', {}),
+      logo('svg', { format: 'SVG' })
+    ])
+
+    expect(sorted.map(l => l.name)).toEqual(['svg', 'ideal', 'small', 'jpeg', 'feed', 'unused'])
+  })
+
+  test('uses the same order for streams but takes SVG only as a fallback', () => {
+    const svg = logo('svg', { format: 'SVG' })
+    const jpeg = logo('jpeg', { format: 'JPEG' })
+    const feed = logo('feed', { feed: 'HD' })
+    const unused = logo('unused', { in_use: false })
+
+    expect(findStreamLogo([svg, unused, feed, jpeg])?.name).toBe('jpeg')
+    expect(findStreamLogo([svg, unused, feed])?.name).toBe('feed')
+    expect(findStreamLogo([svg, unused])?.name).toBe('svg')
+    expect(findStreamLogo([svg])?.name).toBe('svg')
+    expect(findStreamLogo([])).toBeNull()
+  })
+})

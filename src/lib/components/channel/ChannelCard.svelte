@@ -3,6 +3,7 @@
   import type { ModalContext } from '$lib/stores/modal.svelte'
   import type { Channel } from '$lib/types'
   import { toast } from '@zerodevx/svelte-toast'
+  import { sortLogos } from '$lib/utils/logos'
   import { i18n } from '$lib/stores/i18n.svelte'
   import { getContext } from 'svelte'
   import {
@@ -31,12 +32,11 @@
   const modal = getContext<ModalContext>('modal')
 
   // Combine channel-level and feed-level logos directly from already-loaded channel detail
-  const allLogos = $derived([
-    ...(channel.logos ?? []),
-    ...(channel.feeds ?? []).flatMap(f => f.logos ?? [])
-  ])
+  const allLogos = $derived(
+    sortLogos([...(channel.logos ?? []), ...(channel.feeds ?? []).flatMap(f => f.logos ?? [])])
+  )
 
-  const mainLogo = $derived(allLogos.find(l => l.in_use) ?? allLogos[0] ?? null)
+  const mainLogo = $derived(allLogos[0] ?? null)
 
   const displayName = $derived(i18n.channelName(channel.id, channel.name))
   const displayUniqueName = $derived(

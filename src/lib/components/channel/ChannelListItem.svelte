@@ -4,6 +4,7 @@
   import { channelModal } from '$lib/stores/channelModal.svelte'
   import type { ModalContext } from '$lib/stores/modal.svelte'
   import { toast } from '@zerodevx/svelte-toast'
+  import { sortLogos } from '$lib/utils/logos'
   import { pushState } from '$app/navigation'
   import { i18n } from '$lib/stores/i18n.svelte'
   import type { Channel, Stream } from '$lib/types'
@@ -107,7 +108,10 @@
     try {
       const detail = await fetchChannelDetail(channel.dataPath)
       // Combine channel-level logos and any feed-specific logos
-      const logos = [...(detail.logos ?? []), ...(detail.feeds ?? []).flatMap(f => f.logos ?? [])]
+      const logos = sortLogos([
+        ...(detail.logos ?? []),
+        ...(detail.feeds ?? []).flatMap(f => f.logos ?? [])
+      ])
 
       modal.open(LogosCard, {
         logos,
