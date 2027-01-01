@@ -39,7 +39,7 @@
       fields.push({
         name: i18n.t('width'),
         type: 'string',
-        value: { text: logo.width }
+        value: { text: `${logo.width} ${i18n.t('px')}` }
       })
     }
 
@@ -47,7 +47,7 @@
       fields.push({
         name: i18n.t('height'),
         type: 'string',
-        value: { text: logo.height }
+        value: { text: `${logo.height} ${i18n.t('px')}` }
       })
     }
 
