@@ -24,6 +24,16 @@ describe('logo ranking', () => {
     expect(sorted.map(l => l.name)).toEqual(['svg', 'ideal', 'small', 'jpeg', 'feed', 'unused'])
   })
 
+  test('prefers the largest SVG', () => {
+    const sorted = sortLogos([
+      logo('ideal', { format: 'SVG' }),
+      logo('large', { format: 'SVG', size: 2000 }),
+      logo('small', { format: 'SVG', size: 64 })
+    ])
+
+    expect(sorted.map(l => l.name)).toEqual(['large', 'ideal', 'small'])
+  })
+
   test('uses the same order for streams but takes SVG only as a fallback', () => {
     const svg = logo('svg', { format: 'SVG' })
     const jpeg = logo('jpeg', { format: 'JPEG' })

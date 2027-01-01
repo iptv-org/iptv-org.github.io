@@ -11,13 +11,20 @@ const FORMAT_RANK: Record<string, number> = { SVG: 2, PNG: 1, APNG: 1, WebP: 1, 
 const distanceFromIdealSize = (logo: SortableLogo) =>
   Math.abs(512 - logo.width) + Math.abs(512 - logo.height)
 
+// SVG scales without quality loss, so the largest one wins instead of the closest to 512px
+function compareSize(a: SortableLogo, b: SortableLogo): number {
+  if (a.format === 'SVG' && b.format === 'SVG') return b.width * b.height - a.width * a.height
+
+  return distanceFromIdealSize(a) - distanceFromIdealSize(b)
+}
+
 export function sortLogos<T extends SortableLogo>(logos: T[]): T[] {
   return [...logos].sort(
     (a, b) =>
       Number(b.in_use) - Number(a.in_use) ||
       Number(!b.feed) - Number(!a.feed) ||
       (FORMAT_RANK[b.format ?? ''] ?? 0) - (FORMAT_RANK[a.format ?? ''] ?? 0) ||
-      distanceFromIdealSize(a) - distanceFromIdealSize(b)
+      compareSize(a, b)
   )
 }
 
