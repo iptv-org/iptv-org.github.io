@@ -2,15 +2,14 @@
   import { SvelteURLSearchParams } from 'svelte/reactivity'
   import { resolve } from '$app/paths'
   import type {
-    HTMLPreviewExternalLink,
-    HTMLPreviewString,
-    HTMLPreviewLink,
-    HTMLPreviewImage,
-    HTMLPreviewField
-  } from '$lib/types/htmlPreview'
+    DetailsExternalLink,
+    DetailsString,
+    DetailsLink,
+    DetailsField
+  } from '$lib/types/details'
 
   interface Props {
-    fieldset: HTMLPreviewField[]
+    fieldset: DetailsField[]
     onClick?: () => void
   }
 
@@ -23,17 +22,7 @@
   }
 </script>
 
-{#snippet renderImage(img: HTMLPreviewImage)}
-  <img
-    src={img.src}
-    alt={img.alt}
-    title={img.title}
-    referrerpolicy="no-referrer"
-    class="border rounded-sm overflow-hidden border-gray-200 bg-[#e6e6e6]"
-  />
-{/snippet}
-
-{#snippet renderExternalLink(ext: HTMLPreviewExternalLink)}
+{#snippet renderExternalLink(ext: DetailsExternalLink)}
   <div class="truncate">
     <a
       href={ext.href}
@@ -45,7 +34,7 @@
   </div>
 {/snippet}
 
-{#snippet renderLink(value: HTMLPreviewLink)}
+{#snippet renderLink(value: DetailsLink)}
   <a
     href={getSearchUrl(value.query)}
     onclick={onClick}
@@ -56,7 +45,7 @@
   </a>
 {/snippet}
 
-{#snippet renderString(value: HTMLPreviewString)}
+{#snippet renderString(value: DetailsString)}
   <span class="wrap-break-word" title={value.title}>{value.text}</span>
 {/snippet}
 
@@ -74,30 +63,28 @@
           </td>
           <td class="align-top w-full overflow-hidden">
             <div class="pb-3 text-sm text-gray-900 dark:text-gray-100">
-              {#if field.type === 'image'}
-                {@render renderImage(field.value as HTMLPreviewImage)}
-              {:else if field.type === 'link'}
+              {#if field.type === 'link'}
                 <div class="truncate">
-                  {@render renderLink(field.value as HTMLPreviewLink)}
+                  {@render renderLink(field.value as DetailsLink)}
                 </div>
               {:else if field.type === 'link[]'}
                 <div class="overflow-hidden text-ellipsis">
-                  {#each field.value as HTMLPreviewLink[] as value, index (value)}
+                  {#each field.value as DetailsLink[] as value, index (value)}
                     {#if index > 0}<br />{/if}
                     {@render renderLink(value)}
                   {/each}
                 </div>
               {:else if field.type === 'external_link'}
-                {@render renderExternalLink(field.value as HTMLPreviewExternalLink)}
+                {@render renderExternalLink(field.value as DetailsExternalLink)}
               {:else if field.type === 'string[]'}
                 <div class="overflow-hidden text-ellipsis">
-                  {#each field.value as HTMLPreviewString[] as value, index (value)}
+                  {#each field.value as DetailsString[] as value, index (value)}
                     {#if index > 0}<br />{/if}
                     {@render renderString(value)}
                   {/each}
                 </div>
               {:else if field.type === 'string'}
-                {@render renderString(field.value as HTMLPreviewString)}
+                {@render renderString(field.value as DetailsString)}
               {/if}
             </div>
           </td>

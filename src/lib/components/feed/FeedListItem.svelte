@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { HTMLPreviewField } from '$lib/types/htmlPreview'
+  import type { DetailsField } from '$lib/types/details'
   import { downloadMode } from '$lib/stores/downloadMode.svelte'
   import type { ModalContext } from '$lib/stores/modal.svelte'
   import { i18n } from '$lib/stores/i18n.svelte'
@@ -10,7 +10,7 @@
   import { page } from '$app/state'
   import {
     StreamsCard,
-    HTMLPreview,
+    Details,
     LogoPreview,
     GuidesCard,
     LogosCard,
@@ -34,7 +34,7 @@
   const displayAltNames = $derived(i18n.feedAltNames(feed.id, feed.altNames || []))
 
   const localizedFieldset = $derived.by(() => {
-    const fields: HTMLPreviewField[] = []
+    const fields: DetailsField[] = []
 
     fields.push({ name: i18n.t('id'), type: 'string', value: { text: feed.id } })
 
@@ -236,7 +236,7 @@
     {#if isExpanded}
       <div class="w-full px-6 pt-5 pb-2 flex-col space-y-5">
         <LogoPreview logo={feed.mainLogo} name={displayName} onClick={() => showLogos()} />
-        <HTMLPreview
+        <Details
           fieldset={localizedFieldset}
           onClick={() => {
             modal.close()

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { HTMLPreviewField } from '$lib/types/htmlPreview'
-  import { HTMLPreview, Menu, Badge } from '$lib/components'
+  import type { DetailsField } from '$lib/types/details'
+  import { Details, Menu, Badge } from '$lib/components'
   import { i18n } from '$lib/stores/i18n.svelte'
   import type { Logo } from '$lib/types'
 
@@ -11,7 +11,7 @@
   let { logo }: Props = $props()
 
   const localizedFieldset = $derived.by(() => {
-    const fields: HTMLPreviewField[] = [
+    const fields: DetailsField[] = [
       {
         name: i18n.t('url'),
         type: 'string',
@@ -94,6 +94,6 @@
     {/if}
   </div>
   <div class="w-full flex px-6 pt-4 pb-2 border-t border-gray-200 dark:border-gray-700">
-    <HTMLPreview fieldset={localizedFieldset} />
+    <Details fieldset={localizedFieldset} />
   </div>
 </div>

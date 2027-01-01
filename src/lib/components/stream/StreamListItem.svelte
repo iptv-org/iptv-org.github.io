@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { HTMLPreviewField } from '$lib/types/htmlPreview'
-  import { Menu, HTMLPreview, SelectButton, IconButton } from '$lib/components'
+  import type { DetailsField } from '$lib/types/details'
+  import { Menu, Details, SelectButton, IconButton } from '$lib/components'
   import { downloadMode } from '$lib/stores/downloadMode.svelte'
   import { i18n } from '$lib/stores/i18n.svelte'
   import type { Stream } from '$lib/types'
@@ -19,7 +19,7 @@
   }
 
   const localizedFieldset = $derived.by(() => {
-    const fields: HTMLPreviewField[] = []
+    const fields: DetailsField[] = []
 
     if (stream.feedId) {
       fields.push({
@@ -131,7 +131,7 @@
     </div>
     {#if isExpanded}
       <div class="w-full flex px-6 pt-5 pb-2">
-        <HTMLPreview fieldset={localizedFieldset} />
+        <Details fieldset={localizedFieldset} />
       </div>
     {/if}
   </div>

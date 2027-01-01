@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { HTMLPreviewField } from '$lib/types/htmlPreview'
+  import type { DetailsField } from '$lib/types/details'
   import type { ModalContext } from '$lib/stores/modal.svelte'
   import type { Channel } from '$lib/types'
   import { toast } from '@zerodevx/svelte-toast'
@@ -8,7 +8,7 @@
   import { getContext } from 'svelte'
   import {
     BlockedBadge,
-    HTMLPreview,
+    Details,
     HistoryBlock,
     ClosedBadge,
     LogoPreview,
@@ -54,7 +54,7 @@
   }
 
   const localizedFieldset = $derived.by(() => {
-    const fields: HTMLPreviewField[] = []
+    const fields: DetailsField[] = []
 
     fields.push({ name: i18n.t('id'), type: 'string', value: { text: channel.id } })
 
@@ -228,7 +228,7 @@
     <div class="pt-3 sm:pt-6 pb-4 sm:pb-7 px-3 sm:px-9 space-y-2">
       <div class="px-1 space-y-5">
         <LogoPreview logo={mainLogo} name={displayName} onClick={showLogos} />
-        <HTMLPreview fieldset={localizedFieldset} />
+        <Details fieldset={localizedFieldset} />
       </div>
 
       {#if channel.hasHistory}
