@@ -1,5 +1,4 @@
 import SearchWorker from '$lib/workers/search.worker?worker'
-import { SvelteSet } from 'svelte/reactivity'
 import { toast } from '@zerodevx/svelte-toast'
 import { DEFAULT_QUERY } from '$lib/constants'
 
@@ -8,7 +7,7 @@ class SearchState {
   isReady = $state(false)
   isSearching = $state(false)
   expandResults = $state(false)
-  searchResults = new SvelteSet<string>()
+  searchResults = $state.raw<Set<string>>(new Set())
   searchWorker: Worker | null = null
 
   init() {
@@ -21,10 +20,7 @@ class SearchState {
       switch (type) {
         case 'SEARCH_RESULTS_CHANGED':
           this.expandResults = payload.expandResults
-          this.searchResults.clear()
-          for (const id of payload.searchResults) {
-            this.searchResults.add(id)
-          }
+          this.searchResults = new Set(payload.searchResults)
           this.isReady = true
           this.isSearching = false
           break
