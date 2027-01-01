@@ -10,7 +10,7 @@
   const state = $derived(downloadMode.getSelectionState(streams))
 </script>
 
-<div class="px-2 w-full fixed bottom-10 sm:bottom-20 flex justify-center pointer-events-none">
+<div class="px-2 w-full fixed bottom-2 sm:bottom-20 flex justify-center pointer-events-none">
   <div
     class="h-16 px-3 py-3 w-full min-w-[300px] max-w-[calc(100%-16px)] sm:w-[540px] bg-primary-850 rounded-lg pointer-events-auto"
   >
