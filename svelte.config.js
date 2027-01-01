@@ -8,7 +8,17 @@ const config = {
       assets: 'build',
       precompress: false,
       strict: true
-    })
+    }),
+    serviceWorker: {
+      files: filename =>
+        !/\.DS_Store/.test(filename) &&
+        !filename.startsWith('data/channels/') &&
+        !filename.startsWith('data/streams.') &&
+        (!filename.startsWith('data/locales/') ||
+          filename === 'data/locales/en.json' ||
+          filename === 'data/locales/manifest.json' ||
+          filename === 'data/locales/locations.json')
+    }
   }
 }
 

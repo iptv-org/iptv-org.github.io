@@ -1,4 +1,4 @@
-import { SearchEngine } from '@iptv-org/sdk'
+import { createIndex, type SearchIndex } from '@freearhey/search-js'
 import { DEFAULT_QUERY } from '$lib/constants'
 
 interface SearchableChannel {
@@ -6,7 +6,7 @@ interface SearchableChannel {
   [key: string]: unknown
 }
 
-let index: ReturnType<typeof SearchEngine.createIndex<SearchableChannel>> | null = null
+let index: SearchIndex<SearchableChannel> | null = null
 let latestQuery = ''
 
 self.onmessage = async (event: MessageEvent) => {
@@ -20,7 +20,7 @@ self.onmessage = async (event: MessageEvent) => {
       if (!res.ok) throw new Error(`Failed to load search index (${res.status})`)
 
       const items: SearchableChannel[] = await res.json()
-      index = SearchEngine.createIndex(items)
+      index = createIndex(items, { searchable: [] })
 
       executeSearch(latestQuery)
       return
