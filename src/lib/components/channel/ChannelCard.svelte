@@ -186,7 +186,7 @@
     </div>
   {/snippet}
   {#snippet headerRight()}
-    <div class="inline-flex w-30 shrink-0 items-center justify-end">
+    <div class="inline-flex shrink-0 items-center justify-end">
       {#if isTouchDevice}
         <IconButton onClick={share} iconName="Share" iconSize={18} title={i18n.t('share')} />
       {/if}

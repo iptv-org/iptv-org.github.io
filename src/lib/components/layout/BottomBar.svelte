@@ -12,13 +12,13 @@
 
 <div class="px-2 w-full fixed bottom-2 sm:bottom-20 flex justify-center pointer-events-none">
   <div
-    class="h-16 px-3 py-3 w-full min-w-[300px] max-w-[calc(100%-16px)] sm:w-[540px] bg-primary-850 rounded-lg pointer-events-auto"
+    class="h-16 px-3 py-3 w-full min-w-[300px] sm:w-[540px] bg-primary-850 rounded-lg pointer-events-auto"
   >
-    <div class="flex justify-between items-center w-full max-w-7xl">
-      <div class="text-sm text-gray-300 font-mono pl-2">
+    <div class="flex justify-between items-center gap-2 w-full max-w-7xl">
+      <div class="text-xs sm:text-sm text-gray-300 font-mono pl-1 sm:pl-2 min-w-0 truncate whitespace-nowrap">
         {i18n.t('selected_streams', { count: downloadMode.selectedStreams.size })}
       </div>
-      <div class="flex space-x-1 sm:space-x-2 items-center">
+      <div class="flex space-x-0.5 sm:space-x-2 items-center shrink-0">
         {#if downloadMode.selectedStreams.size > 0}
           <IconButton
             variant="dark"

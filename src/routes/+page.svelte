@@ -177,18 +177,18 @@
         focusOnSearchField()
       }}
     />
-    <div class="pt-2 pb-6 flex justify-between px-1">
-      <span class="inline-flex text-sm text-gray-500 dark:text-gray-400 font-mono pt-0.5"
-        >{i18n.t('found')}&nbsp;
-        <span class={[isSpinnerActive && 'animate-spin']}
+    <div class="pt-2 pb-6 flex justify-between gap-2 px-1">
+      <span
+        class="inline-flex text-sm text-gray-500 dark:text-gray-400 font-mono pt-0.5 whitespace-nowrap shrink-0"
+        ><span class="hidden sm:inline">{i18n.t('found')}&nbsp;</span><span
+          class={[isSpinnerActive && 'animate-spin']}
           >{isSpinnerActive ? '/' : search.searchResults.size.toLocaleString()}</span
-        >
-        &nbsp;{i18n.t('channels')}</span
+        >&nbsp;{i18n.t('channels')}</span
       >
       <button
         type="button"
         onclick={showSearchSyntax}
-        class="inline-flex text-sm text-gray-500 dark:text-gray-400 font-mono hover:underline hover:text-blue-500 dark:hover:text-blue-400 pt-0.5 cursor-pointer"
+        class="inline-flex text-right text-sm text-gray-500 dark:text-gray-400 font-mono hover:underline hover:text-blue-500 dark:hover:text-blue-400 pt-0.5 cursor-pointer"
       >
         {i18n.t('search_syntax')}
       </button>

@@ -67,7 +67,7 @@
         <tr>
           <td class="align-top w-[135px] sm:w-[200px]">
             <div
-              class="flex pr-5 pb-3 text-sm text-gray-500 whitespace-nowrap dark:text-gray-400 lowercase"
+              class="flex pr-3 sm:pr-5 pb-3 text-sm text-gray-500 sm:whitespace-nowrap dark:text-gray-400 lowercase"
             >
               {field.name}
             </div>
