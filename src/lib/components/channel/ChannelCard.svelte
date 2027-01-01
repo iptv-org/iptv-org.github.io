@@ -163,7 +163,7 @@
   }
 
   async function share() {
-    if (navigator.canShare) {
+    if (navigator.canShare()) {
       try {
         await navigator.share({
           title: displayUniqueName,
