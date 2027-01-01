@@ -1,4 +1,4 @@
-import { createIndex, type SearchIndex } from '@freearhey/search-js'
+import sjs, { type SearchIndex } from '@freearhey/search-js'
 import { DEFAULT_QUERY } from '$lib/constants'
 
 interface SearchableChannel {
@@ -20,7 +20,7 @@ self.onmessage = async (event: MessageEvent) => {
       if (!res.ok) throw new Error(`Failed to load search index (${res.status})`)
 
       const items: SearchableChannel[] = await res.json()
-      index = createIndex(items, { searchable: [] })
+      index = sjs.createIndex(items, { searchable: [] })
 
       executeSearch(latestQuery)
       return

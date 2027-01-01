@@ -3,8 +3,9 @@ declare module '@freearhey/search-js' {
     search(query: string): T[]
   }
 
-  export function createIndex<T>(
-    items: T[],
-    options?: { searchable?: string[] }
-  ): SearchIndex<T>
+  const sjs: {
+    createIndex<T>(items: T[], options?: { searchable?: string[] }): SearchIndex<T>
+  }
+
+  export default sjs
 }
