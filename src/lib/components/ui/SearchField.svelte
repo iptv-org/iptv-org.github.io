@@ -29,10 +29,10 @@
     onSubmit()
   }}
   autocomplete="off"
-  class:w-full={version === 'mini'}
+  class={[version === 'mini' && 'w-full']}
 >
   <label for="search-input" class="sr-only">{i18n.t('search')}</label>
-  <div class="relative" class:w-full={version === 'mini'}>
+  <div class={['relative', version === 'mini' && 'w-full']}>
     <div
       class="flex absolute inset-y-0 left-0 items-center pl-3 pointer-events-none text-gray-500 dark:text-gray-400"
     >
@@ -47,15 +47,17 @@
       id="search-input"
       bind:this={input}
       bind:value={search.query}
-      class:h-10.5={version === 'default'}
-      class:h-9.5={version === 'mini'}
-      class="bg-white border border-gray-300 text-gray-900 focus:outline-none focus:border-blue-500 dark:focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm rounded-md block w-full pl-10 py-2 px-1.5 dark:bg-primary-750 dark:border-primary-700 dark:placeholder-gray-400 dark:text-white placeholder-gray-400"
+      class={[
+        'bg-white border border-gray-300 text-gray-900 focus:outline-none focus:border-blue-500 dark:focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm rounded-md block w-full pl-10 py-2 px-1.5 dark:bg-primary-750 dark:border-primary-700 dark:placeholder-gray-400 dark:text-white placeholder-gray-400',
+        version === 'default' ? 'h-10.5' : version === 'mini' && 'h-9.5'
+      ]}
       placeholder={i18n.t('search_placeholder')}
     />
     <div
-      class="absolute right-1 top-1 bottom-1 pr-1 pl-5 text-gray-400 flex items-center rounded-md bg-linear-to-l from-white dark:from-primary-750 to-transparent from-60%"
-      class:h-8.5={version === 'default'}
-      class:h-7.5={version === 'mini'}
+      class={[
+        'absolute right-1 top-1 bottom-1 pr-1 pl-5 text-gray-400 flex items-center rounded-md bg-linear-to-l from-white dark:from-primary-750 to-transparent from-60%',
+        version === 'default' ? 'h-8.5' : version === 'mini' && 'h-7.5'
+      ]}
     >
       {#if search.query.length}
         <button

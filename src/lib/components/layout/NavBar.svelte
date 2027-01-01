@@ -51,8 +51,10 @@
 
 {#if version === 'default'}
   <nav
-    class="py-2.5 w-full h-[61px] bg-[#f8fafc] dark:bg-primary-850 text-gray-500 dark:text-gray-400 border-gray-200 dark:border-gray-700"
-    class:border-b={scrollY > 0}
+    class={[
+      'py-2.5 w-full h-[61px] bg-[#f8fafc] dark:bg-primary-850 text-gray-500 dark:text-gray-400 border-gray-200 dark:border-gray-700',
+      scrollY > 0 && 'border-b'
+    ]}
   >
     <div class="flex justify-between items-center mx-auto px-3 w-full max-w-7xl">
       <div class="flex items-center sm:basis-120 shrink">
@@ -109,8 +111,10 @@
   </nav>
 {:else if version === 'channelPage'}
   <nav
-    class="py-2.5 w-full h-[61px] bg-[#f8fafc] dark:bg-primary-850 text-gray-500 dark:text-gray-400 border-gray-200 dark:border-gray-700"
-    class:border-b={scrollY > 0}
+    class={[
+      'py-2.5 w-full h-[61px] bg-[#f8fafc] dark:bg-primary-850 text-gray-500 dark:text-gray-400 border-gray-200 dark:border-gray-700',
+      scrollY > 0 && 'border-b'
+    ]}
   >
     <div class="flex justify-between items-center mx-auto px-3 w-full max-w-7xl">
       <div class="flex items-center sm:basis-120 shrink">

@@ -64,6 +64,7 @@
   "language": "Language",
   "search_language": "Search languages...",
   "no_languages_found": "No languages found",
+  "no_streams_available": "No streams available",
   "syntax_cat": "Finds channels that have \"cat\" in their descriptions.",
   "syntax_and": "Finds channels that have \"cat\" AND \"dog\" in their descriptions.",
   "syntax_or": "Finds channels that have \"cat\" OR \"dog\" in their descriptions.",

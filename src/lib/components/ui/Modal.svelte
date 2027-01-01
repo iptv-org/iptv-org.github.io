@@ -75,12 +75,10 @@
     style="z-index: 10000; scrollbar-gutter: stable;"
   >
     {#if modal.component}
-      {@const Content = modal.component}
-
       <div class="flex justify-center p-2 pb-20 sm:py-28 pointer-events-none {classWindowWrap}">
         <div class="w-full max-w-3xl pointer-events-none {classWindow}">
           <div class="pointer-events-auto">
-            <Content {...modal.props} />
+            <modal.component {...modal.props} />
           </div>
         </div>
       </div>

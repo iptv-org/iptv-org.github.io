@@ -156,9 +156,10 @@
 </svelte:head>
 
 <header
-  class:absolute={scrollY <= 150}
-  class:sticky={scrollY > 150}
-  class="z-20 left-0 right-0 min-w-0 flex items-center w-full"
+  class={[
+    'z-20 left-0 right-0 min-w-0 flex items-center w-full',
+    scrollY <= 150 ? 'absolute' : 'sticky'
+  ]}
   style="top: {scrollY > 150 && scrollY <= 210 ? scrollY - 210 : 0}px"
 >
   <NavBar onSearchButtonClick={focusOnSearchField} />
@@ -179,7 +180,7 @@
     <div class="pt-2 pb-6 flex justify-between px-1">
       <span class="inline-flex text-sm text-gray-500 dark:text-gray-400 font-mono pt-0.5"
         >{i18n.t('found')}&nbsp;
-        <span class:animate-spin={isSpinnerActive}
+        <span class={[isSpinnerActive && 'animate-spin']}
           >{isSpinnerActive ? '/' : search.searchResults.size.toLocaleString()}</span
         >
         &nbsp;{i18n.t('channels')}</span

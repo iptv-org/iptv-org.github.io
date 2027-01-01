@@ -43,7 +43,11 @@
   }
 </script>
 
-<div class="relative" use:clickOutside={close}>
+{#snippet renderIcon(LeadingIcon: typeof Icon.Edit)}
+  <LeadingIcon class="text-gray-400" size={16} />
+{/snippet}
+
+<div class="relative" {@attach clickOutside(close)}>
   <IconButton
     onClick={toggleMenu}
     aria-label="Menu"
@@ -62,10 +66,9 @@
       {/if}
       {#each items as item (item.label + item.url)}
         {#if item.visible !== false}
-          {@const LeadingIcon = Icon[item.iconName]}
           <Button onClick={() => openItem(item.url)} label={item.label}>
             {#snippet left()}
-              <LeadingIcon class="text-gray-400" size={16} />
+              {@render renderIcon(Icon[item.iconName])}
             {/snippet}
             {#snippet right()}
               {#if item.external}

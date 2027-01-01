@@ -39,15 +39,14 @@
 </script>
 
 <a
-  class="p-2.5 rounded-md cursor-pointer"
-  class:selected={isSelected}
+  class={['p-2.5 rounded-md cursor-pointer', isSelected && 'selected']}
   onclick={onClick}
   href={channel.pagePath}
   data-sveltekit-reload={page.url.pathname !== '/'}
   tabindex="0"
   title={displayUniqueName}
   id={channel.id}
-  use:scrollToSelected={isSelected}
+  {@attach scrollToSelected(isSelected)}
 >
   <div class="flex-col space-y-2 justify-start h-full">
     <div

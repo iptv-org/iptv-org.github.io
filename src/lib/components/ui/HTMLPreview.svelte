@@ -23,6 +23,28 @@
   }
 </script>
 
+{#snippet renderImage(img: HTMLPreviewImage)}
+  <img
+    src={img.src}
+    alt={img.alt}
+    title={img.title}
+    referrerpolicy="no-referrer"
+    class="border rounded-sm overflow-hidden border-gray-200 bg-[#e6e6e6]"
+  />
+{/snippet}
+
+{#snippet renderExternalLink(ext: HTMLPreviewExternalLink)}
+  <div class="truncate">
+    <a
+      href={ext.href}
+      class="underline hover:text-blue-400"
+      target="_blank"
+      rel="noopener noreferrer external"
+      title={ext.title}>{ext.label}</a
+    >
+  </div>
+{/snippet}
+
 {#snippet renderLink(value: HTMLPreviewLink)}
   <a
     href={getSearchUrl(value.query)}
@@ -53,14 +75,7 @@
           <td class="align-top w-full overflow-hidden">
             <div class="pb-3 text-sm text-gray-900 dark:text-gray-100">
               {#if field.type === 'image'}
-                {@const img = field.value as HTMLPreviewImage}
-                <img
-                  src={img.src}
-                  alt={img.alt}
-                  title={img.title}
-                  referrerpolicy="no-referrer"
-                  class="border rounded-sm overflow-hidden border-gray-200 bg-[#e6e6e6]"
-                />
+                {@render renderImage(field.value as HTMLPreviewImage)}
               {:else if field.type === 'link'}
                 <div class="truncate">
                   {@render renderLink(field.value as HTMLPreviewLink)}
@@ -73,16 +88,7 @@
                   {/each}
                 </div>
               {:else if field.type === 'external_link'}
-                {@const ext = field.value as HTMLPreviewExternalLink}
-                <div class="truncate">
-                  <a
-                    href={ext.href}
-                    class="underline hover:text-blue-400"
-                    target="_blank"
-                    rel="noopener noreferrer external"
-                    title={ext.title}>{ext.label}</a
-                  >
-                </div>
+                {@render renderExternalLink(field.value as HTMLPreviewExternalLink)}
               {:else if field.type === 'string[]'}
                 <div class="overflow-hidden text-ellipsis">
                   {#each field.value as HTMLPreviewString[] as value, index (value)}

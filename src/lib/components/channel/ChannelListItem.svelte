@@ -123,9 +123,10 @@
 
 <div
   transition:fade={{ duration: 200 }}
-  class="w-12 h-16 shrink-0 flex items-center absolute -left-14"
-  class:opacity-0={!downloadMode.isEnabled}
-  class:opacity-100={downloadMode.isEnabled}
+  class={[
+    'w-12 h-16 shrink-0 flex items-center absolute -left-14',
+    downloadMode.isEnabled ? 'opacity-100' : 'opacity-0'
+  ]}
 >
   <SelectButton streams={channel.streams} />
 </div>
@@ -222,9 +223,7 @@
           <button
             onclick={showStreamsPopup}
             disabled={!hasStreams}
-            class={streamButtonClass}
-            class:inline-flex={!downloadMode.isEnabled}
-            class:hidden={downloadMode.isEnabled}
+            class={[streamButtonClass, downloadMode.isEnabled ? 'hidden' : 'inline-flex']}
             title={i18n.t('streams')}
           >
             <Icon.Stream size={20} />

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { i18n } from '$lib/stores/i18n.svelte'
   import { tippy } from '$lib/actions'
   import * as Icon from '$lib/icons'
 
@@ -29,10 +30,10 @@
     aria-label="Disabled"
   >
     <div
-      use:tippy={{
-        content: 'No streams available',
+      {@attach tippy({
+        content: i18n.t('no_streams_available'),
         placement: 'right'
-      }}
+      })}
     >
       <Icon.CheckboxDisabled size={24} />
     </div>

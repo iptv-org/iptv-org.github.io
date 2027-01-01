@@ -14,17 +14,18 @@
 >
   {#each channel.history ?? [] as historyItem (historyItem.key)}
     {#if historyItem.type === 'group'}
-      {@const group = historyItem as Channel.HistoryGroup}
       <div class="pr-1 h-[168px]">
         <div class="h-full rounded-md border border-gray-200 dark:border-primary-700 flex">
-          {#each group.items as item (item.key)}
+          {#each (historyItem as Channel.HistoryGroup).items as item (item.key)}
             <HistoryBlockItem {item} />
           {/each}
         </div>
       </div>
     {:else if historyItem.type === 'channel'}
-      {@const item = historyItem as Channel.HistoryItem}
-      <HistoryBlockItem {item} isSelected={item.channel.id === channel.id} />
+      <HistoryBlockItem
+        item={historyItem as Channel.HistoryItem}
+        isSelected={(historyItem as Channel.HistoryItem).channel.id === channel.id}
+      />
     {/if}
   {/each}
 </div>

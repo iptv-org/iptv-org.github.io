@@ -87,13 +87,15 @@
         {#if displayLocales.length > 0}
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[60vh] overflow-y-auto">
             {#each displayLocales as locale (locale.code)}
-              {@const isSelected = locale.code === i18n.code}
               <button
                 type="button"
                 onclick={() => selectLocale(locale.code)}
-                class="px-3 py-2 rounded-md text-left text-sm flex items-center justify-between transition-colors cursor-pointer {isSelected
-                  ? 'bg-slate-200/70 dark:bg-primary-700 text-gray-900 dark:text-white font-medium'
-                  : 'hover:bg-slate-100 dark:hover:bg-primary-750 text-gray-700 dark:text-gray-200'}"
+                class={[
+                  'px-3 py-2 rounded-md text-left text-sm flex items-center justify-between transition-colors cursor-pointer',
+                  locale.code === i18n.code
+                    ? 'bg-slate-200/70 dark:bg-primary-700 text-gray-900 dark:text-white font-medium'
+                    : 'hover:bg-slate-100 dark:hover:bg-primary-750 text-gray-700 dark:text-gray-200'
+                ]}
               >
                 <div class="truncate pr-2">
                   <div>{locale.name}</div>

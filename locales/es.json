@@ -64,6 +64,7 @@
   "language": "Idioma",
   "search_language": "Buscar idiomas...",
   "no_languages_found": "No se encontraron idiomas",
+  "no_streams_available": "No hay transmisiones disponibles",
   "syntax_cat": "Busca canales que tengan \"cat\" en sus descripciones.",
   "syntax_and": "Busca canales que tengan \"cat\" Y \"dog\" en sus descripciones.",
   "syntax_or": "Busca canales que tengan \"cat\" O \"dog\" en sus descripciones.",

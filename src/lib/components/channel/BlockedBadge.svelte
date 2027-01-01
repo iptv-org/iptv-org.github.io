@@ -41,9 +41,9 @@
 
 <Badge>
   <div
-    use:tippy={{
+    {@attach tippy({
       content: message
-    }}
+    })}
   >
     {i18n.t('blocked')}
   </div>

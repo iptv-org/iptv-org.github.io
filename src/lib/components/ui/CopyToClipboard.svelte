@@ -25,8 +25,7 @@
       type="button"
       onclick={copy}
       disabled={isCompleted}
-      class="relative flex items-center justify-center text-xs w-7 h-7"
-      class:cursor-pointer={!isCompleted}
+      class={['relative flex items-center justify-center text-xs w-7 h-7', !isCompleted && 'cursor-pointer']}
       aria-label={title}
       {title}
     >

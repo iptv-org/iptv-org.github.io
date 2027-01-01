@@ -65,24 +65,27 @@
   })
 </script>
 
-<div class="relative" class:pl-12={downloadMode.isEnabled}>
+<div class={['relative', downloadMode.isEnabled && 'pl-12']}>
   <div
     transition:fade={{ duration: 200 }}
-    class="w-12 h-14 shrink-0 flex items-center absolute left-0"
-    class:opacity-0={!downloadMode.isEnabled}
-    class:opacity-100={downloadMode.isEnabled}
-    class:pointer-events-auto={downloadMode.isEnabled}
-    class:pointer-events-none={!downloadMode.isEnabled}
+    class={[
+      'w-12 h-14 shrink-0 flex items-center absolute left-0',
+      downloadMode.isEnabled
+        ? 'opacity-100 pointer-events-auto'
+        : 'opacity-0 pointer-events-none'
+    ]}
   >
     <SelectButton streams={[{ hash: stream.hash, channelId: stream.channelId }]} />
   </div>
   <div class="w-full rounded-md border border-gray-200 dark:border-gray-700">
     <div
-      class="w-full inline-flex justify-between px-2 py-1.5 border-gray-200 dark:border-gray-700"
-      class:border-b={isExpanded}
+      class={[
+        'w-full inline-flex justify-between px-2 py-1.5 border-gray-200 dark:border-gray-700',
+        isExpanded && 'border-b'
+      ]}
     >
       <div class="flex space-x-2 items-center w-full">
-        <div class:rotate-180={isExpanded}>
+        <div class={[isExpanded && 'rotate-180']}>
           <IconButton
             onClick={toggleIsExpanded}
             size={32}
