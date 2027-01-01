@@ -110,7 +110,7 @@ class DownloadModeState {
       return stream.fullTitle
     }
 
-    const channelName = i18n.channelName(stream.channelId, stream.channelName || stream.title)
+    const channelName = i18n.channelName(stream.channelId, stream.channelName || stream.channelId)
     const feedName = stream.feedId
       ? i18n.feedName(stream.feedId, stream.feedName || '')
       : ''

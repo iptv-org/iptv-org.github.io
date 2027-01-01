@@ -25,7 +25,7 @@
       name: i18n.t('channel'),
       type: 'string',
       value: {
-        text: i18n.channelName(stream.channelId, stream.channelName ?? stream.title)
+        text: i18n.channelName(stream.channelId, stream.channelName ?? stream.channelId)
       }
     })
 

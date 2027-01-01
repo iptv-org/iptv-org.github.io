@@ -173,6 +173,7 @@ describe('data compiler', () => {
     expect(detail.feeds[0].streams[0].labels).toEqual(['Geo-blocked'])
     expect(detail.feeds[0].streams[0].feedId).toBe('SD')
     expect(detail.feeds[0].streams[0].feedName).toBe('SD')
+    expect(detail.feeds[0].streams[0].channelName).toBe('Andorra TV')
     expect(detail.feeds[0].streams[0].editUrl).toContain(
       'https://github.com/iptv-org/iptv/issues/new?'
     )
