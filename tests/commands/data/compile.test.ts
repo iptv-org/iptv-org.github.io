@@ -150,7 +150,6 @@ describe('data compiler', () => {
       indexed
     })
 
-    expect(indexStub.hasDuplicateName).toBe(true)
     expect(indexStub.isBlocked).toBe(true)
     expect(indexStub.isClosed).toBe(true)
     expect(indexStub.blocklistRecords[0].refLabel).toBe('#1234')
@@ -170,15 +169,17 @@ describe('data compiler', () => {
     expect(new URL(detail.feeds[0].addStreamUrl).searchParams.get('title')).toBe(
       'Add: Andorra TV (Andorra) SD'
     )
-
-    expect(streams).toHaveLength(1)
-    expect(streams[0].labels).toEqual(['Geo-blocked'])
-    expect(streams[0].fullTitle).toBe('Andorra TV (720p) [Geo-blocked]')
-    expect(streams[0].verticalResolution).toBe(720)
-    expect(streams[0].editUrl).toContain('https://github.com/iptv-org/iptv/issues/new?')
-    expect(new URL(streams[0].editUrl).searchParams.get('title')).toBe(
+    expect(detail.feeds[0].streams[0].labels).toEqual(['Geo-blocked'])
+    expect(detail.feeds[0].streams[0].editUrl).toContain(
+      'https://github.com/iptv-org/iptv/issues/new?'
+    )
+    expect(new URL(detail.feeds[0].streams[0].editUrl).searchParams.get('title')).toBe(
       'Edit: Andorra TV (Andorra) SD'
     )
+
+    expect(streams).toHaveLength(1)
+    expect(streams[0].fullTitle).toBe('Andorra TV (720p) [Geo-blocked]')
+    expect(streams[0].verticalResolution).toBe(720)
 
     expect(searchable._countryName).toBe('Andorra')
     expect(searchable._languageNames).toEqual(['Catalan'])

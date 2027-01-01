@@ -60,7 +60,7 @@
       modal.open(FeedsCard, {
         feeds: detail.feeds,
         title: displayUniqueName,
-        addFeedUrl: channel.addFeedUrl,
+        addFeedUrl: detail.addFeedUrl,
         onClose: () => modal.close()
       })
     } catch (error) {
@@ -112,7 +112,7 @@
       modal.open(LogosCard, {
         logos,
         title: displayUniqueName,
-        addLogoUrl: channel.addLogoUrl,
+        addLogoUrl: detail.addLogoUrl,
         onClose: () => modal.close()
       })
     } catch (error) {

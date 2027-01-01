@@ -12,6 +12,7 @@ import type {
   SdkChannel,
   SdkStream,
   SearchableChannel,
+  StreamIndexItem,
   TranslationMaps
 } from './types'
 import { formatLocationName } from './locales'
@@ -32,7 +33,7 @@ export interface ChannelBuildContext {
 export interface BuiltChannelResult {
   indexStub: ChannelIndexStub
   searchable: SearchableChannel
-  streams: FullStream[]
+  streams: StreamIndexItem[]
   detail: ChannelDetail
 }
 
@@ -205,7 +206,8 @@ export function buildChannelData(ch: SdkChannel, ctx: ChannelBuildContext): Buil
   const countryName = baseLocale.countries[ch.country]?.name || ch.country
   const formChannelName = hasDuplicateName ? `${ch.name} (${countryName})` : ch.name
 
-  const streams: FullStream[] = []
+  const streams: StreamIndexItem[] = []
+  const streamTitles: string[] = []
   let streamCounter = 0
 
   function buildFullStream(
@@ -253,7 +255,19 @@ export function buildChannelData(ch: SdkChannel, ctx: ChannelBuildContext): Buil
       })
     }
 
-    streams.push(fullStream)
+    streamTitles.push(rawStream.title)
+    streams.push({
+      hash: fullStream.hash,
+      id: fullStream.id,
+      channelId: fullStream.channelId,
+      fullTitle: fullStream.fullTitle,
+      url: fullStream.url,
+      referrer: fullStream.referrer,
+      userAgent: fullStream.userAgent,
+      verticalResolution: fullStream.verticalResolution,
+      logoUrl: fullStream.logoUrl,
+      categories: fullStream.categories
+    })
     return fullStream
   }
 
@@ -371,31 +385,20 @@ export function buildChannelData(ch: SdkChannel, ctx: ChannelBuildContext): Buil
   const indexStub: ChannelIndexStub = {
     id: ch.id,
     name: ch.name,
-    hasDuplicateName,
-    uniqueName,
     altNames: ch.alt_names || [],
-    hasAltNames: (ch.alt_names || []).length > 0,
     countryCode: ch.country,
-    categories: ch.categories || [],
-    isNsfw: ch.is_nsfw,
     isClosed,
     closed: ch.closed || null,
     isBlocked,
     blocklistRecords,
     mainLogoUrl: primaryLogo,
     feedsCount: nestedFeeds.length,
-    languages: allLanguages,
     streams: streams.map(s => ({
       hash: s.hash,
       channelId: s.channelId
     })),
     pagePath: `/channels/${countrySlug}/${slug}`,
-    dataPath: `/data/channels/${ch.id}.json`,
-    feedsPath: `/data/channels/${ch.id}.json`,
-    logosPath: `/data/channels/${ch.id}.json`,
-    addFeedUrl,
-    addStreamUrl,
-    addLogoUrl
+    dataPath: `/data/channels/${ch.id}.json`
   }
 
   const broadcastAreaCodes = Array.from(broadcastAreaSet)
@@ -430,7 +433,7 @@ export function buildChannelData(ch: SdkChannel, ctx: ChannelBuildContext): Buil
     _countryName: baseLocale.countries[ch.country]?.name || ch.country,
     _guideSites: Array.from(new Set(allChannelGuides.map(g => g.site))),
     _guideSiteNames: Array.from(new Set(allChannelGuides.map(g => g.siteName))),
-    _streamTitles: streams.map(s => s.title),
+    _streamTitles: streamTitles,
     _streamUrls: streams.map(s => s.url),
     _streamIds: streamIds,
     _feedNames: feedNames,

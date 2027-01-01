@@ -13,6 +13,7 @@ class DownloadModeState {
   downloadModeWorker = $state<Worker | null>(null)
 
   init() {
+    if (this.downloadModeWorker) return
     this.downloadModeWorker = new DownloadModeWorker()
     this.downloadModeWorker.postMessage({ type: 'INIT' })
     this.downloadModeWorker.onmessage = (event: MessageEvent) => {
@@ -33,6 +34,9 @@ class DownloadModeState {
   }
 
   toggle() {
+    if (!this.isEnabled) {
+      this.init()
+    }
     this.isEnabled = !this.isEnabled
   }
 

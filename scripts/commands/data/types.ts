@@ -207,6 +207,19 @@ export interface FullStream {
   reportUrl: string
 }
 
+export interface StreamIndexItem {
+  hash: string
+  id: string
+  channelId: string
+  fullTitle: string
+  url: string
+  referrer: string | null
+  userAgent: string | null
+  verticalResolution: number
+  logoUrl: string
+  categories: string[]
+}
+
 export interface NestedFeed {
   id: string
   channelId: string
@@ -267,28 +280,17 @@ export type HistoryEntry =
 export interface ChannelIndexStub {
   id: string
   name: string
-  hasDuplicateName: boolean
-  uniqueName: string
   altNames: string[]
-  hasAltNames: boolean
   countryCode: string
-  categories: string[]
-  isNsfw: boolean
   isClosed: boolean
   closed: string | null
   isBlocked: boolean
   blocklistRecords: BlocklistItem[]
   mainLogoUrl: string | null
   feedsCount: number
-  languages: string[]
   streams: Array<{ hash: string; channelId: string }>
   pagePath: string
   dataPath: string
-  feedsPath: string
-  logosPath: string
-  addFeedUrl: string
-  addStreamUrl: string
-  addLogoUrl: string
 }
 
 export interface SearchableChannel {

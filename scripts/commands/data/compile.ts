@@ -7,9 +7,9 @@ import { indexDataset } from './indexers'
 import { compileLocales } from './locales'
 import type {
   ChannelIndexStub,
-  FullStream,
   SdkDataset,
-  SearchableChannel
+  SearchableChannel,
+  StreamIndexItem
 } from './types'
 
 const ROOT_DIR = process.cwd()
@@ -61,7 +61,7 @@ async function main() {
 
   const channelsIndex: ChannelIndexStub[] = []
   const searchableIndex: SearchableChannel[] = []
-  const streamsIndex: FullStream[] = []
+  const streamsIndex: StreamIndexItem[] = []
   const ctx = {
     baseLocale,
     locationHierarchy,

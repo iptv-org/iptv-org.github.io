@@ -27,9 +27,8 @@
 
   onMount(async () => {
     try {
-      // Kick off background worker search + downloadMode immediately
+      // Kick off background worker search immediately
       search.init()
-      downloadMode.init()
 
       // Fetch pre-compiled JSON stubs and active locale dictionary in parallel
       const [indexRes] = await Promise.all([fetch('/data/index.json'), i18n.init()])
