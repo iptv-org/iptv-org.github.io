@@ -95,7 +95,7 @@
     </div>
     {#if !logo.in_use}
       <div class="absolute bottom-2.5 right-2.5">
-        <Badge>{i18n.t('outdated')}</Badge>
+        <Badge>{i18n.t('archived')}</Badge>
       </div>
     {/if}
   </div>
