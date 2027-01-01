@@ -58,9 +58,6 @@
 
     fields.push({ name: i18n.t('id'), type: 'string', value: { text: channel.id } })
 
-    if (displayName) {
-      fields.push({ name: i18n.t('name'), type: 'string', value: { text: displayName } })
-    }
     if (displayAltNames.length) {
       fields.push({
         name: i18n.t('alt_names'),
