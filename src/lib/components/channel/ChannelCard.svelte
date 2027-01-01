@@ -53,9 +53,10 @@
     return /\s/.test(value) ? `"${value}"` : value
   }
 
-  // Dynamically localized fieldset so switching site locale updates ChannelCard immediately
   const localizedFieldset = $derived.by(() => {
     const fields: HTMLPreviewField[] = []
+
+    fields.push({ name: i18n.t('id'), type: 'string', value: { text: channel.id } })
 
     if (displayName) {
       fields.push({ name: i18n.t('name'), type: 'string', value: { text: displayName } })
