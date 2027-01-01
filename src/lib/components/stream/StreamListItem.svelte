@@ -37,22 +37,6 @@
       })
     }
 
-    if (stream.title) {
-      fields.push({
-        name: i18n.t('title'),
-        type: 'string',
-        value: { text: stream.title }
-      })
-    }
-
-    if (stream.quality) {
-      fields.push({
-        name: i18n.t('quality'),
-        type: 'string',
-        value: { text: stream.quality }
-      })
-    }
-
     if (stream.labels?.length) {
       fields.push({
         name: i18n.t('labels'),
@@ -76,6 +60,12 @@
         value: { text: stream.userAgent }
       })
     }
+
+    fields.push({
+      name: i18n.t('url'),
+      type: 'string',
+      value: { text: stream.url }
+    })
 
     return fields
   })
