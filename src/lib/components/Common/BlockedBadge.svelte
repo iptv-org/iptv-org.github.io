@@ -30,9 +30,9 @@
 
   const message = $derived.by(() => {
     if (primaryReason === 'dmca') {
-      return `${i18n.t('blocked_dmca')}: ${refs}`
+      return `${i18n.t('blocked_dmca')} (${refs})`
     } else if (primaryReason === 'nsfw') {
-      return `${i18n.t('blocked_nsfw')}: ${refs}`
+      return `${i18n.t('blocked_nsfw')} (${refs})`
     } else {
       return ''
     }
