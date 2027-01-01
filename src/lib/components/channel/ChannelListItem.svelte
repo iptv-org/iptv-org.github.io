@@ -38,7 +38,12 @@
 
   const displayName = $derived(i18n.channelName(channel.id, channel.name))
   const displayAltNames = $derived(i18n.channelAltNames(channel.id, channel.altNames))
-  const displayUniqueName = $derived(`${displayName} (${i18n.countryName(channel.countryCode)})`)
+
+  function displayUniqueName(detail: Channel.Detail): string {
+    return detail.hasDuplicateName
+      ? `${displayName} (${i18n.countryName(detail.country)})`
+      : displayName
+  }
 
   async function openChannel(event: MouseEvent) {
     event.preventDefault()
@@ -60,7 +65,7 @@
 
       modal.open(FeedsCard, {
         feeds: detail.feeds,
-        title: displayUniqueName,
+        title: displayUniqueName(detail),
         addFeedUrl: detail.addFeedUrl,
         onClose: () => modal.close()
       })
@@ -93,7 +98,7 @@
 
       modal.open(StreamsCard, {
         streams,
-        title: displayUniqueName,
+        title: displayUniqueName(detail),
         addStreamUrl: detail.addStreamUrl,
         onClose: () => modal.close()
       })
@@ -116,7 +121,7 @@
 
       modal.open(LogosCard, {
         logos,
-        title: displayUniqueName,
+        title: displayUniqueName(detail),
         addLogoUrl: detail.addLogoUrl,
         onClose: () => modal.close()
       })
