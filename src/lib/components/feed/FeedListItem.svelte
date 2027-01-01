@@ -33,7 +33,6 @@
   const displayName = $derived(i18n.feedName(feed.channelId, feed.id, feed.name))
   const displayAltNames = $derived(i18n.feedAltNames(feed.channelId, feed.id, feed.altNames || []))
 
-  // Dynamically localized fieldset so switching site locale updates FeedListItem immediately
   const localizedFieldset = $derived.by(() => {
     const fields: HTMLPreviewField[] = []
 
@@ -127,9 +126,7 @@
     transition:fade={{ duration: 200 }}
     class={[
       'w-12 h-14 shrink-0 flex items-center absolute left-0',
-      downloadMode.isEnabled
-        ? 'opacity-100 pointer-events-auto'
-        : 'opacity-0 pointer-events-none'
+      downloadMode.isEnabled ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
     ]}
   >
     <SelectButton streams={feed.streams} />
@@ -165,7 +162,7 @@
           <CodeBlock>{feed.id}</CodeBlock>
         </div>
         <div class="text-right flex justify-end items-center w-35 shrink-0">
-          <div class="flex space-x-5 items-center px-2 h-10">
+          <div class="flex space-x-3 items-center h-10">
             {#if feed.hasStreams}
               <button
                 onclick={showStreams}
