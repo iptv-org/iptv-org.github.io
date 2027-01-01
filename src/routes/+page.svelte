@@ -165,7 +165,7 @@
   <NavBar onSearchButtonClick={focusOnSearchField} />
 </header>
 
-<main class="bg-slate-50 dark:bg-primary-850 min-h-screen min-w-0 w-full">
+<main class="bg-slate-50 dark:bg-primary-850 min-h-dvh min-w-0 w-full">
   <section class="max-w-240 mx-auto px-2 pt-16 sm:pt-20 pb-20 overflow-hidden min-h-full">
     <SearchField
       bind:this={searchField}
@@ -180,11 +180,13 @@
     <div class="pt-2 pb-6 flex justify-between gap-2 px-1">
       <span
         class="inline-flex text-sm text-gray-500 dark:text-gray-400 font-mono pt-0.5 whitespace-nowrap shrink-0"
-        ><span class="hidden sm:inline">{i18n.t('found')}&nbsp;</span><span
-          class={[isSpinnerActive && 'animate-spin']}
-          >{isSpinnerActive ? '/' : search.searchResults.size.toLocaleString()}</span
-        >&nbsp;{i18n.t('channels')}</span
       >
+        <span class="hidden sm:inline">{i18n.t('found')}&nbsp;</span><span
+          class={[isSpinnerActive && 'animate-spin']}
+        >
+          {isSpinnerActive ? '/' : search.searchResults.size.toLocaleString()}
+        </span>&nbsp;{i18n.t('channels')}
+      </span>
       <button
         type="button"
         onclick={showSearchSyntax}

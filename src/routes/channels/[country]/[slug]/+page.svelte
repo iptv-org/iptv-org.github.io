@@ -27,7 +27,7 @@
   <NavBar version="channelPage" />
 </header>
 
-<main class="bg-slate-50 dark:bg-primary-850 min-h-screen min-w-90">
+<main class="bg-slate-50 dark:bg-primary-850 min-h-dvh min-w-90">
   <section class="container max-w-3xl mx-auto px-2 pt-1 sm:pt-6 pb-20 flex-col space-y-4">
     <ChannelCard {channel} variant="channelPage" />
     <FeedsCard {feeds} addFeedUrl={channel.addFeedUrl} variant="channelPage" />
