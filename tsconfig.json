@@ -1,6 +1,7 @@
 {
   "extends": "./.svelte-kit/tsconfig.json",
   "compilerOptions": {
+    "skipLibCheck": true,
     "typeRoots": [
       "./node_modules/@types",
       "./src/types"
