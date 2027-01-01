@@ -148,7 +148,7 @@
             title="{displayName} {i18n.t('logos')}"
           >
             <img
-              class="block align-middle mx-auto max-w-20 max-h-11 text-sm text-gray-400 dark:text-gray-600 cursor-default"
+              class="block align-middle mx-auto max-w-20 max-h-11 text-sm text-gray-400 dark:text-gray-600"
               loading="lazy"
               referrerpolicy="no-referrer"
               src={channel.mainLogoUrl}
