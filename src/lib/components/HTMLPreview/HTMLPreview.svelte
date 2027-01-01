@@ -22,7 +22,9 @@
       {#if field}
         <tr>
           <td class="align-top w-[135px] sm:w-[200px]">
-            <div class="flex pr-5 pb-3 text-sm text-gray-500 whitespace-nowrap dark:text-gray-400">
+            <div
+              class="flex pr-5 pb-3 text-sm text-gray-500 whitespace-nowrap dark:text-gray-400 lowercase"
+            >
               {field.name}
             </div>
           </td>
@@ -37,7 +39,8 @@
               {:else if field.type === 'link[]'}
                 <div class="overflow-hidden text-ellipsis">
                   {#each field.value as HTMLPreviewLink[] as value, index (value)}
-                    {#if index > 0}<span>,&nbsp; </span>
+                    {#if index > 0}
+                      <br />
                     {/if}
                     <HTMLPreview.Link {value} {onClick} />
                   {/each}
@@ -49,7 +52,7 @@
               {:else if field.type === 'string[]'}
                 <div class="overflow-hidden text-ellipsis">
                   {#each field.value as HTMLPreviewString[] as value, index (value)}
-                    {#if index > 0}<span>,&nbsp; </span>
+                    {#if index > 0}<br />
                     {/if}
                     <HTMLPreview.String {value} />
                   {/each}

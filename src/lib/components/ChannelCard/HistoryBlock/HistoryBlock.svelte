@@ -12,7 +12,7 @@
 <div
   class="overflow-x-auto flex border-t border-gray-200 dark:border-primary-700 py-4 space-x-[2px]"
 >
-  {#each channel.history as historyItem (historyItem.key)}
+  {#each channel.history ?? [] as historyItem (historyItem.key)}
     {#if historyItem.type === 'group'}
       {@const group = historyItem as Channel.HistoryGroup}
       <HistoryBlock.Group {group} />

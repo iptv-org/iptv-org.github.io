@@ -1,6 +1,7 @@
 import SearchWorker from '$lib/workers/search.worker?worker'
 import { SvelteSet } from 'svelte/reactivity'
 import { toast } from '@zerodevx/svelte-toast'
+import { DEFAULT_QUERY } from '$lib/constants'
 
 class SearchState {
   query = $state('')
@@ -8,20 +9,16 @@ class SearchState {
   isSearching = $state(false)
   expandResults = $state(false)
   searchResults = new SvelteSet<string>()
-  searchResultsInit = new SvelteSet<string>()
-  searchIndex = $state(null)
-  searchWorker = $state<Worker | null>(null)
+  searchWorker: Worker | null = null
 
   init() {
+    if (this.searchWorker) return
+
     this.searchWorker = new SearchWorker()
-    this.searchWorker.postMessage({ type: 'INIT' })
     this.searchWorker.onmessage = (event: MessageEvent) => {
       const { type, payload } = event.data
 
       switch (type) {
-        case 'READY':
-          this.submit()
-          break
         case 'SEARCH_RESULTS_CHANGED':
           this.expandResults = payload.expandResults
           this.searchResults.clear()
@@ -32,17 +29,26 @@ class SearchState {
           this.isSearching = false
           break
         case 'ERROR':
+          this.isSearching = false
           toast.push(payload.message)
           break
       }
     }
+
+    this.isSearching = true
+    this.searchWorker.postMessage({
+      type: 'INIT',
+      payload: { query: this.query || DEFAULT_QUERY }
+    })
   }
 
   submit() {
-    if (this.searchWorker) {
-      this.isSearching = true
-      this.searchWorker.postMessage({ type: 'SEARCH', payload: { query: this.query } })
-    }
+    if (!this.searchWorker) return
+    this.isSearching = true
+    this.searchWorker.postMessage({
+      type: 'SEARCH',
+      payload: { query: this.query }
+    })
   }
 }
 

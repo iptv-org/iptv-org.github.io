@@ -1,23 +1,25 @@
 <script lang="ts">
   import type { BlocklistRecord, Channel } from '$lib/types'
   import { Badge } from '$lib/components'
+  import { i18n } from '$lib/i18n.svelte'
   import { tippy } from '$lib/actions'
 
   interface Props {
-    channel: Channel.Type | Channel.Stub
+    channel: Channel.Type | Channel.Stub | Channel.Detail
   }
 
   let { channel }: Props = $props()
 
+  const records = $derived(channel.blocklistRecords ?? [])
+
   const primaryReason = $derived.by(() => {
     let reason = 'dmca'
-    channel.blocklistRecords.forEach(record => (reason = record.reason))
-
+    records.forEach(record => (reason = record.reason))
     return reason
   })
 
   const refs = $derived.by(() => {
-    return channel.blocklistRecords
+    return records
       .map((record: BlocklistRecord.Type) => {
         return `<a class="underline" target="_blank" rel="noreferrer" href="${
           record.ref
@@ -28,9 +30,9 @@
 
   const message = $derived.by(() => {
     if (primaryReason === 'dmca') {
-      return `The channel has been added to our blocklist due to the claims of the copyright holder: ${refs}`
+      return `${i18n.t('blocked_dmca')}: ${refs}`
     } else if (primaryReason === 'nsfw') {
-      return `The channel has been added to our blocklist due to NSFW content: ${refs}`
+      return `${i18n.t('blocked_nsfw')}: ${refs}`
     } else {
       return ''
     }
@@ -43,6 +45,6 @@
       content: message
     }}
   >
-    Blocked
+    {i18n.t('blocked')}
   </div>
 </Badge>

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { downloadMode } from '$lib/downloadMode.svelte'
   import type { ModalContext } from '$lib/modal.svelte'
+  import { i18n } from '$lib/i18n.svelte'
   import { fade } from 'svelte/transition'
   import type { Feed } from '$lib/types'
   import { getContext } from 'svelte'
@@ -15,7 +16,8 @@
     CodeBlock,
     FeedMenu,
     SelectButton,
-    IconButton
+    IconButton,
+    Badge
   } from '$lib/components'
 
   interface Props {
@@ -27,11 +29,67 @@
 
   const modal = getContext<ModalContext>('modal')
 
+  const displayName = $derived(i18n.feedName(feed.channelId, feed.id, feed.name))
+  const displayAltNames = $derived(i18n.feedAltNames(feed.channelId, feed.id, feed.altNames || []))
+
+  // Dynamically localized fieldset so switching site locale updates FeedListItem immediately
+  const localizedFieldset = $derived.by(() => {
+    const fields: Array<{ name: string; type: string; value: unknown }> = []
+
+    if (displayAltNames.length) {
+      fields.push({
+        name: i18n.t('alt_names'),
+        type: 'string[]',
+        value: displayAltNames.map(text => ({ text }))
+      })
+    }
+
+    if (feed.broadcastArea?.length) {
+      fields.push({
+        name: i18n.t('broadcast_area'),
+        type: 'link[]',
+        value: feed.broadcastArea.map(code => ({
+          label: i18n.locationName(code),
+          query: `broadcast_area:${code}`
+        }))
+      })
+    }
+    if (feed.timezones?.length) {
+      fields.push({
+        name: i18n.t('timezones'),
+        type: 'link[]',
+        value: feed.timezones.map(tz => ({
+          label: tz,
+          query: `timezone:${tz}`
+        }))
+      })
+    }
+    if (feed.languages?.length) {
+      fields.push({
+        name: i18n.t('languages'),
+        type: 'link[]',
+        value: feed.languages.map(code => ({
+          label: i18n.languageName(code),
+          query: `language:${code}`
+        }))
+      })
+    }
+    if (feed.format) {
+      fields.push({
+        name: i18n.t('format'),
+        type: 'link',
+        value: { label: feed.format, query: `format:${feed.format}` }
+      })
+    }
+
+    return fields
+  })
+
   function showLogos() {
     modal.open(LogosCard, {
       logos: feed.logos,
       addLogoUrl: feed.addLogoUrl,
-      title: 'Logos',
+      title: i18n.t('logos'),
       onClose: () => modal.close()
     })
   }
@@ -86,15 +144,20 @@
           <IconButton
             onClick={toggleIsExpanded}
             size={32}
-            title={isExpanded ? 'Collapse' : 'Expand'}
+            title={isExpanded ? i18n.t('collapse') : i18n.t('expand')}
             iconName="Expand"
             iconSize={20}
           />
         </div>
         <div
-          class="w-full text-gray-600 dark:text-white overflow-hidden pl-2 md:w-[260px] md:shrink-0"
+          class="w-full text-gray-600 dark:text-white overflow-hidden pl-2 md:w-[260px] md:shrink-0 flex items-center space-x-2"
         >
-          <div class="truncate whitespace-nowrap">{feed.name}</div>
+          <div class="truncate whitespace-nowrap">{displayName}</div>
+          {#if feed.isMain}
+            <div class="shrink-0">
+              <Badge>{i18n.t('main')}</Badge>
+            </div>
+          {/if}
         </div>
         <div class="w-full hidden md:flex overflow-hidden">
           <CodeBlock>{feed.id}</CodeBlock>
@@ -105,7 +168,7 @@
               <button
                 onclick={showStreams}
                 class="text-sm text-gray-400 inline-flex space-x-1 flex items-center hover:text-blue-500 dark:hover:text-blue-400 cursor-pointer"
-                title="Streams"
+                title={i18n.t('streams')}
               >
                 <Icon.Stream size={20} />
                 <div>{feed.streamsCount}</div>
@@ -115,7 +178,7 @@
               <button
                 onclick={showGuides}
                 class="text-sm text-gray-400 inline-flex space-x-1 flex items-center hover:text-blue-500 dark:hover:text-blue-400 cursor-pointer"
-                title="Guides"
+                title={i18n.t('guides')}
               >
                 <Icon.Guide size={20} />
                 <div>{feed.guidesCount}</div>
@@ -130,7 +193,7 @@
       <div class="w-full px-6 pt-5 pb-2 flex-col space-y-5">
         <LogoPreview logo={feed.mainLogo} onClick={() => showLogos()} />
         <HTMLPreview
-          fieldset={feed.fieldset}
+          fieldset={localizedFieldset}
           onClick={() => {
             modal.close()
             onClose()

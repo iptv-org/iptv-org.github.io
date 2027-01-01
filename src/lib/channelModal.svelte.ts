@@ -1,40 +1,34 @@
+import { fetchChannelDetail } from '$lib/channelCache'
 import { toast } from '@zerodevx/svelte-toast'
-import { unpackObject } from '$lib/utils'
 import type { Channel } from '$lib/types'
 
 class ChannelModalManager {
   originUrl = $state<URL | null>(null)
-  currentChannel = $state<Channel.Type | null>(null)
-  #abortController: AbortController | null = null
+  currentChannel = $state<Channel.Detail | null>(null)
+  #requestVersion = 0
 
   setOriginUrl(url: URL) {
     if (url.pathname === '/') this.originUrl = url
   }
 
-  async updateChannel(channelId: string) {
-    this.#abortController?.abort()
+  async updateChannel(channelId?: string) {
+    const requestId = ++this.#requestVersion
 
     if (!channelId) {
       this.currentChannel = null
       return
     }
 
-    const [channelSlug, countryCode] = channelId.split('.')
-
-    this.#abortController = new AbortController()
-
     try {
-      const channelBuffer = await fetch(
-        `/data/channels/${countryCode}/${channelSlug}/_data.msgpack`,
-        { signal: this.#abortController.signal }
-      ).then(res => res.arrayBuffer())
+      const detail = await fetchChannelDetail(`/data/channels/${channelId}.json`)
 
-      this.currentChannel = unpackObject<Channel.Type>(channelBuffer)
+      // Ignore stale responses if the user navigated to a different channel before this resolved
+      if (requestId !== this.#requestVersion) return
+
+      this.currentChannel = detail
     } catch (error) {
-      if (error.name !== 'AbortError') toast.push(error.message)
-    } finally {
-      if (this.#abortController?.signal.aborted === false) {
-        this.#abortController = null
+      if (requestId === this.#requestVersion) {
+        toast.push(error instanceof Error ? error.message : String(error))
       }
     }
   }

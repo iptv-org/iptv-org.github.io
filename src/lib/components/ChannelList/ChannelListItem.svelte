@@ -1,11 +1,13 @@
 <script lang="ts">
+  import { fetchChannelDetail } from '$lib/channelCache'
   import { downloadMode } from '$lib/downloadMode.svelte'
   import { channelModal } from '$lib/channelModal.svelte'
   import type { ModalContext } from '$lib/modal.svelte'
-  import { pluralize, unpack } from '$lib/utils'
+  import { pluralize } from '$lib/utils'
   import { toast } from '@zerodevx/svelte-toast'
   import { pushState } from '$app/navigation'
-  import type { Channel, Feed, Logo, Stream } from '$lib/types'
+  import { i18n } from '$lib/i18n.svelte'
+  import type { Channel, Stream } from '$lib/types'
   import { fade } from 'svelte/transition'
   import { getContext } from 'svelte'
   import * as Icon from '$lib/icons'
@@ -34,6 +36,10 @@
       : 'text-red-400'
   ])
 
+  const displayName = $derived(i18n.channelName(channel.id, channel.name))
+  const displayAltNames = $derived(i18n.channelAltNames(channel.id, channel.altNames))
+  const displayUniqueName = $derived(`${displayName} (${i18n.countryName(channel.countryCode)})`)
+
   async function openChannel(event: MouseEvent) {
     event.preventDefault()
 
@@ -50,26 +56,25 @@
     event.stopPropagation()
 
     try {
-      const feedsBuffer = await fetch(channel.feedsPath).then(res => res.arrayBuffer())
-      const feeds = unpack<Feed.Type>(feedsBuffer)
+      const detail = await fetchChannelDetail(channel.dataPath)
 
       modal.open(FeedsCard, {
-        feeds,
-        title: channel.uniqueName,
+        feeds: detail.feeds,
+        title: displayUniqueName,
         addFeedUrl: channel.addFeedUrl,
         onClose: () => modal.close()
       })
     } catch (error) {
-      toast.push(error.message)
+      toast.push(error instanceof Error ? error.message : String(error))
     }
   }
 
-  function extractStreamsFromFeeds(feeds: Feed.Type[]): Stream.Type[] {
-    let streams: Stream.Type[] = []
+  function extractAllStreams(detail: Channel.Detail): Stream.Type[] {
+    const streams: Stream.Type[] = [...(detail.streams ?? [])]
 
-    for (const feed of feeds) {
-      if (feed.streamsCount && feed.streamsCount > 0 && feed.streams) {
-        streams = streams.concat(feed.streams)
+    for (const feed of detail.feeds ?? []) {
+      if (feed.streams?.length) {
+        streams.push(...feed.streams)
       }
     }
 
@@ -83,9 +88,8 @@
     if (!hasStreams) return
 
     try {
-      const feedsBuffer = await fetch(channel.feedsPath).then(res => res.arrayBuffer())
-      const feeds = unpack<Feed.Type>(feedsBuffer)
-      const streams = extractStreamsFromFeeds(feeds)
+      const detail = await fetchChannelDetail(channel.dataPath)
+      const streams = extractAllStreams(detail)
 
       modal.open(StreamsCard, {
         streams,
@@ -93,7 +97,7 @@
         onClose: () => modal.close()
       })
     } catch (error) {
-      toast.push(error.message)
+      toast.push(error instanceof Error ? error.message : String(error))
     }
   }
 
@@ -102,17 +106,18 @@
     event.stopPropagation()
 
     try {
-      const logosBuffer = await fetch(channel.logosPath).then(res => res.arrayBuffer())
-      const logos = unpack<Logo.Type>(logosBuffer)
+      const detail = await fetchChannelDetail(channel.dataPath)
+      // Combine channel-level logos and any feed-specific logos
+      const logos = [...(detail.logos ?? []), ...(detail.feeds ?? []).flatMap(f => f.logos ?? [])]
 
       modal.open(LogosCard, {
         logos,
-        title: channel.uniqueName,
+        title: displayUniqueName,
         addLogoUrl: channel.addLogoUrl,
         onClose: () => modal.close()
       })
     } catch (error) {
-      toast.push(error.message)
+      toast.push(error instanceof Error ? error.message : String(error))
     }
   }
 </script>
@@ -139,14 +144,14 @@
             onclick={showLogosPopup}
             type="button"
             class="cursor-pointer relative flex justify-center items-center h-[2.75rem] w-20"
-            title="{channel.name} logos"
+            title="{displayName} {i18n.t('logos')}"
           >
             <img
               class="block align-middle mx-auto max-w-20 max-h-[2.75rem] text-sm text-gray-400 dark:text-gray-600 cursor-defaults"
               loading="lazy"
               referrerpolicy="no-referrer"
               src={channel.mainLogoUrl}
-              alt={channel.name}
+              alt={displayName}
               title={channel.mainLogoUrl}
             />
           </button>
@@ -162,9 +167,9 @@
           href={channel.pagePath}
           tabindex="0"
           class="text-gray-600 dark:text-white hover:underline hover:text-blue-400 truncate whitespace-nowrap"
-          title={channel.name}
+          title={displayName}
         >
-          {channel.name}
+          {displayName}
         </a>
         {#if channel.isClosed}
           <div class="hidden sm:inline">
@@ -177,12 +182,12 @@
           </div>
         {/if}
       </div>
-      {#if channel.hasAltNames}
+      {#if displayAltNames.length > 0}
         <div
           class="text-sm text-gray-400 dark:text-gray-400 line-clamp-1"
-          title={channel.altNames.join(', ')}
+          title={displayAltNames.join(', ')}
         >
-          {channel.altNames.join(', ')}
+          {displayAltNames.join(', ')}
         </div>
       {/if}
 
@@ -211,7 +216,7 @@
           >
             <Icon.Feed size={20} />
             <div>{channel.feedsCount}</div>
-            <div class="hidden md:block">{pluralize(channel.feedsCount, 'feed')}</div>
+            <div class="hidden md:block">{pluralize(channel.feedsCount, i18n.t('feed'))}</div>
           </button>
           <button
             onclick={showStreamsPopup}
@@ -219,7 +224,7 @@
             class={streamButtonClass}
             class:inline-flex={!downloadMode.isEnabled}
             class:hidden={downloadMode.isEnabled}
-            title="Streams"
+            title={i18n.t('streams')}
           >
             <Icon.Stream size={20} />
           </button>

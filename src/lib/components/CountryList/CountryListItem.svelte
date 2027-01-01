@@ -50,7 +50,7 @@
         class:dark:border-b-transparent={isExpanded}
         aria-expanded={isExpanded}
       >
-        <span class="flex items-center space-x-2"
+        <span class="flex items-center space-x-3"
           ><span class="w-4">{@html country.flag}</span><span>{country.name}</span></span
         >
         <div class="text-gray-400" class:rotate-180={isExpanded}>

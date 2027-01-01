@@ -1,5 +1,6 @@
 <script lang="ts">
   import { Card, FeedList, IconButton, Modal } from '$lib/components'
+  import { i18n } from '$lib/i18n.svelte'
   import type { Feed } from '$lib/types'
   import * as Icon from '$lib/icons'
 
@@ -11,13 +12,7 @@
     onClose?: () => void
   }
 
-  const {
-    variant = 'default',
-    title = 'Feeds',
-    addFeedUrl,
-    feeds,
-    onClose = () => {}
-  }: Props = $props()
+  const { variant = 'default', title, addFeedUrl, feeds, onClose = () => {} }: Props = $props()
 </script>
 
 <Card border={variant === 'channelPage'}>
@@ -27,7 +22,7 @@
         class="inline-flex items-center pr-2 text-sm font-semibold text-gray-500 dark:text-gray-100 rounded-full"
       >
         <Icon.Feed size={21} />
-      </span>{title}
+      </span>{title ?? i18n.t('feeds')}
     </div>
   {/snippet}
   {#snippet headerRight()}
@@ -36,12 +31,12 @@
         onClick={() => {
           window.open(addFeedUrl, '_blank')
         }}
-        title="Add Feed"
+        title={i18n.t('add_feed')}
         iconName="AddCircle"
         iconSize={20}
       />
       {#if variant === 'default'}
-        <IconButton onClick={onClose} iconName="Close" iconSize={20} title="Close" />
+        <IconButton onClick={onClose} iconName="Close" iconSize={20} title={i18n.t('close')} />
       {/if}
     </div>
   {/snippet}

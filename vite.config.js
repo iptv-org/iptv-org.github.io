@@ -8,16 +8,14 @@ const config = {
   server: {
     https: true,
     host: '127.0.0.1',
-    port: 3000
+    port: 3000,
+    watch: {
+      ignored: ['**/scripts/**']
+    }
   },
   preview: {
     https: true,
     port: 4000
-  },
-  build: {
-    rolldownOptions: {
-      external: [/^\/src\/commands\/.*/]
-    }
   }
 }
 

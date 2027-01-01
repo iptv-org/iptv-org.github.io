@@ -1,5 +1,6 @@
 <script lang="ts">
   import { scrollToSelected } from '$lib/actions'
+  import { i18n } from '$lib/i18n.svelte'
   import type { Channel } from '$lib/types'
   import * as Icon from '$lib/icons'
   import { page } from '$app/state'
@@ -13,6 +14,10 @@
   const { item, isSelected = false }: Props = $props()
 
   const channel = $derived(item.channel)
+  const displayUniqueName = $derived.by(() => {
+    const country = channel.country || channel.id.split('.')[1]?.toUpperCase() || ''
+    return `${i18n.channelName(channel.id, channel.name)} (${country})`
+  })
 
   function onClick(event: MouseEvent) {
     if (page.route.id !== '/') return
@@ -40,7 +45,7 @@
   href={channel.pagePath}
   data-sveltekit-reload={page.url.pathname !== '/'}
   tabindex="0"
-  title={channel.uniqueName}
+  title={displayUniqueName}
   id={channel.id}
   use:scrollToSelected={isSelected}
 >
@@ -52,7 +57,7 @@
         <img
           class="max-w-20 max-h-20 mx-auto text-sm text-gray-400 dark:text-gray-600 rounded-xs"
           src={channel.mainLogoUrl}
-          alt={channel.uniqueName}
+          alt={displayUniqueName}
           loading="lazy"
           referrerpolicy="no-referrer"
         />
@@ -62,7 +67,7 @@
     </div>
     <div class="text-sm overflow-hidden w-25 text-left">
       <div class="truncate text-gray-900 dark:text-gray-100">
-        {channel.uniqueName}
+        {displayUniqueName}
       </div>
       {#if channel.launchedYear || channel.closedYear}
         <div class="flex space-x-[2px] truncate text-gray-400">

@@ -3,6 +3,7 @@
   import { toast } from '@zerodevx/svelte-toast'
   import type { SvelteComponent } from 'svelte'
   import type { Stream } from '$lib/types'
+  import { i18n } from '$lib/i18n.svelte'
 
   interface Props {
     stream: Stream.Type
@@ -23,10 +24,16 @@
 
 <Menu bind:this={menu}>
   <CopyLinkButton url={stream.url} onCopy={onLinkCopy} />
-  <Menu.Button url={stream.editUrl} label="Edit" iconName="Edit" external onClick={closeMenu} />
+  <Menu.Button
+    url={stream.editUrl}
+    label={i18n.t('edit')}
+    iconName="Edit"
+    external
+    onClick={closeMenu}
+  />
   <Menu.Button
     url={stream.reportUrl}
-    label="Report"
+    label={i18n.t('report')}
     iconName="Alert"
     external
     onClick={closeMenu}

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { CopyLinkButton, Menu } from '$lib/components'
   import { toast } from '@zerodevx/svelte-toast'
+  import { i18n } from '$lib/i18n.svelte'
   import type { SvelteComponent } from 'svelte'
   import type { Feed } from '$lib/types'
 
@@ -16,7 +17,7 @@
   }
 
   function onLinkCopy() {
-    toast.push('Link copied to clipboard')
+    toast.push(i18n.t('link_copied'))
     closeMenu()
   }
 </script>
@@ -26,7 +27,7 @@
   {#if !feed.hasLogos}
     <Menu.Button
       url={feed.addLogoUrl}
-      label="Add Logo"
+      label={i18n.t('add_logo')}
       iconName="Image"
       external
       onClick={closeMenu}
@@ -35,7 +36,7 @@
   {#if !feed.hasStreams && !feed.isBlocked && !feed.isClosed}
     <Menu.Button
       url={feed.addStreamUrl}
-      label="Add Stream"
+      label={i18n.t('add_stream')}
       iconName="Stream"
       external
       onClick={closeMenu}
@@ -44,12 +45,24 @@
   {#if !feed.hasStreams && !feed.isBlocked && !feed.isClosed}
     <Menu.Button
       url={feed.requestLinkUrl}
-      label="Request Stream"
+      label={i18n.t('request_stream')}
       iconName="Request"
       external
       onClick={closeMenu}
     />
   {/if}
-  <Menu.Button url={feed.editUrl} label="Edit" iconName="Edit" external onClick={closeMenu} />
-  <Menu.Button url={feed.removeUrl} label="Remove" iconName="Remove" external onClick={closeMenu} />
+  <Menu.Button
+    url={feed.editUrl}
+    label={i18n.t('edit')}
+    iconName="Edit"
+    external
+    onClick={closeMenu}
+  />
+  <Menu.Button
+    url={feed.removeUrl}
+    label={i18n.t('remove')}
+    iconName="Remove"
+    external
+    onClick={closeMenu}
+  />
 </Menu>

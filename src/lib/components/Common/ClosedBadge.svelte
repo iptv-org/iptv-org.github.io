@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Channel } from '$lib/types'
   import { Badge } from '$lib/components'
+  import { i18n } from '$lib/i18n.svelte'
   import { tippy } from '$lib/actions'
 
   interface Props {
@@ -10,7 +11,9 @@
   let { channel }: Props = $props()
 
   const message = $derived.by(() => {
-    return channel.closed ? `closed: ${channel.closed}` : ''
+    return channel.closed
+      ? `${i18n.t('closed').toLowerCase()}: ${i18n.formatDate(channel.closed)}`
+      : ''
   })
 </script>
 
@@ -20,6 +23,6 @@
       content: message
     }}
   >
-    Closed
+    {i18n.t('closed')}
   </div>
 </Badge>

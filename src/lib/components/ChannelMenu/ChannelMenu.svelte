@@ -1,6 +1,7 @@
 <script lang="ts">
   import { CopyLinkButton, Menu } from '$lib/components'
   import { toast } from '@zerodevx/svelte-toast'
+  import { i18n } from '$lib/i18n.svelte'
   import type { SvelteComponent } from 'svelte'
   import type { Channel } from '$lib/types'
 
@@ -16,7 +17,7 @@
   }
 
   function onLinkCopy() {
-    toast.push('Link copied to clipboard')
+    toast.push(i18n.t('link_copied'))
     closeMenu()
   }
 </script>
@@ -26,7 +27,7 @@
   {#if !channel.hasLogos}
     <Menu.Button
       url={channel.addLogoUrl || ''}
-      label="Add Logo"
+      label={i18n.t('add_logo')}
       iconName="Image"
       external
       onClick={closeMenu}
@@ -34,14 +35,14 @@
   {/if}
   <Menu.Button
     url={channel.editUrl || ''}
-    label="Edit"
+    label={i18n.t('edit')}
     iconName="Edit"
     external
     onClick={closeMenu}
   />
   <Menu.Button
     url={channel.removeUrl}
-    label="Remove"
+    label={i18n.t('remove')}
     iconName="Remove"
     external
     onClick={closeMenu}

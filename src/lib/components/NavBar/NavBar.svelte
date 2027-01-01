@@ -1,8 +1,9 @@
 <script lang="ts">
-  import { SearchField, IconButton } from '$lib/components'
+  import { SearchField, IconButton, LocaleSwitcher } from '$lib/components'
   import { downloadMode } from '$lib/downloadMode.svelte'
   import { darkMode } from '$lib/darkMode.svelte'
   import { search } from '$lib/search.svelte'
+  import { i18n } from '$lib/i18n.svelte'
   import { goto } from '$app/navigation'
   import { url } from '$lib/url.svelte'
   import { resolve } from '$app/paths'
@@ -12,6 +13,16 @@
   const { version = 'default', onSearchButtonClick = () => {} } = $props()
 
   let scrollY = $state(0)
+  let locales = $state<Array<{ code: string; name: string }>>([{ code: 'en', name: 'English' }])
+
+  const displayLocales = $derived(
+    locales
+      .map(loc => ({
+        code: loc.code,
+        name: i18n.localeName(loc.code, loc.name)
+      }))
+      .sort((a, b) => a.name.localeCompare(b.name, i18n.code))
+  )
 
   function scrollToTop() {
     document.body.scrollIntoView()
@@ -36,8 +47,27 @@
     window.open('https://github.com/iptv-org/', '_blank', 'noreferrer')
   }
 
-  onMount(() => {
+  function handleLocaleChange(event: Event) {
+    const select = event.currentTarget as HTMLSelectElement
+    i18n.setLocale(select.value)
+  }
+
+  onMount(async () => {
     darkMode.init()
+
+    // Ensure standalone channel pages also load saved locale
+    if (Object.keys(i18n.data.ui).length === 0) {
+      i18n.init()
+    }
+
+    try {
+      const res = await fetch('/data/locales/manifest.json')
+      if (res.ok) {
+        locales = await res.json()
+      }
+    } catch {
+      // Keep default ['en'] fallback
+    }
   })
 </script>
 
@@ -67,7 +97,7 @@
         </div>
       </div>
 
-      <div class="inline-flex sm:space-x-1">
+      <div class="inline-flex items-center space-x-0">
         {#if scrollY > 150}
           <div class="block sm:hidden">
             <IconButton
@@ -75,21 +105,25 @@
                 scrollToTop()
                 onSearchButtonClick()
               }}
-              title="Go to search"
+              title={i18n.t('go_to_search')}
               iconName="Search"
               iconSize={20}
             />
           </div>
         {/if}
+
         <IconButton
           onClick={() => downloadMode.toggle()}
-          title="Create playlist"
+          title={i18n.t('create_playlist')}
           iconName="CreatePlaylist"
           iconSize={20}
         />
+
+        <LocaleSwitcher />
+
         <IconButton
           onClick={() => darkMode.toggle()}
-          title="Toggle Dark Mode"
+          title={i18n.t('toggle_dark_mode')}
           iconName={darkMode.isActive ? 'LightMode' : 'DarkMode'}
           iconSize={20}
         />
@@ -118,20 +152,23 @@
         </div>
       </div>
 
-      <div class="inline-flex sm:space-x-1">
+      <div class="inline-flex items-center space-x-0">
         <div class="block sm:hidden">
           <IconButton
             onClick={() => {
               goto(resolve('/'))
             }}
-            title="Go to search"
+            title={i18n.t('go_to_search')}
             iconName="Search"
             iconSize={20}
           />
         </div>
+
+        <LocaleSwitcher />
+
         <IconButton
           onClick={() => darkMode.toggle()}
-          title="Toggle Dark Mode"
+          title={i18n.t('toggle_dark_mode')}
           iconName={darkMode.isActive ? 'LightMode' : 'DarkMode'}
           iconSize={20}
         />

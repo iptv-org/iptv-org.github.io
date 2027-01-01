@@ -145,3 +145,79 @@ export type StructuredData = {
   genre: { '@value': string }[]
   sameAs: string
 }
+
+export interface ChannelStub {
+  // Core Identity & Search (used by @iptv-org/sdk searchEngine & UI)
+  id: string
+  name: string
+  altNames: string[]
+  uniqueName: string
+  network: string | null
+  owners: string[]
+  country: string
+  categories: string[]
+
+  // Status Badges
+  isNsfw: boolean
+  isClosed: boolean
+  isBlocked: boolean
+
+  // Visuals & Counts (used directly by ChannelListItem.svelte)
+  mainLogoUrl: string | null
+  feedsCount: number
+  languages: string[] // All unique ISO 639-3 codes across feeds (for Wikipedia-style switch)
+
+  // Minimal streams array for <SelectButton streams={channel.streams} /> & hasStreams check
+  streams: Array<{
+    title: string
+    url: string
+    feed: string | null
+    quality: string | null
+  }>
+}
+
+export interface ChannelDetail extends ChannelStub {
+  launched: string | null
+  closed: string | null
+  replacedBy: string | null
+  website: string | null
+  blocklist: Array<{ reason: string; ref: string }>
+
+  // Replaces separate channel.logosPath fetch
+  logos: Array<{
+    feed: string | null
+    inUse: boolean
+    tags: string[]
+    width: number
+    height: number
+    format: string | null
+    url: string
+  }>
+
+  // Replaces separate channel.feedsPath fetch (with streams & guides nested inside)
+  feeds: Array<{
+    id: string
+    name: string
+    altNames: string[]
+    isMain: boolean
+    broadcastArea: string[]
+    timezones: string[]
+    languages: string[]
+    format: string | null
+    streams: Array<{
+      title: string
+      url: string
+      referrer: string | null
+      userAgent: string | null
+      quality: string | null
+      labels: string[]
+    }>
+    guides: Array<{
+      site: string
+      siteId: string
+      siteName: string
+      lang: string
+      sources: Array<{ host: string; url: string; format: string }>
+    }>
+  }>
+}

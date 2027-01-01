@@ -1,6 +1,7 @@
 <script lang="ts">
   import { StreamMenu, HTMLPreview, SelectButton, IconButton } from '$lib/components'
   import { downloadMode } from '$lib/downloadMode.svelte'
+  import { i18n } from '$lib/i18n.svelte'
   import type { Stream } from '$lib/types'
   import { fade } from 'svelte/transition'
   import * as Icon from '$lib/icons'
@@ -15,6 +16,52 @@
   function toggleIsExpanded() {
     isExpanded = !isExpanded
   }
+
+  const localizedFieldset = $derived.by(() => {
+    const fields: Array<{ name: string; type: string; value: unknown }> = []
+
+    if (stream.title) {
+      fields.push({
+        name: i18n.t('title'),
+        type: 'string',
+        value: { text: stream.title }
+      })
+    }
+
+    if (stream.quality) {
+      fields.push({
+        name: i18n.t('quality'),
+        type: 'string',
+        value: { text: stream.quality }
+      })
+    }
+
+    if (stream.labels?.length) {
+      fields.push({
+        name: i18n.t('labels'),
+        type: 'string[]',
+        value: stream.labels.map(text => ({ text }))
+      })
+    }
+
+    if (stream.referrer) {
+      fields.push({
+        name: i18n.t('referrer'),
+        type: 'string',
+        value: { text: stream.referrer }
+      })
+    }
+
+    if (stream.userAgent) {
+      fields.push({
+        name: i18n.t('user_agent'),
+        type: 'string',
+        value: { text: stream.userAgent }
+      })
+    }
+
+    return fields
+  })
 </script>
 
 <div class="relative" class:pl-12={downloadMode.isEnabled}>
@@ -38,7 +85,7 @@
           <IconButton
             onClick={toggleIsExpanded}
             size={32}
-            title={isExpanded ? 'Collapse' : 'Expand'}
+            title={isExpanded ? i18n.t('collapse') : i18n.t('expand')}
             iconName="Expand"
             iconSize={20}
           />
@@ -66,7 +113,7 @@
     </div>
     {#if isExpanded}
       <div class="w-full flex px-6 pt-5 pb-2">
-        <HTMLPreview fieldset={stream.fieldset} />
+        <HTMLPreview fieldset={localizedFieldset} />
       </div>
     {/if}
   </div>
