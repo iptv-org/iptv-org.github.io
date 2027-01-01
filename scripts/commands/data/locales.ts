@@ -232,9 +232,10 @@ export async function compileLocales(
   const activeApiLocales = apiLocales.filter(
     l => Array.isArray(l.namespaces) && l.namespaces.length > 0
   )
-  const apiLocaleByCode = new Map(activeApiLocales.map(l => [l.code, l]))
+  const apiLocaleByCode = new Map(apiLocales.map(l => [l.code, l]))
 
   const localCodes = localFiles.filter(f => f.endsWith('.json')).map(f => f.replace('.json', ''))
+  const localCodesSet = new Set(localCodes)
   const otherCodes = Array.from(
     new Set([...activeApiLocales.map(l => l.code), ...localCodes])
   ).filter(code => code !== 'en')
@@ -249,7 +250,9 @@ export async function compileLocales(
     languages: new Map()
   }
 
-  const manifest: LocaleManifestEntry[] = [{ code: 'en', name: 'English' }]
+  const manifest: LocaleManifestEntry[] = localCodesSet.has('en')
+    ? [{ code: 'en', name: 'English' }]
+    : []
 
   console.log('Compiling locales...')
   const localeBar = new cliProgress.SingleBar(
@@ -370,10 +373,12 @@ export async function compileLocales(
 
         await fs.writeFile(path.join(localesOutDir, `${code}.json`), JSON.stringify(compiled))
 
-        manifest.push({
-          code,
-          name: apiLocaleMeta?.name || code
-        })
+        if (localCodesSet.has(code)) {
+          manifest.push({
+            code,
+            name: apiLocaleMeta?.name || code
+          })
+        }
 
         completedCount++
         localeBar.update(completedCount, { locale: code })
