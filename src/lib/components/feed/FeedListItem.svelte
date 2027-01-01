@@ -38,6 +38,13 @@
 
     fields.push({ name: i18n.t('id'), type: 'string', value: { text: feed.id } })
 
+    if (displayName) {
+      fields.push({
+        name: i18n.t('name'),
+        type: 'string',
+        value: { text: displayName }
+      })
+    }
     if (displayAltNames.length) {
       fields.push({
         name: i18n.t('alt_names'),
@@ -45,7 +52,6 @@
         value: displayAltNames.map(text => ({ text }))
       })
     }
-
     if (feed.broadcastArea?.length) {
       fields.push({
         name: i18n.t('broadcast_area'),
