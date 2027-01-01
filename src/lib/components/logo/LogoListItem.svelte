@@ -16,6 +16,11 @@
         name: i18n.t('url'),
         type: 'string',
         value: { text: logo.url }
+      },
+      {
+        name: i18n.t('channel'),
+        type: 'string',
+        value: { text: i18n.channelName(logo.channel, logo.channelName) }
       }
     ]
 

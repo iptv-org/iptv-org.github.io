@@ -158,6 +158,7 @@ describe('data compiler', () => {
     expect(detail.pageUrl).toBe('https://iptv-org.github.io/channels/ad/AndorraTV')
     expect(detail.editUrl).toContain('https://github.com/iptv-org/database/issues/new?')
     expect(new URL(detail.editUrl).searchParams.get('title')).toBe('Edit: Andorra TV (Andorra)')
+    expect(detail.logos[0].channelName).toBe('Andorra TV')
     expect(new URL(detail.logos[0].editUrl).searchParams.get('title')).toBe(
       'Edit: Andorra TV (Andorra) Logo'
     )

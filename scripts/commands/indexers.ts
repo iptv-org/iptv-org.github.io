@@ -74,6 +74,7 @@ export function indexDataset(
       hash: `${streamId}#${logo.url}`,
       streamId,
       channel: logo.channel,
+      channelName: ch?.name ?? logo.channel,
       feed: logo.feed || null,
       isMainFeed: logo.isMainFeed,
       feedName: feed?.name ?? null,

@@ -167,6 +167,7 @@ export interface CleanLogo {
   hash: string
   streamId: string
   channel: string
+  channelName: string
   feed: string | null
   isMainFeed: boolean
   feedName: string | null
