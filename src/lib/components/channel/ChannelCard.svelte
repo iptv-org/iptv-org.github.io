@@ -163,12 +163,25 @@
   }
 
   async function share() {
-    if (navigator.canShare()) {
+    const data = {
+      title: displayUniqueName,
+      url: channel.pageUrl
+    }
+
+    if (
+      typeof navigator.share === 'function' &&
+      (!navigator.canShare || navigator.canShare(data))
+    ) {
       try {
-        await navigator.share({
-          title: displayUniqueName,
-          url: channel.pageUrl
-        })
+        await navigator.share(data)
+      } catch (error) {
+        if (error instanceof DOMException && error.name === 'AbortError') return
+        toast.push(error instanceof Error ? error.message : String(error))
+      }
+    } else if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(channel.pageUrl)
+        toast.push(i18n.t('link_copied'))
       } catch (error) {
         toast.push(error instanceof Error ? error.message : String(error))
       }
