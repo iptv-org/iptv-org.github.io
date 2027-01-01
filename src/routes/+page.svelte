@@ -185,7 +185,9 @@
           class={[isSpinnerActive && 'animate-spin']}
         >
           {isSpinnerActive ? '/' : search.searchResults.size.toLocaleString()}
-        </span>&nbsp;{i18n.t('channels')}
+        </span>&nbsp;<span class="lowercase"
+          >{search.searchResults.size === 1 ? i18n.t('channel') : i18n.t('channels')}</span
+        >
       </span>
       <button
         type="button"
