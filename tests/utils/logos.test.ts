@@ -3,11 +3,11 @@ import { findStreamLogo, sortLogos } from '../../src/lib/utils/logos'
 
 function logo(
   name: string,
-  data: { feed?: string; in_use?: boolean; format?: string; size?: number }
+  data: { feed?: string; isMainFeed?: boolean; in_use?: boolean; format?: string; size?: number }
 ) {
-  const { feed = null, in_use = true, format = 'PNG', size = 512 } = data
+  const { feed = null, isMainFeed = false, in_use = true, format = 'PNG', size = 512 } = data
 
-  return { name, feed, in_use, format, width: size, height: size }
+  return { name, feed, isMainFeed, in_use, format, width: size, height: size }
 }
 
 describe('logo ranking', () => {
@@ -22,6 +22,17 @@ describe('logo ranking', () => {
     ])
 
     expect(sorted.map(l => l.name)).toEqual(['svg', 'ideal', 'small', 'jpeg', 'feed', 'unused'])
+  })
+
+  test('puts main feed logos between channel logos and other feeds', () => {
+    const sorted = sortLogos([
+      logo('other', { feed: 'SD', format: 'SVG' }),
+      logo('main', { feed: 'HD', isMainFeed: true }),
+      logo('unused', { in_use: false }),
+      logo('channel', { format: 'JPEG' })
+    ])
+
+    expect(sorted.map(l => l.name)).toEqual(['channel', 'main', 'other', 'unused'])
   })
 
   test('prefers the largest SVG', () => {

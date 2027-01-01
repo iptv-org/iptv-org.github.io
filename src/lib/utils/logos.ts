@@ -1,6 +1,7 @@
 interface SortableLogo {
   in_use: boolean
   feed?: string | null
+  isMainFeed?: boolean
   format: string | null
   width: number
   height: number
@@ -18,11 +19,18 @@ function compareSize(a: SortableLogo, b: SortableLogo): number {
   return distanceFromIdealSize(a) - distanceFromIdealSize(b)
 }
 
+// channel logos go first, then logos of the main feed, then the rest
+function feedRank(logo: SortableLogo): number {
+  if (!logo.feed) return 2
+
+  return logo.isMainFeed ? 1 : 0
+}
+
 export function sortLogos<T extends SortableLogo>(logos: T[]): T[] {
   return [...logos].sort(
     (a, b) =>
       Number(b.in_use) - Number(a.in_use) ||
-      Number(!b.feed) - Number(!a.feed) ||
+      feedRank(b) - feedRank(a) ||
       (FORMAT_RANK[b.format ?? ''] ?? 0) - (FORMAT_RANK[a.format ?? ''] ?? 0) ||
       compareSize(a, b)
   )

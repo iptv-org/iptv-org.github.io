@@ -53,7 +53,11 @@ export function indexDataset(
 
   const channelLogos = new Map<string, CleanLogo[]>()
   const feedLogos = new Map<string, CleanLogo[]>()
-  for (const logo of sortLogos(baseData.logos.all())) {
+  const logos = baseData.logos.all().map(logo => ({
+    ...logo,
+    isMainFeed: Boolean(feedByKey.get(`${logo.channel}:${logo.feed}`)?.is_main)
+  }))
+  for (const logo of sortLogos(logos)) {
     const feedParam = logo.feed ? `@${logo.feed}` : ''
     const streamId = `${logo.channel}${feedParam}`
     const ch = allChannelsById.get(logo.channel)
@@ -71,6 +75,7 @@ export function indexDataset(
       streamId,
       channel: logo.channel,
       feed: logo.feed || null,
+      isMainFeed: logo.isMainFeed,
       in_use: logo.in_use,
       tags: logo.tags,
       width: logo.width,
