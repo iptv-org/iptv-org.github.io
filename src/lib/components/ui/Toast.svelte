@@ -18,7 +18,7 @@
   :root {
     --toastContainerTop: auto;
     --toastContainerRight: auto;
-    --toastContainerBottom: 2rem;
+    --toastContainerBottom: 1rem;
     --toastContainerLeft: 1rem;
   }
 
