@@ -111,11 +111,14 @@ class DownloadModeState {
     }
 
     const channelName = i18n.channelName(stream.channelId, stream.channelName || stream.channelId)
+    const channelTitle = stream.hasDuplicateName
+      ? `${channelName} (${i18n.countryName(stream.channelCountry)})`
+      : channelName
     const feedName = stream.feedId
       ? i18n.feedName(stream.feedId, stream.feedName || '')
       : ''
-    let baseTitle = feedName ? `${channelName} ${feedName}` : channelName
-    if (stream.quality) baseTitle += ` (${stream.quality})`
+    let baseTitle = feedName ? `${channelTitle} ${feedName}` : channelTitle
+    if (stream.feedFormat) baseTitle += ` (${stream.feedFormat})`
     if (stream.labels?.length) baseTitle += ` [${stream.labels.join(', ')}]`
     return baseTitle
   }

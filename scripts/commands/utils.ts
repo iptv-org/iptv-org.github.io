@@ -34,9 +34,9 @@ export function pushToMap<T>(map: Map<string, T[]>, key: string, item: T): void 
   list.push(item)
 }
 
-export function parseVerticalResolution(quality: string | null | undefined): number {
-  if (!quality) return 0
-  const match = quality.match(/(\d+)p/i)
+export function parseVerticalResolution(format: string | null | undefined): number {
+  if (!format) return 0
+  const match = format.match(/(\d+)[pi]/i)
   return match ? parseInt(match[1], 10) : 0
 }
 

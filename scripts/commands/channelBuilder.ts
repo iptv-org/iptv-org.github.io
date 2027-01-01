@@ -198,13 +198,13 @@ export function buildChannelData(ch: SdkChannel, ctx: ChannelBuildContext): Buil
   const formChannelName = hasDuplicateName ? `${ch.name} (${countryName})` : ch.name
 
   const streams: StreamIndexItem[] = []
-  const streamTitles: string[] = []
   let streamCounter = 0
 
   function buildFullStream(
     rawStream: SdkStream,
     feedId: string | null,
-    feedName?: string
+    feedName?: string,
+    feedFormat?: string | null
   ): FullStream {
     const tvgId = feedId ? `${ch.id}@${feedId}` : ch.id
     const formStreamName = feedName ? `${formChannelName} ${feedName}` : formChannelName
@@ -214,8 +214,9 @@ export function buildChannelData(ch: SdkChannel, ctx: ChannelBuildContext): Buil
         ? [rawStream.label]
         : []
 
-    let fullTitle = rawStream.title
-    if (rawStream.quality) fullTitle += ` (${rawStream.quality})`
+    let fullTitle = formChannelName
+    if (feedName) fullTitle += ` ${feedName}`
+    if (feedFormat) fullTitle += ` (${feedFormat})`
     if (labels.length > 0) fullTitle += ` [${labels.join(', ')}]`
 
     const fullStream: FullStream = {
@@ -223,15 +224,16 @@ export function buildChannelData(ch: SdkChannel, ctx: ChannelBuildContext): Buil
       id: tvgId,
       channelId: ch.id,
       channelName: ch.name,
+      channelCountry: ch.country,
+      hasDuplicateName,
       feedId,
       feedName: feedName || null,
-      title: rawStream.title,
+      feedFormat: feedFormat || null,
       fullTitle,
       url: rawStream.url,
       referrer: rawStream.referrer || null,
       userAgent: rawStream.user_agent || null,
-      quality: rawStream.quality || null,
-      verticalResolution: parseVerticalResolution(rawStream.quality),
+      verticalResolution: parseVerticalResolution(feedFormat),
       labels,
       logoUrl: streamLogo,
       categories: categoryNames,
@@ -249,16 +251,16 @@ export function buildChannelData(ch: SdkChannel, ctx: ChannelBuildContext): Buil
       })
     }
 
-    streamTitles.push(rawStream.title)
     streams.push({
       hash: fullStream.hash,
       id: fullStream.id,
       channelId: fullStream.channelId,
-      feedId,
-      title: rawStream.title,
       channelName: ch.name,
+      channelCountry: ch.country,
+      hasDuplicateName,
+      feedId,
       feedName: feedName || null,
-      quality: fullStream.quality,
+      feedFormat: fullStream.feedFormat,
       labels: fullStream.labels,
       fullTitle: fullStream.fullTitle,
       url: fullStream.url,
@@ -272,7 +274,10 @@ export function buildChannelData(ch: SdkChannel, ctx: ChannelBuildContext): Buil
   }
 
   const [slug, countrySlug] = ch.id.split('.')
-  const chStreams = rawChStreams.map(s => buildFullStream(s, null))
+  const mainFeed = rawFeeds.find(feed => feed.is_main)
+  const chStreams = rawChStreams.map(s =>
+    buildFullStream(s, null, undefined, mainFeed?.format)
+  )
 
   const allChannelLogos = [...chLogos]
   const allChannelGuides = [...chGuides]
@@ -286,7 +291,9 @@ export function buildChannelData(ch: SdkChannel, ctx: ChannelBuildContext): Buil
   const nestedFeeds: NestedFeed[] = rawFeeds.map(f => {
     const key = `${ch.id}:${f.id}`
     const fLogos = indexed.feedLogos.get(key) || []
-    const fStreams = (indexed.feedStreams.get(key) || []).map(s => buildFullStream(s, f.id, f.name))
+    const fStreams = (indexed.feedStreams.get(key) || []).map(s =>
+      buildFullStream(s, f.id, f.name, f.format)
+    )
     const fGuides = indexed.feedGuides.get(key) || []
 
     allChannelLogos.push(...fLogos)
@@ -430,7 +437,6 @@ export function buildChannelData(ch: SdkChannel, ctx: ChannelBuildContext): Buil
     _countryName: baseLocale.countries[ch.country]?.name || ch.country,
     _guideSites: Array.from(new Set(allChannelGuides.map(g => g.site))),
     _guideSiteNames: Array.from(new Set(allChannelGuides.map(g => g.siteName))),
-    _streamTitles: streamTitles,
     _streamUrls: streams.map(s => s.url),
     _streamIds: streamIds,
     _feedNames: feedNames,

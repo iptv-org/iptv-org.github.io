@@ -31,8 +31,6 @@
   "main": "Principal",
   "id": "ID",
   "url": "URL",
-  "title": "Título",
-  "quality": "Calidad",
   "labels": "Etiquetas",
   "referrer": "Referrer",
   "user_agent": "User agent",

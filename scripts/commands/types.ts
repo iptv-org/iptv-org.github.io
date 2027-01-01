@@ -38,11 +38,9 @@ export interface SdkLogo {
 export interface SdkStream {
   channel: string | null
   feed?: string | null
-  title: string
   url: string
   referrer?: string | null
   user_agent?: string | null
-  quality?: string | null
   label?: string | null
   labels?: string[]
 }
@@ -196,14 +194,15 @@ export interface FullStream {
   id: string
   channelId: string
   channelName: string
+  channelCountry: string
+  hasDuplicateName: boolean
   feedId: string | null
   feedName: string | null
-  title: string
+  feedFormat: string | null
   fullTitle: string
   url: string
   referrer: string | null
   userAgent: string | null
-  quality: string | null
   verticalResolution: number
   labels: string[]
   logoUrl: string
@@ -216,11 +215,12 @@ export interface StreamIndexItem {
   hash: string
   id: string
   channelId: string
-  feedId: string | null
-  title: string
   channelName: string
+  channelCountry: string
+  hasDuplicateName: boolean
+  feedId: string | null
   feedName: string | null
-  quality: string | null
+  feedFormat: string | null
   labels: string[]
   fullTitle: string
   url: string
@@ -330,7 +330,6 @@ export interface SearchableChannel {
   _countryName: string
   _guideSites: string[]
   _guideSiteNames: string[]
-  _streamTitles: string[]
   _streamUrls: string[]
   _streamIds: string[]
   _feedNames: string[]
