@@ -212,11 +212,11 @@
       <CodeBlock>{channel.id}</CodeBlock>
     </div>
     <div class="pl-3 pr-4 sm:pr-5 sm:w-full">
-      <div class="text-right flex justify-end space-x-3 items-center">
+      <div class="text-right flex justify-end gap-3 items-center">
         {#if channel.feedsCount}
           <button
             onclick={showFeedsPopup}
-            class="text-sm text-gray-400 inline-flex space-x-1 items-center hover:text-blue-500 dark:hover:text-blue-400 cursor-pointer"
+            class="text-sm text-gray-400 inline-flex gap-1 items-center hover:text-blue-500 dark:hover:text-blue-400 cursor-pointer"
           >
             <Icon.Feed size={20} />
             <div>{channel.feedsCount}</div>
