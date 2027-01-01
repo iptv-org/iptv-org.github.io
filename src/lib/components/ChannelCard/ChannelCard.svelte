@@ -110,20 +110,18 @@
     if (channel.launched) {
       fields.push({
         name: i18n.t('launched'),
-        type: 'link',
+        type: 'string',
         value: {
-          label: i18n.formatDate(channel.launched),
-          query: `launched:${channel.launched}`
+          text: i18n.formatDate(channel.launched)
         }
       })
     }
     if (channel.closed) {
       fields.push({
         name: i18n.t('closed'),
-        type: 'link',
+        type: 'string',
         value: {
-          label: i18n.formatDate(channel.closed),
-          query: `closed:${channel.closed}`
+          text: i18n.formatDate(channel.closed)
         }
       })
     }

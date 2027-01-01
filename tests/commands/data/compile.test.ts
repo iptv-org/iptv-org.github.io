@@ -139,12 +139,13 @@ describe('data compiler', () => {
     const allChannels = dataset.channels.all()
     const baseLocale = await buildBaseLocale(dataset, path.join(process.cwd(), 'locales'))
     const locationHierarchy = buildLocationHierarchy(dataset)
-    const indexed = indexDataset(dataset, allChannels)
+    const duplicateChannelIds = new Set(['AndorraTV.ad', 'AndorraTV2.ad'])
+    const indexed = indexDataset(dataset, allChannels, baseLocale, duplicateChannelIds)
 
     const { indexStub, searchable, streams, detail } = buildChannelData(allChannels[0], {
       baseLocale,
       locationHierarchy,
-      duplicateChannelIds: new Set(['AndorraTV.ad', 'AndorraTV2.ad']),
+      duplicateChannelIds,
       translations: createEmptyTranslations(),
       indexed
     })
@@ -157,17 +158,27 @@ describe('data compiler', () => {
     expect(detail.hasDuplicateName).toBe(true)
     expect(detail.pageUrl).toBe('https://iptv-org.github.io/channels/ad/AndorraTV')
     expect(detail.editUrl).toContain('https://github.com/iptv-org/database/issues/new?')
+    expect(new URL(detail.editUrl).searchParams.get('title')).toBe('Edit: Andorra TV (Andorra)')
+    expect(new URL(detail.logos[0].editUrl).searchParams.get('title')).toBe(
+      'Edit: Andorra TV (Andorra) Logo'
+    )
     expect(detail.feeds[0].streamId).toBe('AndorraTV.ad@SD')
     expect(detail.feeds[0].isBlocked).toBe(true)
     expect(detail.feeds[0].isClosed).toBe(true)
     expect(detail.feeds[0].pageUrl).toBe('https://iptv-org.github.io/channels/ad/AndorraTV#SD')
     expect(detail.feeds[0].addStreamUrl).toContain('https://github.com/iptv-org/iptv/issues/new?')
+    expect(new URL(detail.feeds[0].addStreamUrl).searchParams.get('title')).toBe(
+      'Add: Andorra TV (Andorra) SD'
+    )
 
     expect(streams).toHaveLength(1)
     expect(streams[0].labels).toEqual(['Geo-blocked'])
     expect(streams[0].fullTitle).toBe('Andorra TV (720p) [Geo-blocked]')
     expect(streams[0].verticalResolution).toBe(720)
     expect(streams[0].editUrl).toContain('https://github.com/iptv-org/iptv/issues/new?')
+    expect(new URL(streams[0].editUrl).searchParams.get('title')).toBe(
+      'Edit: Andorra TV (Andorra) SD'
+    )
 
     expect(searchable._countryName).toBe('Andorra')
     expect(searchable._languageNames).toEqual(['Catalan'])

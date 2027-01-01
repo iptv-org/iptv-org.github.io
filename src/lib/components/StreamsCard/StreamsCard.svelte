@@ -1,5 +1,6 @@
 <script lang="ts">
   import { IconButton, StreamList, Card } from '$lib/components'
+  import { i18n } from '$lib/i18n.svelte'
   import type { Stream } from '$lib/types'
   import * as Icon from '$lib/icons'
 
@@ -19,7 +20,7 @@
         class="inline-flex items-center pr-2 text-sm font-semibold text-gray-500 dark:text-gray-100 rounded-full"
       >
         <Icon.Stream size={21} />
-      </span><span>Streams</span>
+      </span><span>{i18n.t('streams')}</span>
     </div>
   {/snippet}
   {#snippet headerRight()}
@@ -27,12 +28,12 @@
       {#if addStreamUrl}
         <IconButton
           onClick={() => window.open(addStreamUrl, '_blank')}
-          title="Add Stream"
+          title={i18n.t('add_stream')}
           iconName="AddCircle"
           iconSize={20}
         />
       {/if}
-      <IconButton onClick={onClose} iconName="Close" iconSize={20} title="Close" />
+      <IconButton onClick={onClose} iconName="Close" iconSize={20} title={i18n.t('close')} />
     </div>
   {/snippet}
   {#snippet body()}

@@ -1,5 +1,6 @@
 <script lang="ts">
   import { search } from '$lib/search.svelte'
+  import { i18n } from '$lib/i18n.svelte'
   import * as Icon from '$lib/icons'
 
   interface Props {
@@ -30,7 +31,7 @@
   autocomplete="off"
   class:w-full={version === 'mini'}
 >
-  <label for="search-input" class="sr-only">Search</label>
+  <label for="search-input" class="sr-only">{i18n.t('search')}</label>
   <div class="relative" class:w-full={version === 'mini'}>
     <div
       class="flex absolute inset-y-0 left-0 items-center pl-3 pointer-events-none text-gray-500 dark:text-gray-400"
@@ -48,8 +49,8 @@
       bind:value={search.query}
       class:h-10.5={version === 'default'}
       class:h-9.5={version === 'mini'}
-      class="bg-white border border-gray-300 text-gray-900 outline-blue-500 text-sm rounded-md block w-full pl-10 py-2 px-1.5 dark:bg-primary-750 dark:border-primary-700 dark:placeholder-gray-400 dark:text-white placeholder-gray-400"
-      placeholder="Search"
+      class="bg-white border border-gray-300 text-gray-900 focus:outline-none focus:border-blue-500 dark:focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm rounded-md block w-full pl-10 py-2 px-1.5 dark:bg-primary-750 dark:border-primary-700 dark:placeholder-gray-400 dark:text-white placeholder-gray-400"
+      placeholder={i18n.t('search_placeholder')}
     />
     <div
       class="absolute right-1 top-1 bottom-1 pr-1 pl-5 text-gray-400 flex items-center rounded-md bg-gradient-to-l from-white dark:from-primary-750 to-transparent from-60%"
@@ -65,7 +66,7 @@
             onClear()
           }}
           class="cursor-pointer w-6 h-6 flex justify-center items-center"
-          title="Clear"
+          title={i18n.t('clear')}
         >
           <Icon.Clear size={16} />
         </button>

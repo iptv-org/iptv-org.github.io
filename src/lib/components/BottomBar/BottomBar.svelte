@@ -1,5 +1,6 @@
 <script lang="ts">
   import { downloadMode } from '$lib/downloadMode.svelte'
+  import { i18n } from '$lib/i18n.svelte'
   import IconButton from '../Common/IconButton.svelte'
   import type { Stream } from '$lib/types'
 
@@ -15,13 +16,13 @@
   >
     <div class="flex justify-between items-center w-full max-w-7xl">
       <div class="text-sm text-gray-300 font-mono pl-2">
-        {downloadMode.selectedStreams.size} selected
+        {i18n.t('selected_streams', { count: downloadMode.selectedStreams.size })}
       </div>
       <div class="flex space-x-1 sm:space-x-2 items-center">
         {#if downloadMode.selectedStreams.size > 0}
           <IconButton
             variant="dark"
-            title="Reset"
+            title={i18n.t('reset')}
             onClick={() => downloadMode.deselectAllStreams()}
             iconSize={24}
             iconName="Reset"
@@ -29,7 +30,7 @@
         {/if}
         <IconButton
           onClick={() => downloadMode.toggleActiveSelection()}
-          title={state.isSelected ? 'Deselect All' : 'Select All'}
+          title={state.isSelected ? i18n.t('deselect_all') : i18n.t('select_all')}
           variant="dark"
           iconName={state.isSelected ? 'DeselectAll' : 'SelectAll'}
           iconSize={24}
@@ -38,14 +39,14 @@
           variant="dark"
           onClick={() => downloadMode.downloadPlaylist()}
           disabled={downloadMode.selectedStreams.size === 0}
-          title="Download Playlist"
+          title={i18n.t('download_playlist')}
           iconName="Download"
           iconSize={16}
         />
         <IconButton
           variant="dark"
           onClick={() => (downloadMode.isEnabled = false)}
-          title="Close"
+          title={i18n.t('close')}
           iconName="Close"
           iconSize={20}
         />

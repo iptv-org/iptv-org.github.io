@@ -1,5 +1,6 @@
 <script lang="ts">
   import { Card, IconButton, LogoList } from '$lib/components'
+  import { i18n } from '$lib/i18n.svelte'
   import type { Logo } from '$lib/types'
   import * as Icon from '$lib/icons'
 
@@ -10,7 +11,7 @@
     addLogoUrl: string
   }
 
-  const { title = 'Logos', logos, addLogoUrl, onClose = () => {} }: Props = $props()
+  const { title, logos, addLogoUrl, onClose = () => {} }: Props = $props()
 </script>
 
 <Card>
@@ -20,18 +21,18 @@
         class="inline-flex items-center pr-2 text-sm font-semibold text-gray-500 dark:text-gray-100 rounded-full"
       >
         <Icon.Images size={18} />
-      </span>{title}
+      </span>{title ?? i18n.t('logos')}
     </div>
   {/snippet}
   {#snippet headerRight()}
     <div class="inline-flex">
       <IconButton
         onClick={() => window.open(addLogoUrl, '_blank')}
-        title="Add Logo"
+        title={i18n.t('add_logo')}
         iconName="AddCircle"
         iconSize={20}
       />
-      <IconButton onClick={onClose} iconName="Close" iconSize={20} title="Close" />
+      <IconButton onClick={onClose} iconName="Close" iconSize={20} title={i18n.t('close')} />
     </div>
   {/snippet}
   {#snippet body()}

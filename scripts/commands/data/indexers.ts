@@ -2,6 +2,7 @@ import type {
   BlocklistItem,
   CleanGuide,
   CleanLogo,
+  CompiledLocale,
   IndexedData,
   SdkChannel,
   SdkDataset,
@@ -10,7 +11,12 @@ import type {
 } from './types'
 import { getRefLabel, pushToMap } from './utils'
 
-export function indexDataset(baseData: SdkDataset, allChannels: SdkChannel[]): IndexedData {
+export function indexDataset(
+  baseData: SdkDataset,
+  allChannels: SdkChannel[],
+  baseLocale: CompiledLocale,
+  duplicateChannelIds: Set<string>
+): IndexedData {
   const allChannelsById = new Map<string, SdkChannel>()
   const edgesTo = new Map<string, string[]>()
   const edgesFrom = new Map<string, string>()
@@ -36,8 +42,10 @@ export function indexDataset(baseData: SdkDataset, allChannels: SdkChannel[]): I
   }
 
   const feedsByChannel = new Map<string, SdkFeed[]>()
+  const feedByKey = new Map<string, SdkFeed>()
   for (const feed of baseData.feeds.all()) {
     pushToMap(feedsByChannel, feed.channel, feed)
+    feedByKey.set(`${feed.channel}:${feed.id}`, feed)
   }
 
   const channelLogos = new Map<string, CleanLogo[]>()
@@ -45,10 +53,20 @@ export function indexDataset(baseData: SdkDataset, allChannels: SdkChannel[]): I
   for (const logo of baseData.logos.all()) {
     const feedParam = logo.feed ? `@${logo.feed}` : ''
     const streamId = `${logo.channel}${feedParam}`
+    const ch = allChannelsById.get(logo.channel)
+    const countryName = ch ? baseLocale.countries[ch.country]?.name || ch.country : ''
+    const channelLabel = ch
+      ? duplicateChannelIds.has(ch.id)
+        ? `${ch.name} (${countryName})`
+        : ch.name
+      : logo.channel
+    const feed = logo.feed ? feedByKey.get(`${logo.channel}:${logo.feed}`) : undefined
+    const displayName = feed ? `${channelLabel} ${feed.name}` : channelLabel
+
     const editParams = new URLSearchParams({
       labels: 'logos:edit',
       template: '08_logos_edit.yml',
-      title: `Edit: ${streamId} Logo`,
+      title: `Edit: ${displayName} Logo`,
       feed_id: logo.feed || '',
       channel_id: logo.channel,
       logo_url: logo.url
@@ -56,7 +74,7 @@ export function indexDataset(baseData: SdkDataset, allChannels: SdkChannel[]): I
     const removeParams = new URLSearchParams({
       labels: 'logos:remove',
       template: '09_logos_remove.yml',
-      title: `Remove: ${streamId} Logo`,
+      title: `Remove: ${displayName} Logo`,
       feed_id: logo.feed || '',
       channel_id: logo.channel,
       logo_url: logo.url

@@ -1,5 +1,6 @@
 <script lang="ts">
   import { GuideList, Card, IconButton } from '$lib/components'
+  import { i18n } from '$lib/i18n.svelte'
   import type { Guide } from '$lib/types'
   import * as Icon from '$lib/icons'
 
@@ -19,12 +20,12 @@
       >
         <Icon.Guide size={20} />
       </span>
-      <span>Guides</span>
+      <span>{i18n.t('guides')}</span>
     </div>
   {/snippet}
   {#snippet headerRight()}
     <div>
-      <IconButton onClick={onClose} iconName="Close" iconSize={20} title="Close" />
+      <IconButton onClick={onClose} iconName="Close" iconSize={20} title={i18n.t('close')} />
     </div>
   {/snippet}
   {#snippet body()}

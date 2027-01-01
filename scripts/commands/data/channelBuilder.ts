@@ -197,12 +197,20 @@ export function buildChannelData(ch: SdkChannel, ctx: ChannelBuildContext): Buil
 
   const primaryLogo = findPrimaryLogoUrl(chLogos, rawFeeds, ch.id, indexed)
   const categoryNames = (ch.categories || []).map(id => baseLocale.categories[id]?.name ?? id)
+  const hasDuplicateName = duplicateChannelIds.has(ch.id)
+  const countryName = baseLocale.countries[ch.country]?.name || ch.country
+  const formChannelName = hasDuplicateName ? `${ch.name} (${countryName})` : ch.name
 
   const streams: FullStream[] = []
   let streamCounter = 0
 
-  function buildFullStream(rawStream: SdkStream, feedId: string | null): FullStream {
+  function buildFullStream(
+    rawStream: SdkStream,
+    feedId: string | null,
+    feedName?: string
+  ): FullStream {
     const tvgId = feedId ? `${ch.id}@${feedId}` : ch.id
+    const formStreamName = feedName ? `${formChannelName} ${feedName}` : formChannelName
     const labels = rawStream.labels?.length
       ? rawStream.labels
       : rawStream.label
@@ -216,13 +224,13 @@ export function buildChannelData(ch: SdkChannel, ctx: ChannelBuildContext): Buil
     const editParams = new URLSearchParams({
       labels: 'streams:edit',
       template: '2_streams_edit.yml',
-      title: `Edit: ${rawStream.title}`,
+      title: `Edit: ${formStreamName}`,
       stream_url: rawStream.url
     })
     const reportParams = new URLSearchParams({
       labels: 'streams:remove',
       template: '3_streams_report.yml',
-      title: `Report: ${rawStream.title}`,
+      title: `Report: ${formStreamName}`,
       stream_url: rawStream.url
     })
 
@@ -264,7 +272,7 @@ export function buildChannelData(ch: SdkChannel, ctx: ChannelBuildContext): Buil
   const nestedFeeds: NestedFeed[] = rawFeeds.map(f => {
     const key = `${ch.id}:${f.id}`
     const fLogos = indexed.feedLogos.get(key) || []
-    const fStreams = (indexed.feedStreams.get(key) || []).map(s => buildFullStream(s, f.id))
+    const fStreams = (indexed.feedStreams.get(key) || []).map(s => buildFullStream(s, f.id, f.name))
     const fGuides = indexed.feedGuides.get(key) || []
 
     allChannelLogos.push(...fLogos)
@@ -278,7 +286,7 @@ export function buildChannelData(ch: SdkChannel, ctx: ChannelBuildContext): Buil
     streamIds.push(`${ch.id}@${f.id}`)
 
     const streamId = `${ch.id}@${f.id}`
-    const fullName = `${ch.name} ${f.name} (${ch.country})`
+    const fullName = `${formChannelName} ${f.name}`
 
     const addLogoParams = new URLSearchParams({
       labels: 'logos:add',
@@ -346,23 +354,22 @@ export function buildChannelData(ch: SdkChannel, ctx: ChannelBuildContext): Buil
 
   const allLanguages = Array.from(languageSet)
   const uniqueName = `${ch.name} (${ch.country})`
-  const hasDuplicateName = duplicateChannelIds.has(ch.id)
   const addFeedUrl = `https://github.com/iptv-org/database/issues/new?${new URLSearchParams({
     labels: 'feeds:add',
     template: '04_feeds_add.yml',
-    title: `Add: ${uniqueName} Feed`,
+    title: `Add: ${formChannelName} Feed`,
     channel_id: ch.id
   }).toString()}`
   const addStreamUrl = `https://github.com/iptv-org/iptv/issues/new?${new URLSearchParams({
     labels: 'streams:add',
     template: '1_streams_add.yml',
-    title: `Add: ${uniqueName}`,
+    title: `Add: ${formChannelName}`,
     stream_id: ch.id
   }).toString()}`
   const addLogoUrl = `https://github.com/iptv-org/database/issues/new?${new URLSearchParams({
     labels: 'logos:add',
     template: '07_logos_add.yml',
-    title: `Add: ${uniqueName} Logo`,
+    title: `Add: ${formChannelName} Logo`,
     channel_id: ch.id
   }).toString()}`
 
@@ -444,13 +451,13 @@ export function buildChannelData(ch: SdkChannel, ctx: ChannelBuildContext): Buil
   const editUrl = `https://github.com/iptv-org/database/issues/new?${new URLSearchParams({
     labels: 'channels:edit',
     template: '02_channels_edit.yml',
-    title: `Edit: ${uniqueName}`,
+    title: `Edit: ${formChannelName}`,
     id: ch.id
   }).toString()}`
   const removeUrl = `https://github.com/iptv-org/database/issues/new?${new URLSearchParams({
     labels: 'channels:remove',
     template: '03_channels_remove.yml',
-    title: `Remove: ${uniqueName}`,
+    title: `Remove: ${formChannelName}`,
     id: ch.id
   }).toString()}`
 

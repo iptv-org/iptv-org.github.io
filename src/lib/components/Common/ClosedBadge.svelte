@@ -12,7 +12,7 @@
 
   const message = $derived.by(() => {
     return channel.closed
-      ? `${i18n.t('closed').toLowerCase()}: ${i18n.formatDate(channel.closed)}`
+      ? `${i18n.t('closed_on')} ${i18n.formatDate(channel.closed)}`
       : ''
   })
 </script>

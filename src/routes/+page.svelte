@@ -197,7 +197,7 @@
       <div
         class="flex items-center justify-center w-full pt-1 pb-6 tracking-tight text-sm text-gray-500 dark:text-gray-400 font-mono"
       >
-        {i18n.t('loading')}
+        {i18n.t('loading...')}
       </div>
     {:else}
       <CountryList countries={countriesDisplay} {channelGroups} />

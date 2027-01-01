@@ -46,7 +46,7 @@ async function main() {
 
   // 4. Index all nested entities in O(N)
   console.log('Indexing feeds, logos, streams, and guides...')
-  const indexed = indexDataset(baseData, allChannels)
+  const indexed = indexDataset(baseData, allChannels, baseLocale, duplicateChannelIds)
 
   // 5. Build and write per-channel data + global indexes
   const totalChannels = allChannels.length

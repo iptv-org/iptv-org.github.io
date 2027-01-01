@@ -1,5 +1,6 @@
 <script lang="ts">
   import { Clipboard } from '$lib/components'
+  import { i18n } from '$lib/i18n.svelte'
   import * as Icon from '$lib/icons'
 
   interface Props {
@@ -7,7 +8,7 @@
     title?: string
   }
 
-  const { text, title = 'Copy to Clipboard' }: Props = $props()
+  const { text, title = i18n.t('copy_to_clipboard') }: Props = $props()
 
   let isCompleted = $state(false)
   function onSuccess() {
@@ -36,13 +37,13 @@
           <Icon.Copy size={20} />
         {/if}
       </div>
-      <span class="hidden">Copy to Clipboard</span>
+      <span class="hidden">{i18n.t('copy_to_clipboard')}</span>
       {#if isCompleted}
         <div
           role="tooltip"
           class="tooltip absolute right-10 top-0 py-2 px-3 text-xs text-gray-100 rounded-md bg-black"
         >
-          Copied!
+          {i18n.t('copied')}
         </div>
       {/if}
     </button>

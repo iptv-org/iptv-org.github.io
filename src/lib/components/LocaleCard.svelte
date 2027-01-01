@@ -81,7 +81,7 @@
           bind:value={filterQuery}
           type="search"
           placeholder={i18n.t('search_language')}
-          class="w-full h-10 px-3 bg-white border border-gray-300 text-gray-900 outline-blue-500 text-sm rounded-md block dark:bg-primary-750 dark:border-primary-700 dark:placeholder-gray-400 dark:text-white placeholder-gray-400"
+          class="w-full h-10 px-3 bg-white border border-gray-300 text-gray-900 focus:outline-none focus:border-blue-500 dark:focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm rounded-md block dark:bg-primary-750 dark:border-primary-700 dark:placeholder-gray-400 dark:text-white placeholder-gray-400"
         />
 
         {#if displayLocales.length > 0}

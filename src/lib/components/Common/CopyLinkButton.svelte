@@ -1,5 +1,6 @@
 <script lang="ts">
   import { Button, Clipboard } from '$lib/components'
+  import { i18n } from '$lib/i18n.svelte'
   import * as Icon from '$lib/icons'
 
   interface Props {
@@ -12,7 +13,7 @@
 
 <Clipboard text={url} {onCopy}>
   {#snippet children({ copy })}
-    <Button onClick={copy} label="Copy Link">
+    <Button onClick={copy} label={i18n.t('copy_link')}>
       {#snippet left()}
         <Icon.Link class="text-gray-400" size={15} />
       {/snippet}
