@@ -137,17 +137,17 @@
     class="min-h-16 sm:h-16 py-2 flex items-center relative"
     style="content-visibility: auto contain-intrinsic-size: auto 64px "
   >
-    <div class="px-4 sm:pl-10 sm:pr-16 w-28 sm:w-[200px] flex shrink-0 items-center justify-center">
+    <div class="px-4 sm:pl-10 sm:pr-16 w-28 sm:w-50 flex shrink-0 items-center justify-center">
       <div class="inline-flex items-center justify-center whitespace-nowrap overflow-hidden">
         {#if channel.mainLogoUrl}
           <button
             onclick={showLogosPopup}
             type="button"
-            class="cursor-pointer relative flex justify-center items-center h-[2.75rem] w-20"
+            class="cursor-pointer relative flex justify-center items-center h-11 w-20"
             title="{displayName} {i18n.t('logos')}"
           >
             <img
-              class="block align-middle mx-auto max-w-20 max-h-[2.75rem] text-sm text-gray-400 dark:text-gray-600 cursor-default"
+              class="block align-middle mx-auto max-w-20 max-h-11 text-sm text-gray-400 dark:text-gray-600 cursor-default"
               loading="lazy"
               referrerpolicy="no-referrer"
               src={channel.mainLogoUrl}
