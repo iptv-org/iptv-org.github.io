@@ -2,6 +2,7 @@ import { SvelteSet, SvelteMap } from 'svelte/reactivity'
 import { Playlist, Link } from 'iptv-playlist-generator'
 import type { Stream } from '$lib/types'
 import { search } from './search.svelte'
+import { i18n } from './i18n.svelte'
 import { orderBy } from 'natural-orderby'
 import DownloadModeWorker from '$lib/workers/downloadMode.worker?worker'
 import { toast } from '@zerodevx/svelte-toast'
@@ -99,23 +100,47 @@ class DownloadModeState {
     }
   }
 
+  getLocalizedTitle(stream: Stream.Type): string {
+    const hasChannelTrans = Boolean(i18n.data.channels?.[`${stream.channelId}/name`])
+    const hasFeedTrans = Boolean(
+      stream.feedId && i18n.data.feeds?.[`${stream.channelId}@${stream.feedId}/name`]
+    )
+
+    if (!hasChannelTrans && !hasFeedTrans) {
+      return stream.fullTitle
+    }
+
+    const channelName = i18n.channelName(stream.channelId, stream.channelName || stream.title)
+    const feedName = stream.feedId
+      ? i18n.feedName(stream.channelId, stream.feedId, stream.feedName || '')
+      : ''
+    let baseTitle = feedName ? `${channelName} ${feedName}` : channelName
+    if (stream.quality) baseTitle += ` (${stream.quality})`
+    if (stream.labels?.length) baseTitle += ` [${stream.labels.join(', ')}]`
+    return baseTitle
+  }
+
   createPlaylist(): Playlist {
     const playlist = new Playlist()
 
     const sortedStreams = orderBy(
       this.getSelectedStreams(),
-      [stream => stream.fullTitle, stream => stream.verticalResolution, stream => stream.url],
+      [
+        stream => this.getLocalizedTitle(stream),
+        stream => stream.verticalResolution,
+        stream => stream.url
+      ],
       ['asc', 'desc', 'asc']
     )
 
     sortedStreams.forEach(stream => {
       const link = new Link(stream.url)
 
-      link.title = stream.fullTitle
+      link.title = this.getLocalizedTitle(stream)
       link.attrs = {
         'tvg-id': stream.id,
-        'tvg-logo': stream.logoUrl,
-        'group-title': stream.categories.join(';')
+        'tvg-logo': stream.logoUrl || '',
+        'group-title': (stream.categories || []).map(id => i18n.categoryName(id)).join(';')
       }
 
       if (stream.userAgent) {

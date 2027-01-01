@@ -180,6 +180,10 @@ describe('data compiler', () => {
     expect(streams).toHaveLength(1)
     expect(streams[0].fullTitle).toBe('Andorra TV (720p) [Geo-blocked]')
     expect(streams[0].verticalResolution).toBe(720)
+    expect(streams[0].categories).toEqual(['general'])
+    expect(streams[0].feedId).toBe('SD')
+    expect(streams[0].channelName).toBe('Andorra TV')
+    expect(streams[0].feedName).toBe('SD')
 
     expect(searchable._countryName).toBe('Andorra')
     expect(searchable._languageNames).toEqual(['Catalan'])

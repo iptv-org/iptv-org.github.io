@@ -260,13 +260,19 @@ export function buildChannelData(ch: SdkChannel, ctx: ChannelBuildContext): Buil
       hash: fullStream.hash,
       id: fullStream.id,
       channelId: fullStream.channelId,
+      feedId,
+      title: rawStream.title,
+      channelName: ch.name,
+      feedName: feedName || null,
+      quality: fullStream.quality,
+      labels: fullStream.labels,
       fullTitle: fullStream.fullTitle,
       url: fullStream.url,
       referrer: fullStream.referrer,
       userAgent: fullStream.userAgent,
       verticalResolution: fullStream.verticalResolution,
       logoUrl: fullStream.logoUrl,
-      categories: fullStream.categories
+      categories: ch.categories || []
     })
     return fullStream
   }

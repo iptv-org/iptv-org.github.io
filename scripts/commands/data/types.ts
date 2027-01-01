@@ -211,6 +211,12 @@ export interface StreamIndexItem {
   hash: string
   id: string
   channelId: string
+  feedId: string | null
+  title: string
+  channelName: string
+  feedName: string | null
+  quality: string | null
+  labels: string[]
   fullTitle: string
   url: string
   referrer: string | null
