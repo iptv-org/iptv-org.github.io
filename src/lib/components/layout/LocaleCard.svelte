@@ -91,7 +91,7 @@
                 type="button"
                 onclick={() => selectLocale(locale.code)}
                 class={[
-                  'px-3 py-2 rounded-md text-left text-sm flex items-center justify-between transition-colors cursor-pointer',
+                  'px-4 py-3 rounded-md text-left text-sm flex items-center justify-between transition-colors cursor-pointer',
                   locale.code === i18n.code
                     ? 'bg-slate-200/70 dark:bg-primary-700 text-gray-900 dark:text-white font-medium'
                     : 'hover:bg-slate-100 dark:hover:bg-primary-750 text-gray-700 dark:text-gray-200'
