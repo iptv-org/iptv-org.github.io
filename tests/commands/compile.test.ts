@@ -170,6 +170,8 @@ describe('data compiler', () => {
       'Add: Andorra TV (Andorra) SD'
     )
     expect(detail.feeds[0].streams[0].labels).toEqual(['Geo-blocked'])
+    expect(detail.feeds[0].streams[0].feedId).toBe('SD')
+    expect(detail.feeds[0].streams[0].feedName).toBe('SD')
     expect(detail.feeds[0].streams[0].editUrl).toContain(
       'https://github.com/iptv-org/iptv/issues/new?'
     )
@@ -192,5 +194,25 @@ describe('data compiler', () => {
     expect(history).toHaveLength(2)
     expect(history[0].type).toBe('channel')
     expect(history[1].type).toBe('channel')
+  })
+
+  test('channel-level streams have no feed', async () => {
+    const dataset = createMockDataset()
+    dataset.streams = collection([
+      { channel: 'AndorraTV.ad', title: 'Andorra TV', url: 'https://example.com/stream.m3u8' }
+    ])
+    const channels = dataset.channels.all()
+    const baseLocale = await buildBaseLocale(dataset, path.join(process.cwd(), 'locales'))
+    const duplicateChannelIds = new Set<string>()
+    const { detail } = buildChannelData(channels[0], {
+      baseLocale,
+      locationHierarchy: buildLocationHierarchy(dataset),
+      duplicateChannelIds,
+      translations: createEmptyTranslations(),
+      indexed: indexDataset(dataset, channels, baseLocale, duplicateChannelIds)
+    })
+
+    expect(detail.streams[0].feedId).toBeNull()
+    expect(detail.streams[0].feedName).toBeNull()
   })
 })

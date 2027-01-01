@@ -21,6 +21,14 @@
   const localizedFieldset = $derived.by(() => {
     const fields: HTMLPreviewField[] = []
 
+    if (stream.feedId) {
+      fields.push({
+        name: i18n.t('feed'),
+        type: 'string',
+        value: { text: i18n.feedName(stream.feedId, stream.feedName ?? stream.feedId) }
+      })
+    }
+
     if (stream.title) {
       fields.push({
         name: i18n.t('title'),

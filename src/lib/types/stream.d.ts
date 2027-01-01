@@ -3,8 +3,7 @@ import type { FullStream, StreamIndexItem } from '../../../scripts/commands/type
 // Channel pages provide FullStream, while streams.json provides StreamIndexItem
 export type Type = Omit<FullStream, 'editUrl' | 'reportUrl'> &
   Partial<
-    Pick<FullStream, 'editUrl' | 'reportUrl'> &
-      Pick<StreamIndexItem, 'feedId' | 'channelName' | 'feedName'>
+    Pick<FullStream, 'editUrl' | 'reportUrl'> & Pick<StreamIndexItem, 'channelName'>
   >
 
 export type Snippet = {

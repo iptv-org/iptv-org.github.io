@@ -195,6 +195,8 @@ export interface FullStream {
   hash: string
   id: string
   channelId: string
+  feedId: string | null
+  feedName: string | null
   title: string
   fullTitle: string
   url: string

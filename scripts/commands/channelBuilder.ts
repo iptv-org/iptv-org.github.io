@@ -222,6 +222,8 @@ export function buildChannelData(ch: SdkChannel, ctx: ChannelBuildContext): Buil
       hash: `${ch.id}#${feedId || 'main'}#${streamCounter++}`,
       id: tvgId,
       channelId: ch.id,
+      feedId,
+      feedName: feedName || null,
       title: rawStream.title,
       fullTitle,
       url: rawStream.url,
