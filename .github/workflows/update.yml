@@ -31,20 +31,22 @@ jobs:
         uses: actions/cache@v4
         with:
           path: |
-            docs
+            build
             .svelte-kit
-          key: ${{ runner.os }}-svelte-build-${{ hashFiles('docs') }}
+          key: ${{ runner.os }}-svelte-build-${{ hashFiles('package-lock.json', 'src/**', 'locales/**') }}
           restore-keys: |
             ${{ runner.os }}-svelte-build-
       - name: Install dependencies
-        run: npm install
-      - name: Build /docs
+        run: npm ci
+      - name: Check types
+        run: npm run check
+      - name: Build
         run: npm run build
       - name: Upload artifact
         if: ${{ !env.ACT }}
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./docs
+          path: ./build
   deploy:
     environment:
       name: github-pages

@@ -1,21 +1,21 @@
-import type { Stream } from '$lib/types'
-import { unpack } from '$lib/utils'
-
 self.onmessage = async (event: MessageEvent) => {
-  const { type } = event.data
+  if (event.data?.type !== 'INIT') return
 
   try {
-    switch (type) {
-      case 'INIT': {
-        const streamsBuffer = await fetch('/data/streams.msgpack').then(res => res.arrayBuffer())
+    const res = await fetch('/data/streams.json')
+    if (!res.ok) throw new Error(`Failed to load streams (${res.status})`)
+    const streams = await res.json()
 
-        const streams = unpack<Stream.Type>(streamsBuffer)
-
-        self.postMessage({ type: 'READY', payload: { streams } })
-        break
-      }
-    }
+    self.postMessage({
+      type: 'READY',
+      payload: { streams }
+    })
   } catch (error) {
-    self.postMessage({ type: 'ERROR', payload: { message: error.message } })
+    self.postMessage({
+      type: 'ERROR',
+      payload: {
+        message: error instanceof Error ? error.message : String(error)
+      }
+    })
   }
 }

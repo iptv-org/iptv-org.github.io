@@ -1,14 +1,16 @@
-export function clickOutside(node, callback) {
-  function handleClick(event: PointerEvent) {
-    if (!node.contains(event.target)) {
-      callback()
+import type { Attachment } from 'svelte/attachments'
+
+export function clickOutside(callback: () => void): Attachment<HTMLElement> {
+  return node => {
+    function handleClick(event: MouseEvent) {
+      if (!node.contains(event.target as Node)) {
+        callback()
+      }
     }
-  }
 
-  document.addEventListener('click', handleClick)
+    document.addEventListener('click', handleClick)
 
-  return {
-    destroy() {
+    return () => {
       document.removeEventListener('click', handleClick)
     }
   }

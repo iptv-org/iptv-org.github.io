@@ -7,6 +7,8 @@
 npm install
 # run the development server
 npm run dev
+# check types
+npm run check
 ```
 
 ## Building

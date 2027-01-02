@@ -3,7 +3,6 @@
     "channel": "AndorraTV.ad",
     "id": "SD",
     "name": "SD",
-    "alt_names": ["Web"],
     "is_main": true,
     "broadcast_area": [
       "ct/ADCAN"

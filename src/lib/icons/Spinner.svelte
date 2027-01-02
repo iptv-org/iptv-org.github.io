@@ -4,18 +4,19 @@
     class?: string
   }
 
-  let { size, ...restProps }: Props = $props()
+  let { size, class: className = '', ...restProps }: Props = $props()
 </script>
 
 <svg
   {...restProps}
+  class={['animate-spin will-change-transform', className]}
   width={size}
   height={size}
   fill="currentColor"
   viewBox="0 0 24 24"
   xmlns="http://w3.org"
 >
-  <g class="animate-spin" style="transform-origin: 12px 12px;">
+  <g>
     <path
       d="M12,1A11,11,0,1,0,23,12,11,11,0,0,0,12,1Zm0,19a8,8,0,1,1,8-8A8,8,0,0,1,12,20Z"
       opacity=".25"

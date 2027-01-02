@@ -1,16 +1,16 @@
 <script lang="ts">
   import { afterNavigate, beforeNavigate, pushState, replaceState } from '$app/navigation'
-  import { downloadMode } from '$lib/downloadMode.svelte'
-  import { channelModal } from '$lib/channelModal.svelte'
+  import { downloadMode } from '$lib/stores/downloadMode.svelte'
+  import { channelModal } from '$lib/stores/channelModal.svelte'
   import { getContext, onMount, untrack } from 'svelte'
-  import type { ModalContext } from '$lib/modal.svelte'
-  import type { Channel, Country } from '$lib/types'
+  import type { ModalContext } from '$lib/stores/modal.svelte'
+  import type { Channel } from '$lib/types'
   import { DEFAULT_QUERY } from '$lib/constants'
   import { toast } from '@zerodevx/svelte-toast'
-  import { search } from '$lib/search.svelte'
-  import { url } from '$lib/url.svelte'
+  import { search } from '$lib/stores/search.svelte'
+  import { i18n } from '$lib/stores/i18n.svelte'
+  import { url } from '$lib/stores/url.svelte'
   import { resolve } from '$app/paths'
-  import { unpack } from '$lib/utils'
   import { page } from '$app/state'
   import {
     SearchSyntaxCard,
@@ -23,24 +23,20 @@
 
   const modal = getContext<ModalContext>('modal')
 
-  let isLoading = $state(true)
-  let countries: Country.Type[] = $state([])
   let channels: Channel.Stub[] = $state([])
 
   onMount(async () => {
     try {
-      const [countriesBuffer, channelStubsBuffer] = await Promise.all([
-        fetch('/data/countries.msgpack').then(res => res.arrayBuffer()),
-        fetch('/data/channelStubs.msgpack').then(res => res.arrayBuffer())
-      ])
-
-      countries = unpack(countriesBuffer)
-      channels = unpack(channelStubsBuffer)
-
+      // Kick off background worker search immediately
       search.init()
-      downloadMode.init()
+
+      // Fetch pre-compiled JSON stubs and active locale dictionary in parallel
+      const [indexRes] = await Promise.all([fetch('/data/index.json'), i18n.init()])
+
+      if (!indexRes.ok) throw new Error('Failed to load channel index')
+      channels = await indexRes.json()
     } catch (error) {
-      toast.push(error.message)
+      toast.push(error instanceof Error ? error.message : String(error))
     }
   })
 
@@ -60,11 +56,6 @@
     channelModal.updateChannel(page.state?.channelId)
   })
 
-  $effect(() => {
-    const isSearchReady = search.isReady
-    isLoading = !isSearchReady
-  })
-
   function showSearchSyntax(event: MouseEvent) {
     event.preventDefault()
     modal.open(SearchSyntaxCard, { onClose: () => modal.close() })
@@ -77,15 +68,19 @@
 
   let scrollY = $state(0)
 
+  // Ready once both index.json has arrived AND the search worker has run its initial query
+  const isLoading = $derived(!search.isReady || channels.length === 0)
   const isSpinnerActive = $derived(isLoading || search.isSearching)
+
+  const allChannelGroups = $derived(Object.groupBy(channels, channel => channel.countryCode))
 
   const channelGroups = $derived.by(() => {
     void search.searchResults.size
     const hasQuery = untrack(() => !!search.query)
 
-    if (!hasQuery) return Object.groupBy(channels, channel => channel.countryCode)
+    if (!hasQuery) return allChannelGroups
 
-    const groups = {}
+    const groups: Record<string, Channel.Stub[]> = {}
     for (const channel of channels) {
       if (!search.searchResults.size) break
       if (!search.searchResults.has(channel.id)) continue
@@ -100,22 +95,29 @@
     return groups
   })
 
+  // Reactively derives country list from active locale dictionary (instant updates on locale switch)
   const countriesDisplay = $derived.by(() => {
     const currentGroups = channelGroups
     const query = untrack(() => search.query)
     const hasQuery = !!query && query.trim() !== DEFAULT_QUERY
+    const includeStreams = downloadMode.isEnabled
 
     const results = []
-    for (const country of countries) {
-      const isExpanded = hasQuery && !!currentGroups[country.code]
+    for (const [code, country] of Object.entries(i18n.data.countries)) {
+      const groupChannels = currentGroups[code] || []
+      const isExpanded = hasQuery && groupChannels.length > 0
+      const streams = includeStreams ? groupChannels.flatMap(ch => ch.streams) : []
 
       results.push({
-        ...country,
+        code,
+        name: country.name,
+        flag: country.flag,
+        streams,
         isExpanded
       })
     }
 
-    return results
+    return results.sort((a, b) => a.name.localeCompare(b.name, i18n.code))
   })
 
   function closeChannelModal() {
@@ -157,16 +159,17 @@
 </svelte:head>
 
 <header
-  class:absolute={scrollY <= 150}
-  class:sticky={scrollY > 150}
-  class="z-20 left-0 right-0 min-w-[360px] flex items-center"
+  class={[
+    'z-20 left-0 right-0 min-w-0 flex items-center w-full',
+    scrollY <= 150 ? 'absolute' : 'sticky'
+  ]}
   style="top: {scrollY > 150 && scrollY <= 210 ? scrollY - 210 : 0}px"
 >
   <NavBar onSearchButtonClick={focusOnSearchField} />
 </header>
 
-<main class="bg-slate-50 dark:bg-primary-850 min-h-screen min-w-[360px]">
-  <section class="max-w-[960px] mx-auto px-2 pt-16 sm:pt-20 pb-20 overflow-hidden min-h-full">
+<main class="bg-slate-50 dark:bg-primary-850 min-h-dvh min-w-0 w-full">
+  <section class="max-w-240 mx-auto px-2 pt-16 sm:pt-20 pb-20 overflow-hidden min-h-full">
     <SearchField
       bind:this={searchField}
       onSubmit={() => {
@@ -177,27 +180,31 @@
         focusOnSearchField()
       }}
     />
-    <div class="pt-2 pb-6 flex justify-between px-1">
-      <span class="inline-flex text-sm text-gray-500 dark:text-gray-400 font-mono pt-0.5"
-        >Found&nbsp;
-        <span class:animate-spin={isSpinnerActive}
-          >{isSpinnerActive ? '/' : search.searchResults.size.toLocaleString()}</span
-        >
-        &nbsp;channel(s)</span
+    <div class="pt-2 pb-6 flex justify-between gap-2 px-1">
+      <span
+        class="inline-flex text-sm text-gray-500 dark:text-gray-400 font-mono pt-0.5 whitespace-nowrap shrink-0"
       >
+        <span class="hidden sm:inline">{i18n.t('found')}&nbsp;</span><span
+          class={[isSpinnerActive && 'animate-spin']}
+        >
+          {isSpinnerActive ? '/' : search.searchResults.size.toLocaleString()}
+        </span>&nbsp;<span class="lowercase"
+          >{search.searchResults.size === 1 ? i18n.t('channel') : i18n.t('channels')}</span
+        >
+      </span>
       <button
         type="button"
         onclick={showSearchSyntax}
-        class="inline-flex text-sm text-gray-500 dark:text-gray-400 font-mono hover:underline hover:text-blue-500 dark:hover:text-blue-400 pt-0.5 cursor-pointer"
+        class="inline-flex text-right text-sm text-gray-500 dark:text-gray-400 font-mono hover:underline hover:text-blue-500 dark:hover:text-blue-400 pt-0.5 cursor-pointer"
       >
-        Search syntax
+        {i18n.t('search_syntax')}
       </button>
     </div>
     {#if isLoading}
       <div
         class="flex items-center justify-center w-full pt-1 pb-6 tracking-tight text-sm text-gray-500 dark:text-gray-400 font-mono"
       >
-        loading...
+        {i18n.t('loading...')}
       </div>
     {:else}
       <CountryList countries={countriesDisplay} {channelGroups} />

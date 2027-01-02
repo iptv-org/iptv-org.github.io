@@ -1,9 +1,9 @@
-import type { Action } from 'svelte/action'
+import type { Attachment } from 'svelte/attachments'
 
-export const scrollToSelected: Action<HTMLElement, boolean> = (node, isSelected) => {
-  const scroll = (active: boolean) => {
+export function scrollToSelected(isSelected: boolean): Attachment<HTMLElement> {
+  return node => {
     const container = node.parentElement
-    if (active && container) {
+    if (isSelected && container) {
       const containerRect = container.getBoundingClientRect()
       const nodeRect = node.getBoundingClientRect()
 
@@ -18,11 +18,5 @@ export const scrollToSelected: Action<HTMLElement, boolean> = (node, isSelected)
         behavior: 'auto'
       })
     }
-  }
-
-  scroll(isSelected)
-
-  return {
-    update: scroll
   }
 }

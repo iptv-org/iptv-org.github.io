@@ -4,7 +4,7 @@
 @source not "../.github";
 @source not "../static";
 @source not "../temp";
-@source not "../docs";
+@source not "../build";
 
 @theme {
   --animate-shimmer: shimmer 3s linear infinite;

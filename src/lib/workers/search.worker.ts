@@ -1,62 +1,57 @@
-import type { Channel } from '$lib/types'
-import sjs from '@freearhey/search-js'
-import { unpack } from '$lib/utils'
+import sjs, { type SearchIndex } from '@freearhey/search-js'
+import { DEFAULT_QUERY } from '$lib/constants'
 
-const searchResults = new Set()
-const searchResultsInit = new Set()
-let searchIndex = null
+interface SearchableChannel {
+  id: string
+  [key: string]: unknown
+}
+
+let index: SearchIndex<SearchableChannel> | null = null
+let latestQuery = ''
 
 self.onmessage = async (event: MessageEvent) => {
   const { type, payload } = event.data
 
   try {
-    switch (type) {
-      case 'INIT': {
-        const searchableBuffer = await fetch('/data/searchable.msgpack').then(res =>
-          res.arrayBuffer()
-        )
+    if (type === 'INIT') {
+      latestQuery = payload?.query ?? DEFAULT_QUERY
 
-        const searchable = unpack<Channel.Searchable>(searchableBuffer)
+      const res = await fetch('/data/searchable.json')
+      if (!res.ok) throw new Error(`Failed to load search index (${res.status})`)
 
-        searchIndex = sjs.createIndex(searchable)
+      const items: SearchableChannel[] = await res.json()
+      index = sjs.createIndex(items, { searchable: [] })
 
-        searchable.forEach(channel => {
-          searchResults.add(channel.id)
-          searchResultsInit.add(channel.id)
-        })
-
-        self.postMessage({ type: 'READY' })
-        break
-      }
-      case 'SEARCH': {
-        if (payload.query) {
-          if (searchIndex) {
-            const results: Channel.Searchable[] = searchIndex.search(payload.query)
-            searchResults.clear()
-            results.forEach(result => searchResults.add(result.id))
-            self.postMessage({
-              type: 'SEARCH_RESULTS_CHANGED',
-              payload: { searchResults, expandResults: true }
-            })
-          } else {
-            searchResults.clear()
-            self.postMessage({
-              type: 'SEARCH_RESULTS_CHANGED',
-              payload: { searchResults, expandResults: false }
-            })
-          }
-        } else {
-          searchResults.clear()
-          searchResultsInit.forEach(i => searchResults.add(i), searchResults.clear())
-          self.postMessage({
-            type: 'SEARCH_RESULTS_CHANGED',
-            payload: { searchResults, expandResults: false }
-          })
-        }
-        break
-      }
+      executeSearch(latestQuery)
+      return
     }
-  } catch (error) {
-    self.postMessage({ type: 'ERROR', payload: { message: error.message } })
+
+    if (type === 'SEARCH') {
+      latestQuery = payload?.query ?? ''
+      if (!index) return
+      executeSearch(latestQuery)
+    }
+  } catch (err) {
+    self.postMessage({
+      type: 'ERROR',
+      payload: { message: err instanceof Error ? err.message : String(err) }
+    })
   }
+}
+
+function executeSearch(query: string) {
+  if (!index) return
+
+  const trimmed = query.trim()
+  const matches = trimmed ? index.search(trimmed) : index.search('')
+  const searchResults = matches.map(item => item.id)
+  const expandResults = trimmed !== '' && trimmed !== DEFAULT_QUERY
+
+  self.postMessage({
+    type: 'SEARCH_RESULTS_CHANGED',
+    payload: {
+      searchResults,
+      expandResults
+    }
+  })
 }

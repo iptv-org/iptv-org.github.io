@@ -4,7 +4,7 @@
 
   type Props = {
     data: {
-      channel: Channel.Type
+      channel: Channel.Detail
       feeds: Feed.Type[]
     }
   }
@@ -23,11 +23,11 @@
   {@html `<script type="application/ld+json">${JSON.stringify(channel.structuredData)}<\/script>`}
 </svelte:head>
 
-<header class="sticky z-40 top-0 left-0 right-0 min-w-[360px]">
+<header class="sticky z-40 top-0 left-0 right-0 min-w-90">
   <NavBar version="channelPage" />
 </header>
 
-<main class="bg-slate-50 dark:bg-primary-850 min-h-screen min-w-[360px]">
+<main class="bg-slate-50 dark:bg-primary-850 min-h-dvh min-w-90">
   <section class="container max-w-3xl mx-auto px-2 pt-1 sm:pt-6 pb-20 flex-col space-y-4">
     <ChannelCard {channel} variant="channelPage" />
     <FeedsCard {feeds} addFeedUrl={channel.addFeedUrl} variant="channelPage" />
